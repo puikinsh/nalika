@@ -1,0 +1,66 @@
+<header class="nk-topbar" aria-label="Workspace toolbar">
+  <div class="nk-topbar-left">
+    <button class="nk-icon-button nk-desktop-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="nk-desktop-sidebar"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+    <button class="nk-icon-button nk-mobile-toggle" type="button" data-bs-toggle="drawer" data-bs-target="#nk-mobile-sidebar" aria-controls="nk-mobile-sidebar" aria-label="Open navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <a class="nk-topbar-brand" href="index.html" aria-label="Nalika home">Nalika</a>
+  </div>
+  <div class="nk-topbar-actions">
+    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find a page</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
+    <div class="nk-menu-anchor">
+      <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Messages"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Messages</p>
+        <a class="menu-item" href="mailbox-view.html"><span>Inventory update</span><small>Purchasing team · Today</small></a>
+        <a class="menu-item" href="mailbox-compose.html">Compose message</a>
+        <a class="menu-item" href="mailbox.html">Open inbox</a>
+      </div>
+    </div>
+    <div class="nk-menu-anchor">
+      <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-unread" aria-hidden="true"></span></button>
+      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Notifications</p>
+        <a class="menu-item" href="activity-timeline.html"><span>New order received</span><small>Order activity · Today</small></a>
+        <a class="menu-item" href="notifications.html">View notifications</a>
+      </div>
+    </div>
+    <button class="nk-icon-button nk-settings-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#nk-settings" aria-controls="nk-settings" aria-label="Workspace settings"><i class="bi bi-sliders" aria-hidden="true"></i></button>
+    <div class="nk-menu-anchor nk-account-anchor">
+      <button class="nk-icon-button nk-account-trigger" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Account"><span class="nk-avatar" aria-hidden="true">AS</span><span class="nk-account-name">Aigars</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Aigars Silkalns</p>
+        <a class="menu-item" href="register.html"><i class="bi bi-person-plus" aria-hidden="true"></i> Register</a>
+        <a class="menu-item" href="lock.html"><i class="bi bi-lock" aria-hidden="true"></i> Lock screen</a>
+        <a class="menu-item" href="login.html"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</a>
+      </div>
+    </div>
+  </div>
+</header>
+<dialog class="dialog dialog-instant nk-page-finder" id="nk-page-finder" aria-labelledby="nk-find-title">
+  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
+  <div class="dialog-body">
+    <label class="visually-hidden" for="nk-page-query">Search pages</label>
+    <input class="form-control" id="nk-page-query" type="search" placeholder="Search dashboards, forms, charts…" autocomplete="off" autofocus>
+    <p id="nk-search-status" role="status" class="visually-hidden"></p>
+    <ul class="nk-search-results" id="nk-search-results" aria-label="Matching pages"></ul>
+  </div>
+</dialog>
+<dialog class="drawer drawer-end nk-settings" id="nk-settings" aria-labelledby="nk-settings-title">
+  <div class="drawer-header"><h2 id="nk-settings-title" class="drawer-title">Workspace settings</h2><button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close settings"></button></div>
+  <div class="drawer-body">
+    <div class="nav nav-tabs" role="tablist" aria-label="Workspace panels">
+      <button class="nav-link active" id="nk-settings-preferences" role="tab" aria-selected="true" aria-controls="nkSettings" type="button" data-bs-toggle="tab" data-bs-target="#nkSettings">Preferences</button>
+      <button class="nav-link" id="nk-settings-activity" role="tab" aria-selected="false" aria-controls="nkActivity" type="button" data-bs-toggle="tab" data-bs-target="#nkActivity">Activity</button>
+      <button class="nav-link" id="nk-settings-news" role="tab" aria-selected="false" aria-controls="nkNews" type="button" data-bs-toggle="tab" data-bs-target="#nkNews">News</button>
+    </div>
+    <div class="tab-content nk-settings-panels">
+      <div class="tab-pane show active" id="nkSettings" role="tabpanel" aria-labelledby="nk-settings-preferences" tabindex="0">
+        <label class="switch nk-option"><input type="checkbox"> <span>Show notifications</span></label>
+        <label class="switch nk-option"><input type="checkbox"> <span>Disable chat</span></label>
+        <label class="switch nk-option"><input type="checkbox"> <span>Enable history</span></label>
+        <label class="switch nk-option"><input type="checkbox"> <span>Show charts</span></label>
+        <label class="switch nk-option"><input type="checkbox"> <span>Update every day</span></label>
+        <label class="switch nk-option"><input type="checkbox" checked> <span>Global search</span></label>
+        <label class="switch nk-option"><input type="checkbox" checked> <span>Show offline users</span></label>
+      </div>
+      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-timeline.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="tab-pane" id="nkNews" role="tabpanel" aria-labelledby="nk-settings-news" tabindex="0"><a href="blog.html">Read the latest updates <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</dialog>

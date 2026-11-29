@@ -1,152 +1,18 @@
-/**
- * Nalika Admin Dashboard — Main JavaScript
- * Vanilla JS (no jQuery), Bootstrap 5.3.8 compatible
- * Dependencies: Bootstrap 5.3.8, AOS 2.3.4, SimpleBar 6.2.7
- * Optional: Swiper 12, ApexCharts 5.3.6, FullCalendar 6.1.20
- */
-
+import { Popover, Tooltip } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 'use strict';
 
 /* ─── Bootstrap Tooltips & Popovers ──────────────────────────────────── */
 
 function initTooltips() {
   document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-    new bootstrap.Tooltip(el);
+    Tooltip.getOrCreateInstance(el);
   });
 }
 
 function initPopovers() {
   document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) {
-    new bootstrap.Popover(el);
+    Popover.getOrCreateInstance(el);
   });
-}
-
-/* ─── Sidebar Toggle ─────────────────────────────────────────────────── */
-
-function initSidebar() {
-  var toggle = document.getElementById('sidebarCollapse');
-  var sidebar = document.getElementById('sidebar');
-  if (!toggle || !sidebar) return;
-
-  // Create backdrop for mobile sidebar overlay
-  var backdrop = document.createElement('div');
-  backdrop.className = 'sidebar-backdrop';
-  document.body.appendChild(backdrop);
-
-  function isMobile() {
-    return window.innerWidth < 992;
-  }
-
-  toggle.addEventListener('click', function () {
-    if (isMobile()) {
-      document.body.classList.toggle('sidebar-mobile-open');
-    } else {
-      sidebar.classList.toggle('active');
-      document.body.classList.toggle('mini-navbar');
-    }
-  });
-
-  // Close mobile sidebar when clicking backdrop
-  backdrop.addEventListener('click', function () {
-    document.body.classList.remove('sidebar-mobile-open');
-  });
-
-  // Close mobile sidebar on resize to desktop
-  window.addEventListener('resize', function () {
-    if (!isMobile()) {
-      document.body.classList.remove('sidebar-mobile-open');
-    }
-  });
-
-  // Submenu indicator toggle
-  sidebar.querySelectorAll('ul li').forEach(function (li) {
-    li.addEventListener('click', function () {
-      var icon = this.querySelector('i.bi.indicator-mn');
-      if (icon) {
-        icon.classList.toggle('bi-plus');
-        icon.classList.toggle('bi-dash');
-      }
-    });
-  });
-}
-
-/* ─── Sidebar Navigation (replaces metisMenu) ────────────────────────── */
-
-function initSidebarNav() {
-  var menu = document.getElementById('menu1');
-  if (!menu) return;
-
-  menu.querySelectorAll('.has-arrow').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      var parent = this.parentElement;
-      var submenu = parent.querySelector('.submenu-angle');
-      if (!submenu) return;
-
-      // Close other open submenus at the same level
-      var siblings = parent.parentElement.children;
-      for (var i = 0; i < siblings.length; i++) {
-        if (siblings[i] !== parent) {
-          siblings[i].classList.remove('active');
-          var sub = siblings[i].querySelector('.submenu-angle');
-          if (sub) sub.style.display = 'none';
-        }
-      }
-
-      // Toggle current submenu
-      parent.classList.toggle('active');
-      if (submenu.style.display === 'block') {
-        submenu.style.display = 'none';
-      } else {
-        submenu.style.display = 'block';
-      }
-    });
-  });
-
-  // Keep active page's submenu open
-  var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  menu.querySelectorAll('a[href="' + currentPage + '"]').forEach(function (link) {
-    var li = link.closest('li.active, li');
-    if (li) li.classList.add('active');
-    var parentSubmenu = link.closest('.submenu-angle');
-    if (parentSubmenu) {
-      parentSubmenu.style.display = 'block';
-      var parentLi = parentSubmenu.parentElement;
-      if (parentLi) parentLi.classList.add('active');
-    }
-  });
-}
-
-/* ─── Mobile Menu — REMOVED ──────────────────────────────────────────── */
-/* Sidebar now handles navigation on all screen sizes.
-   See initSidebar() for mobile toggle behavior. */
-
-/* ─── Sticky Header (replaces jQuery Sticky) ─────────────────────────── */
-
-function initStickyHeader() {
-  var stickyEl = document.querySelector('.sicker-menu');
-  if (!stickyEl) return;
-
-  var offsetTop = stickyEl.offsetTop;
-
-  function handleScroll() {
-    if (window.scrollY >= offsetTop) {
-      stickyEl.classList.add('is-sticky');
-      stickyEl.style.position = 'fixed';
-      stickyEl.style.top = '0';
-      stickyEl.style.width = '100%';
-      stickyEl.style.zIndex = '9999';
-    } else {
-      stickyEl.classList.remove('is-sticky');
-      stickyEl.style.position = '';
-      stickyEl.style.top = '';
-      stickyEl.style.width = '';
-      stickyEl.style.zIndex = '';
-    }
-  }
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
 }
 
 /* ─── Scroll to Top (replaces jQuery ScrollUp) ───────────────────────── */
@@ -349,23 +215,51 @@ function initCalendar() {
 function initDashboardCharts() {
   if (typeof ApexCharts === 'undefined') return;
 
-  // Curved line chart (replaces Flot curved-line-chart)
+  // Sales overview
   var curvedEl = document.getElementById('curved-line-chart');
   if (curvedEl) {
-    new ApexCharts(curvedEl, {
-      chart: { type: 'area', height: 350, toolbar: { show: false },
-        foreColor: '#8e8e8e', background: 'transparent' },
-      series: [
-        { name: 'Sales', data: [31, 40, 28, 51, 42, 109, 100, 120, 80, 95, 60, 70] },
-        { name: 'Revenue', data: [11, 32, 45, 32, 34, 52, 41, 60, 50, 70, 40, 50] },
-      ],
-      colors: ['#00c292', '#ab8ce4'],
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const monthly = [
+      { name: 'Sales', data: [31, 40, 28, 51, 42, 109, 100, 120, 80, 95, 60, 70] },
+      { name: 'Revenue', data: [11, 32, 45, 32, 34, 52, 41, 60, 50, 70, 40, 50] },
+    ];
+    const chart = new ApexCharts(curvedEl, {
+      chart: { type: 'area', height: 330, toolbar: { show: false },
+        foreColor: '#abbad0', background: 'transparent' },
+      series: monthly,
+      colors: ['#66e4c3', '#bd9af2'],
       stroke: { curve: 'smooth', width: 2 },
-      fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
-      xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
-      grid: { borderColor: '#1e3154' },
+      fill: { type: 'gradient', gradient: { opacityFrom: 0.32, opacityTo: 0.04 } },
+      dataLabels: { enabled: false },
+      xaxis: { categories: months },
+      grid: { borderColor: '#364b6b' },
       tooltip: { theme: 'dark' },
-    }).render();
+    });
+    chart.render();
+
+    const control = document.getElementById('nk-chart-period');
+    const status = document.getElementById('nk-chart-status');
+    control?.addEventListener('change', async () => {
+      const groupByQuarter = control.value === 'quarter';
+      const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+      const series = groupByQuarter ? monthly.map(({ name, data }) => ({
+        name,
+        data: quarters.map((_, index) => data.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0)),
+      })) : monthly;
+      await chart.updateOptions({ series, xaxis: { categories: groupByQuarter ? quarters : months } });
+      status.textContent = groupByQuarter ? 'Showing results by quarter.' : 'Showing results by month.';
+    });
+
+    document.getElementById('nk-export-sales')?.addEventListener('click', () => {
+      const rows = ['Month,Sales,Revenue', ...months.map((month, index) =>
+        [month, ...monthly.map(series => series.data[index])].join(','))];
+      const url = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/csv' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'nalika-sales-report.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
   }
 
   // Line chart (replaces Flot line-chart)
@@ -729,9 +623,6 @@ initAOS();
 document.addEventListener('DOMContentLoaded', function () {
   initTooltips();
   initPopovers();
-  initSidebar();
-  initSidebarNav();
-  initStickyHeader();
   initScrollToTop();
   initCounters();
   initScrollbars();
@@ -743,4 +634,18 @@ document.addEventListener('DOMContentLoaded', function () {
   initProjectDashboard();
   initProjectCalendar();
   initProjectKanban();
+  const message = document.getElementById('nk-message-editor');
+  if (message && typeof Quill !== 'undefined') {
+    const editor = new Quill(message, {
+      theme: 'snow',
+      modules: { toolbar: [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link']] },
+    });
+    message.removeAttribute('contenteditable');
+    message.removeAttribute('role');
+    message.removeAttribute('aria-multiline');
+    message.removeAttribute('aria-label');
+    editor.root.setAttribute('aria-label', 'Message body');
+    editor.root.setAttribute('role', 'textbox');
+    editor.root.setAttribute('aria-multiline', 'true');
+  }
 });

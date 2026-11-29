@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Nalika is a Colorlib dark-design Bootstrap admin dashboard template (MIT license). It contains 48 main HTML pages and ten compatibility routes covering dashboards, e-commerce, forms, charts, tables, mailbox, auth pages, and error pages. Uses bundled Bootstrap 5.3.9 and vanilla JavaScript.
+Nalika is a Colorlib dark-design Bootstrap admin dashboard template (MIT license). It contains 48 main HTML pages and ten compatibility routes covering dashboards, e-commerce, forms, charts, tables, mailbox, auth pages, and error pages. Uses bundled Bootstrap 6 Alpha 2 and vanilla JavaScript.
 
 ## Repository Structure
 
@@ -22,7 +22,7 @@ documentation/             # Template guide
 vendor/bootstrap/          # Bundled Bootstrap CSS and JS
 ```
 
-Serve the repository root and open `nalika/index.html`. Bootstrap is served from `vendor/bootstrap/5.3.9/`.
+Serve the repository root and open `nalika/index.html`. Bootstrap is served from `vendor/bootstrap/6.0.0-alpha.2/`.
 
 ## Current Technology Stack (2026)
 
@@ -30,7 +30,7 @@ Bootstrap is bundled locally. Optional widget libraries load from a CDN.
 
 |Library|Version|Purpose|
 |---|---|---|
-|Bootstrap|5.3.9|CSS framework + JS bundle (includes Popper)|
+|Bootstrap|6.0.0-alpha.2|CSS framework + ES module bundle|
 |Bootstrap Icons|1.13.1|Icon system (replaced Font Awesome + Glyphicons)|
 |AOS|2.3.4|Scroll animations (replaced WOW.js + animate.css)|
 |SimpleBar|6.2.7|Custom scrollbars (replaced mCustomScrollbar)|
@@ -52,30 +52,25 @@ Bootstrap is bundled locally. Optional widget libraries load from a CDN.
 ## Architecture Notes
 
 - **No jQuery** — all JavaScript is vanilla JS in `js/main.js`.
-- **Bundled Bootstrap** — pages load the 5.3.9 stylesheet and JavaScript from `vendor/bootstrap/`.
-- **Dark theme** uses background `#152036` (main) and `#1b2a47` (sidebar). Bootstrap 5 compatibility overrides are appended to `style.css`.
-- **Sidebar** is 205px wide, collapses to 80px. Toggle logic in `js/main.js` adds `.active` to `#sidebar` and `.mini-navbar` to `body`.
-- **Common page structure:** left sidebar (`div.left-sidebar-pro > nav#sidebar`) + main content (`div.all-content-wrapper` with header, breadcrumb, content, footer).
-- **Bootstrap 5 data attributes** used throughout: `data-bs-toggle`, `data-bs-target`.
+- **Bundled Bootstrap** — pages load the 6.0.0-alpha.2 stylesheet and JavaScript from `vendor/bootstrap/`.
+- **Dark theme** uses background `#152036` (main) and `#1b2a47` (sidebar). Bootstrap 6 compatibility overrides are appended to `style.css`.
+- **Sidebar** is 228px wide on desktop, with a drawer on mobile. Static shell markup is generated with `python3 tools/sync-shell.py`. Drawer and toolbar behavior is in `js/shell.js`.
+- **Common page structure:** shared sidebar and toolbar around `#main-content`.
+- **Bootstrap 6 data attributes** used throughout: `data-bs-toggle`, `data-bs-target`.
 - **Icons:** Bootstrap Icons (`bi bi-*`) + custom nalika icon font (`icon nalika-*`).
 - **AOS initialization** is called outside `DOMContentLoaded` (scripts are at body bottom).
 
 ## Key Files
 
 - `nalika/js/main.js` — Central vanilla JS init (~440 lines). Initializes: Bootstrap tooltips/popovers, sidebar toggle, sidebar nav (replaces metisMenu), mobile menu, sticky header, scroll-to-top, counters (IntersectionObserver), SimpleBar scrollbars, AOS, Swiper carousel, noUiSlider price slider, FullCalendar, ApexCharts dashboard charts.
-- `nalika/style.css` — Main theme styles + Bootstrap 5 dark theme compatibility overrides at bottom.
+- `nalika/style.css` — Main theme styles + dark theme compatibility overrides at bottom.
 - `nalika/css/responsive.css` — Breakpoints at 768px, 992px, 1169px.
 - `nalika/css/main.css` — Base/utility styles.
 - `nalika/index.html` — Primary dashboard (ApexCharts, FullCalendar, Swiper carousel).
 
 ## Migration Notes
 
-Bootstrap 5 migration patterns:
-
-- `col-xs-*` → `col-*`, panels → cards, `pull-left/right` → `float-start/end`
-- `data-toggle` → `data-bs-toggle`, `data-target` → `data-bs-target`
-- `btn-default` → `btn-secondary`, `btn-block` → `w-100`, `form-group` → `mb-3`
-- `help-block` → `form-text`, `control-label` → `form-label`
-- Font Awesome (`fa fa-*`) → Bootstrap Icons (`bi bi-*`)
-- Glyphicons (`glyphicon glyphicon-*`) → Bootstrap Icons (`bi bi-*`)
-- All 25+ jQuery plugins replaced with modern vanilla JS alternatives
+- Use Alpha 2 responsive prefixes, such as `md:col-6` and `lg:d-none`.
+- Use Menu for popups and native Dialog and Drawer for overlays.
+- Import component APIs from the vendored Bootstrap ES module bundle.
+- Regenerate the checked-in navigation and toolbar with `python3 tools/sync-shell.py`.

@@ -1,18 +1,18 @@
 # Nalika - Free Bootstrap Admin Dashboard Template
 
-**Nalika** is a dark-themed, fully responsive Bootstrap 5 Admin Dashboard Template. Originally built with Bootstrap 3 and jQuery by [Colorlib](https://colorlib.com), it has been completely modernized to **Bootstrap 5.3.9** with **zero jQuery** — all interactivity is vanilla JavaScript.
+**Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This experimental branch uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
 Nalika includes 48 ready-to-use pages covering dashboards, e-commerce, charts, forms, tables, mailbox, UI components, and authentication screens. The release includes ten additional compatibility routes and bundles Bootstrap locally. Optional widget libraries load from a CDN. A static file server is enough to run the template.
 
 ## Live Preview
 
-### Screenshots
+### Alpha 2 branch screenshots
 
 ![Nalika — Main Dashboard with charts, stats, and sidebar navigation](screenshots/nalika-dark-bootstrap-admin-panel.png)
 
 ![Nalika — Project Management dashboard with sprint tasks and activity feed](screenshots/nalika-dark-dashboard-template.png)
 
-[Live demo](https://colorlib.com/polygon/nalika/) · [Download ZIP](https://downloads.colorlib.com/theme/nalika.zip) · [Product page](https://nalika.colorlib.com/)
+[Stable 5.3.9 demo](https://colorlib.com/polygon/nalika/) · [Stable ZIP](https://downloads.colorlib.com/theme/nalika.zip) · [Product page](https://nalika.colorlib.com/)
 
 ## Premium Admin Templates
 
@@ -102,13 +102,13 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 ### Core Features
 
-- **Bootstrap 5.3.9**: Bundled CSS and JavaScript, including Popper
-- **Zero jQuery**: All JavaScript is vanilla ES6+ in a single modular file
-- **Local Bootstrap**: CSS and JavaScript are in `vendor/bootstrap/5.3.9/`. Widget libraries load from a CDN.
+- **Bootstrap 6 Alpha 2**: Local CSS and ES module bundle
+- **Zero jQuery**: Page controls use vanilla JavaScript modules
+- **Local Bootstrap**: CSS and JavaScript are in `vendor/bootstrap/6.0.0-alpha.2/`. Widget libraries load from a CDN.
 - **No Build Step**: Serve the repository with any static web server.
 - **Dark Theme**: Sleek dark UI with `#152036` background and CSS custom properties (`--nk-*`)
 - **Fully Responsive**: Mobile-first design with breakpoints at 768px, 992px, and 1169px
-- **Collapsible Sidebar**: 205px expanded, 80px collapsed with smooth transitions
+- **Workspace navigation**: A desktop sidebar, mobile Drawer, and searchable page finder
 
 ### Dashboard & Data Visualization
 
@@ -149,7 +149,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 Clone the repository and start a local static server.
 
 ```bash
-git clone https://github.com/puikinsh/nalika.git
+git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
 cd nalika
 python3 -m http.server 8000
 ```
@@ -179,7 +179,7 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 
 | Library | Version | Purpose |
 | --- | --- | --- |
-| Bootstrap | 5.3.9 | CSS framework + JS bundle (includes Popper) |
+| Bootstrap | 6.0.0-alpha.2 | CSS framework + ES module bundle |
 | Bootstrap Icons | 1.13.1 | Icon system |
 | AOS | 2.3.4 | Scroll animations |
 | SimpleBar | 6.2.7 | Custom scrollbars |
@@ -204,7 +204,9 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 ```text
 nalika/
   *.html              48 main pages and 10 compatibility routes
-  style.css           Main theme (dark) + Bootstrap 5 overrides
+  style.css           Main Nalika dark theme
+  shell.css           Shared toolbar, sidebar, and mobile drawer
+  refresh.css         Dashboard styles
   css/main.css        Base/utility styles
   css/responsive.css  Breakpoints (768px, 992px, 1169px)
   css/nalika-icon.css Custom icon font definitions
@@ -221,24 +223,16 @@ vendor/bootstrap/     Versioned Bootstrap CSS and JS
 ## Architecture
 
 - **No jQuery** — all interactivity is vanilla JS in `js/main.js`
-- **Bundled Bootstrap** — the HTML loads CSS and JavaScript from `vendor/bootstrap/5.3.9/`.
+- **Bundled Bootstrap** — the HTML loads CSS and JavaScript from `vendor/bootstrap/6.0.0-alpha.2/`.
 - **Dark theme** — background `#152036` (main), `#1b2a47` (sidebar/surface), with CSS custom properties (`--nk-bg-body`, `--nk-bg-surface`, `--nk-text-primary`, etc.)
-- **Collapsible sidebar** — 205px expanded, 80px collapsed; toggle adds `.mini-navbar` to `body` and `.active` to `#sidebar`
-- **Bootstrap 5 data attributes** — `data-bs-toggle`, `data-bs-target` used throughout
+- **Shared sidebar and toolbar** — edit `tools/navigation.json` or the shell partials, then run `python3 tools/sync-shell.py`. Run it with `--check` to verify the checked-in HTML.
+- **Bootstrap 6 components** — menus use Menu, overlays use native Dialog and Drawer, and accordions use `details`.
 - **Modular JS init** — each feature has its own init function with guard clauses: `initSidebar()`, `initMobileMenu()`, `initStickyHeader()`, `initCounters()`, etc.
-- **Common page structure** — left sidebar (`div.left-sidebar-pro > nav#sidebar`) + main content (`div.all-content-wrapper` with header, breadcrumb, content, footer)
+- **Common page structure** — static sidebar, toolbar, and main content with shared behavior in `nalika/js/shell.js`.
 
 ## Browser Support
 
-Nalika supports all modern browsers:
-
-- Chrome >= 90
-- Firefox >= 88
-- Safari >= 14
-- Edge >= 90
-- Opera >= 76
-
-**Note**: Internet Explorer is not supported.
+This branch follows Bootstrap Alpha 2’s browser floor. Use Chrome or Edge 138+, Firefox 147+, or Safari 26+ on iOS or macOS.
 
 ## More Resources
 

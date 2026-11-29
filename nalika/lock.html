@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <title>Lock Screen | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../vendor/bootstrap/5.3.9/css/bootstrap.min.css?v=3.0.0" rel="stylesheet"/>
+<link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
 <style>
         body {
@@ -64,15 +64,15 @@
         .nk-auth-footer a { color: #03a9f4; text-decoration: none; }
         .nk-auth-footer a:hover { text-decoration: underline; }
     </style>
-<meta content="Nalika 3.0.0" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.1" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css" rel="stylesheet"/></head>
 <body class="nalika-refresh">
 <div class="text-center px-3">
 <div class="nk-auth-card mx-auto mb-4">
 <div class="nk-lock-icon">
 <i class="bi bi-lock-fill"></i>
 </div>
-<h5 class="text-white mb-1">Screen Locked</h5>
-<p class="text-secondary mb-1" style="font-size:14px;">Enter your password to unlock</p>
+<h5 class="nk-fg-white mb-1">Screen Locked</h5>
+<p class="fg-2 mb-1" style="font-size:14px;">Enter your password to unlock</p>
 <p class="mb-4" id="lockTime" style="color:#03a9f4; font-size:13px;"></p>
 <form action="#">
 <div class="mb-4">
@@ -88,7 +88,7 @@
 <p>© 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a>. All rights reserved.</p>
 </div>
 </div>
-<script src="../vendor/bootstrap/5.3.9/js/bootstrap.bundle.min.js?v=3.0.0"></script>
+<script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
 <script>
         document.getElementById('lockTime').textContent = new Date().toLocaleString('en-US', {
             weekday: 'long', hour: 'numeric', minute: '2-digit', hour12: true

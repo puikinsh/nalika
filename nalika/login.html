@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 
-<html lang="en">
+<html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
 <title>Login | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
-<link href="../vendor/bootstrap/5.3.9/css/bootstrap.min.css?v=3.0.0" rel="stylesheet"/>
+<link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
 <style>
         body {
@@ -100,12 +100,12 @@
         }
         .nk-divider span { padding: 0 12px; }
     </style>
-<meta content="Nalika 3.0.0" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.1" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css" rel="stylesheet"/></head>
 <body class="nalika-refresh">
 <div class="text-center px-3 w-100">
 <div class="nk-auth-card mx-auto mb-4">
 <div class="nk-auth-logo mb-2">N<span>alika</span></div>
-<p class="text-secondary mb-4" style="font-size:14px;">Sign in to your dashboard</p>
+<p class="fg-2 mb-4" style="font-size:14px;">Sign in to your dashboard</p>
 <form action="#" id="loginForm">
 <div class="mb-3 text-start">
 <label class="form-label" for="username">Email</label>
@@ -119,9 +119,9 @@
 <input class="form-control" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
 </div>
 <div class="mb-4 text-start">
-<div class="form-check">
-<input class="form-check-input" id="remember" type="checkbox"/>
-<label class="form-check-label" for="remember">Remember me</label>
+<div class="nk-check-field">
+<input class="check" id="remember" type="checkbox"/>
+<label class="nk-check-label" for="remember">Remember me</label>
 </div>
 </div>
 <button class="btn btn-nk-primary w-100 mb-3" type="submit">Sign In</button>
@@ -136,6 +136,6 @@
 <p>© 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a>. All rights reserved.</p>
 </div>
 </div>
-<script src="../vendor/bootstrap/5.3.9/js/bootstrap.bundle.min.js?v=3.0.0"></script>
+<script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
 </body>
 </html>

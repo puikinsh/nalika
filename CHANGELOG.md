@@ -2,6 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.1] - 2026-11-29
+
+- Add an experimental Bootstrap 6 Alpha 2 branch with local ES modules.
+- Modernize the dark overview, analytics and project dashboards.
+- Add a shared sidebar and toolbar, searchable page dialog and mobile navigation drawer.
+- Migrate menus, dialogs, form controls, accordions and responsive grid classes.
+- Add month/quarter sales chart grouping and a CSV export.
+
 ## [3.0.0] - 2026-11-27
 
 - Bundle Bootstrap 5.3.9 locally and remove the unused Bootstrap 3 and Jasny scripts.

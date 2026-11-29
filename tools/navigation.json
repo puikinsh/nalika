@@ -1,0 +1,280 @@
+[
+  {
+    "title": "Dashboards",
+    "icon": "bi-speedometer2",
+    "pages": [
+      [
+        "Overview",
+        "index.html"
+      ],
+      [
+        "Analytics",
+        "index-1.html"
+      ],
+      [
+        "Projects",
+        "index-2.html"
+      ],
+      [
+        "Statistics",
+        "analytics.html"
+      ],
+      [
+        "Widgets",
+        "widgets.html"
+      ]
+    ]
+  },
+  {
+    "title": "Commerce",
+    "icon": "bi-bag",
+    "pages": [
+      [
+        "Product List",
+        "product-list.html"
+      ],
+      [
+        "Product Edit",
+        "product-edit.html"
+      ],
+      [
+        "Product Detail",
+        "product-detail.html"
+      ],
+      [
+        "Product Cart",
+        "product-cart.html"
+      ],
+      [
+        "Product Payment",
+        "product-payment.html"
+      ]
+    ]
+  },
+  {
+    "title": "Mailbox",
+    "icon": "bi-envelope",
+    "pages": [
+      [
+        "Inbox",
+        "mailbox.html"
+      ],
+      [
+        "View Mail",
+        "mailbox-view.html"
+      ],
+      [
+        "Compose Mail",
+        "mailbox-compose.html"
+      ]
+    ]
+  },
+  {
+    "title": "Interface",
+    "icon": "bi-grid-3x3",
+    "pages": [
+      [
+        "Kanban Board",
+        "kanban-board.html"
+      ],
+      [
+        "Activity Timeline",
+        "activity-timeline.html"
+      ],
+      [
+        "Calendar",
+        "calendar.html"
+      ],
+      [
+        "Code Editor",
+        "code-editor.html"
+      ],
+      [
+        "Image cropper",
+        "images-cropper.html"
+      ],
+      [
+        "PDF Viewer",
+        "pdf-viewer.html"
+      ]
+    ]
+  },
+  {
+    "title": "Resources",
+    "icon": "bi-pie-chart",
+    "pages": [
+      [
+        "File Manager",
+        "file-manager.html"
+      ],
+      [
+        "Blog",
+        "blog.html"
+      ],
+      [
+        "Blog Details",
+        "blog-details.html"
+      ],
+      [
+        "404 Page",
+        "404.html"
+      ],
+      [
+        "500 Page",
+        "500.html"
+      ]
+    ]
+  },
+  {
+    "title": "Charts",
+    "icon": "bi-bar-chart",
+    "pages": [
+      [
+        "Bar Charts",
+        "bar-charts.html"
+      ],
+      [
+        "Line Charts",
+        "line-charts.html"
+      ],
+      [
+        "Area Charts",
+        "area-charts.html"
+      ],
+      [
+        "Rounded Charts",
+        "rounded-chart.html"
+      ],
+      [
+        "Mixed Charts",
+        "c3.html"
+      ],
+      [
+        "Sparkline Charts",
+        "sparkline.html"
+      ]
+    ]
+  },
+  {
+    "title": "Data Tables",
+    "icon": "bi-table",
+    "pages": [
+      [
+        "Static Table",
+        "static-table.html"
+      ],
+      [
+        "Interactive table",
+        "data-table.html"
+      ]
+    ]
+  },
+  {
+    "title": "Forms",
+    "icon": "bi-ui-checks",
+    "pages": [
+      [
+        "Basic Elements",
+        "basic-form-element.html"
+      ],
+      [
+        "Advanced Elements",
+        "advance-form-element.html"
+      ],
+      [
+        "Password Meter",
+        "password-meter.html"
+      ],
+      [
+        "Multi Upload",
+        "multi-upload.html"
+      ],
+      [
+        "Text Editor",
+        "tinymc.html"
+      ],
+      [
+        "Dual List Box",
+        "dual-list-box.html"
+      ]
+    ]
+  },
+  {
+    "title": "UI components",
+    "icon": "bi-display",
+    "pages": [
+      [
+        "Notifications",
+        "notifications.html"
+      ],
+      [
+        "Alerts",
+        "alerts.html"
+      ],
+      [
+        "Dialogs",
+        "modals.html"
+      ],
+      [
+        "Buttons",
+        "buttons.html"
+      ],
+      [
+        "Tabs",
+        "tabs.html"
+      ],
+      [
+        "Accordion",
+        "accordion.html"
+      ]
+    ]
+  },
+  {
+    "title": "Authentication",
+    "icon": "bi-files",
+    "pages": [
+      [
+        "Login",
+        "login.html"
+      ],
+      [
+        "Register",
+        "register.html"
+      ],
+      [
+        "Lock",
+        "lock.html"
+      ],
+      [
+        "Password Recovery",
+        "password-recovery.html"
+      ]
+    ]
+  },
+  {
+    "title": "More examples",
+    "icon": "bi-puzzle",
+    "pages": [
+      [
+        "Regional sales",
+        "data-maps.html"
+      ],
+      [
+        "Map locations",
+        "google-map.html"
+      ],
+      [
+        "File tree",
+        "tree-view.html"
+      ],
+      [
+        "Loading state",
+        "preloader.html"
+      ],
+      [
+        "Editable record",
+        "x-editable.html"
+      ]
+    ]
+  }
+]

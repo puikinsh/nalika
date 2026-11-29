@@ -1,34 +1,147 @@
-:root {
-  --nk-chrome: #182640;
-  --nk-card: #20344f;
-  --nk-edge: #42546b;
-  --nk-accent: #ffca62;
-}
-.nalika-refresh .breadcome-area, .nalika-refresh .nk-overview {
-  margin-block: .85rem 1.25rem;
-}
+.nalika-refresh .breadcome-area { margin-block: .85rem 1.25rem; }
+.nalika-refresh :is(.basic-form-area, .sparkline7-list, .product-status-wrap, .breadcome-list) { border-radius: .68rem; }
+.nalika-refresh :is(input, select, textarea).form-control { border-radius: .45rem; }
 .nalika-refresh .nk-overview {
-  background: var(--nk-chrome);
-  color: #f4f7fa;
-  border: 1px solid var(--nk-edge);
+  background: #1b2a47;
+  color: #f2f6ff;
+  border: 1px solid #364b6b;
   border-radius: .9rem;
   padding: clamp(1.15rem, 4vw, 2.25rem);
 }
-.nk-overview h2 {font-weight:720;letter-spacing:-.04em;font-size:clamp(1.5rem,4.5vw,2.8rem);margin-bottom:.5rem}
-.nk-overview>p {color:#c4cedc;max-width:63ch}
-.nk-portal {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
-.nk-portal a {
-  color: #f0f5fc;
-  padding: .85rem;
-  background: var(--nk-card);
-  border: 1px solid var(--nk-edge);
-  border-radius: .65rem;
-  text-decoration: none;
+
+.nk-dashboard-heading, .nk-metrics {
+  margin-inline: var(--nk-content-gutter);
 }
-.nk-portal strong,.nk-portal small{display:block}.nk-portal small{color:#c4cedc}
-.nk-portal a:hover strong { color:var(--nk-accent); text-decoration:underline; }
-.nalika-refresh :is(a,button,input,select,textarea):focus-visible {outline: 3px solid var(--nk-accent);outline-offset:2px}
-.nalika-refresh :is(.basic-form-area,.sparkline7-list,.product-status-wrap,.breadcome-list) {border-radius:.68rem}
-.nalika-refresh :is(input,select,textarea).form-control { border-radius:.45rem; }
-.nalika-refresh .left-sidebar-pro .sidebar-nav li a {text-underline-offset:.21em}
-@media(max-width:650px){.nk-portal{grid-template-columns:1fr}}
+.nk-dashboard-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: clamp(1.35rem, 3vw, 2.75rem) 1.35rem;
+}
+.nk-dashboard-heading h1 {
+  color: var(--nk-text);
+  font-size: clamp(1.75rem, 3.1vw, 2.6rem);
+  font-weight: 730;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.nk-dashboard-heading p {
+  margin: .55rem 0 0;
+  color: var(--nk-muted);
+  font-size: .98rem;
+}
+.nk-dashboard-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.nk-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 42px;
+  padding: .52rem .72rem;
+  border: 1px solid var(--nk-line);
+  background: var(--nk-surface);
+  color: var(--nk-text);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 600;
+  border-radius: .55rem;
+}
+.nk-action:hover { background: var(--nk-raised); color: var(--nk-text); }
+.nk-action-primary { background: var(--nk-accent); color: #152036; border-color: var(--nk-accent); }
+.nk-action-primary:hover { color: #152036; background: #ffd68a; }
+
+.nk-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .85rem;
+}
+.nk-metric {
+  --nk-metric-ink: var(--nk-teal);
+  min-width: 0;
+  padding: clamp(.85rem, 1.7vw, 1.2rem);
+  border: 1px solid var(--nk-line);
+  border-radius: .8rem;
+  background: var(--nk-surface);
+}
+.nk-metric[data-color="red"] { --nk-metric-ink: #ff9b9a; }
+.nk-metric[data-color="blue"] { --nk-metric-ink: #84d3ff; }
+.nk-metric[data-color="violet"] { --nk-metric-ink: #ceb6fb; }
+.nk-metric-title, .nk-metric-change { display: flex; align-items: center; gap: .5rem; }
+.nk-metric-title { justify-content: space-between; }
+.nk-metric-title h2 { margin: 0; color: var(--nk-muted); font-size: .83rem; line-height: 1.25; }
+.nk-metric-title > i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: .55rem;
+  color: var(--nk-metric-ink);
+  background: color-mix(in srgb, var(--nk-metric-ink) 12%, transparent);
+}
+.nk-metric-value {
+  color: var(--nk-text);
+  margin: .45rem 0;
+  font-size: clamp(1.38rem, 2.55vw, 2.1rem);
+  font-weight: 725;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.nk-metric-change { margin: 0; color: var(--nk-muted); font-size: .73rem; flex-wrap: wrap; }
+.nk-metric-change > span {
+  border-radius: .35rem;
+  background: color-mix(in srgb, var(--nk-metric-ink) 12%, transparent);
+  color: var(--nk-metric-ink);
+  padding: .17rem .32rem;
+  font-weight: 650;
+}
+
+.nk-dashboard .container-fluid { padding-inline: var(--nk-content-gutter); }
+.nk-dashboard :is(.product-sales-chart, .white-box, .sparkline7-list, .single-product-list, .analytics-spark-card) {
+  border: 1px solid var(--nk-line);
+  border-radius: .8rem;
+  min-width: 0;
+}
+.nk-primary-chart { padding: clamp(.8rem, 2vw, 1.3rem); }
+.nk-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .65rem;
+  padding-block-end: .5rem;
+}
+.nk-chart-heading h2 { color: var(--nk-text); margin: 0; font-size: 1.08rem; }
+.nk-chart-heading p { margin: .35rem 0 0; color: var(--nk-muted); font-size: .86rem; }
+.nk-chart-heading label { display: flex; align-items: center; gap: .5rem; color: var(--nk-muted); font-size: .82rem; white-space: nowrap; }
+.nk-chart-heading select { width: auto; min-width: 7rem; color: var(--nk-text); }
+
+@media (max-width: 1199.98px) {
+  .nk-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359.98px) {
+  .nk-metrics { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+  .nk-primary-chart { margin-bottom: .85rem; }
+  .nk-dashboard-actions { align-items: stretch; }
+}
+
+.nk-analytics-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .8rem;
+}
+.nk-analytics-metrics > div { min-width: 0; }
+@media (max-width: 1399.98px) {
+  .nk-analytics-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .nk-analytics-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 374.98px) {
+  .nk-analytics-metrics { grid-template-columns: 1fr; }
+}
