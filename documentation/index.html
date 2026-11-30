@@ -807,12 +807,14 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>Download or clone the repository</li>
-<li>From the repository root, run <code>python3 -m http.server 8000</code></li>
-<li>Open <a href="../nalika/index.html">the dashboard</a> through the local server</li>
-<li>Edit HTML files and CSS directly — no build step or npm needed</li>
+<li><a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip" download>Download Nalika 4.0.0-alpha.1</a> and extract the ZIP.</li>
+<li>From the extracted folder containing <code>index.html</code>, run <code>python3 -m http.server 8000 --bind 127.0.0.1</code> or use your usual static web server.</li>
+<li>Open <a href="../nalika/index.html">the dashboard</a> over HTTP. The local URL with the command above is <code>http://127.0.0.1:8000/nalika/</code>.</li>
 </ol>
-<p>Bootstrap is bundled in <code>vendor/bootstrap/6.0.0-alpha.2/</code>. Optional widget libraries load from a CDN.</p>
+<p>The ZIP includes Bootstrap 6 Alpha 2, Bootstrap Icons and the HTML, CSS and JavaScript sources. Optional libraries for charts and editors load from a CDN. Serve the whole extracted folder so both the <code>nalika/</code> and <code>vendor/</code> paths resolve.</p>
+<p>Use Chrome or Edge 138+, Firefox 147+, or Safari 26+. See the <a href="https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/">Bootstrap 6 browser requirements</a>.</p>
+<p>The sign-in, checkout and mailbox show sample front-end workflows. Connect those screens to your own backend for real accounts, payments or messages.</p>
+<p>For theme colors, edit <code>nalika/shell.css</code>. For the shared navigation and toolbar, edit the files in <code>tools/</code> and run <code>python3 tools/sync-shell.py</code> to regenerate the affected pages.</p>
 <h2>What's Included</h2>
 <div class="meta-grid" style="margin-top:1rem">
 <div class="info-card" style="margin-bottom:0">

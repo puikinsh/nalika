@@ -1,12 +1,14 @@
 # Nalika - Free Bootstrap Admin Dashboard Template
 
-**Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This experimental branch uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
+**Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
 Nalika includes 48 ready-to-use pages covering dashboards, e-commerce, charts, forms, tables, mailbox, UI components, and authentication screens. The release includes ten additional compatibility routes and bundles Bootstrap locally. Optional widget libraries load from a CDN. A static file server is enough to run the template.
 
 ## Live Preview
 
-### Alpha 2 branch screenshots
+[Open the alpha demo](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/) · [Download the alpha ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Read the alpha setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+
+### Alpha screenshots
 
 ![Nalika — Main Dashboard with charts, stats, and sidebar navigation](screenshots/nalika-dark-bootstrap-admin-panel.png)
 
@@ -146,32 +148,32 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 ## Quick Start
 
-Clone the repository and start a local static server.
+[Download the release ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) and extract it, or clone the branch for the latest source. Open a terminal in the folder containing `index.html` and start a static server.
 
 ```bash
-git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
-cd nalika
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the dashboard](http://localhost:8000/nalika/) or [the guide](http://localhost:8000/documentation/).
+Open [the dashboard](http://127.0.0.1:8000/nalika/) or [the guide](http://127.0.0.1:8000/documentation/) in your browser. Bootstrap and the icon font come with the download. Optional libraries for charts and editors load from a CDN.
+
+The dashboards, sign-in, mailbox and checkout are front-end examples with sample data. Wire them to your own backend before using them with real accounts, messages or payments.
 
 ## Pages (48 main pages)
 
-All pages are live on the Colorlib demo server. Click any page name to preview.
+All pages are available in the alpha demo. Click any page name to preview.
 
 | Category | Pages |
 | --- | --- |
-| **Dashboards** | [Main Dashboard](https://colorlib.com/polygon/nalika/index.html), [Analytics](https://colorlib.com/polygon/nalika/index-1.html), [Projects](https://colorlib.com/polygon/nalika/index-2.html), [Statistics](https://colorlib.com/polygon/nalika/analytics.html), [Widgets](https://colorlib.com/polygon/nalika/widgets.html) |
-| **E-commerce** | [Product List](https://colorlib.com/polygon/nalika/product-list.html), [Product Edit](https://colorlib.com/polygon/nalika/product-edit.html), [Product Detail](https://colorlib.com/polygon/nalika/product-detail.html), [Product Cart](https://colorlib.com/polygon/nalika/product-cart.html), [Product Payment](https://colorlib.com/polygon/nalika/product-payment.html) |
-| **Charts** | [Bar](https://colorlib.com/polygon/nalika/bar-charts.html), [Line](https://colorlib.com/polygon/nalika/line-charts.html), [Area](https://colorlib.com/polygon/nalika/area-charts.html), [Rounded](https://colorlib.com/polygon/nalika/rounded-chart.html), [Sparkline](https://colorlib.com/polygon/nalika/sparkline.html), [Mixed (C3)](https://colorlib.com/polygon/nalika/c3.html) |
-| **Forms** | [Basic Elements](https://colorlib.com/polygon/nalika/basic-form-element.html), [Advanced Elements](https://colorlib.com/polygon/nalika/advance-form-element.html), [Password Meter](https://colorlib.com/polygon/nalika/password-meter.html), [Multi Upload](https://colorlib.com/polygon/nalika/multi-upload.html), [Text Editor](https://colorlib.com/polygon/nalika/tinymc.html), [Dual List Box](https://colorlib.com/polygon/nalika/dual-list-box.html) |
-| **Tables** | [Static Table](https://colorlib.com/polygon/nalika/static-table.html), [Data Table](https://colorlib.com/polygon/nalika/data-table.html) |
-| **UI Components** | [Accordions](https://colorlib.com/polygon/nalika/accordion.html), [Alerts](https://colorlib.com/polygon/nalika/alerts.html), [Buttons](https://colorlib.com/polygon/nalika/buttons.html), [Modals](https://colorlib.com/polygon/nalika/modals.html), [Tabs](https://colorlib.com/polygon/nalika/tabs.html), [Notifications](https://colorlib.com/polygon/nalika/notifications.html) |
-| **Interface** | [Kanban Board](https://colorlib.com/polygon/nalika/kanban-board.html), [Activity Timeline](https://colorlib.com/polygon/nalika/activity-timeline.html), [Calendar](https://colorlib.com/polygon/nalika/calendar.html), [Code Editor](https://colorlib.com/polygon/nalika/code-editor.html), [Image Cropper](https://colorlib.com/polygon/nalika/images-cropper.html), [PDF Viewer](https://colorlib.com/polygon/nalika/pdf-viewer.html) |
-| **Mailbox** | [Inbox](https://colorlib.com/polygon/nalika/mailbox.html), [View Mail](https://colorlib.com/polygon/nalika/mailbox-view.html), [Compose Mail](https://colorlib.com/polygon/nalika/mailbox-compose.html) |
-| **Miscellaneous** | [File Manager](https://colorlib.com/polygon/nalika/file-manager.html), [Blog](https://colorlib.com/polygon/nalika/blog.html), [Blog Details](https://colorlib.com/polygon/nalika/blog-details.html), [404 Page](https://colorlib.com/polygon/nalika/404.html), [500 Page](https://colorlib.com/polygon/nalika/500.html) |
-| **Auth** | [Login](https://colorlib.com/polygon/nalika/login.html), [Register](https://colorlib.com/polygon/nalika/register.html), [Password Recovery](https://colorlib.com/polygon/nalika/password-recovery.html), [Lock Screen](https://colorlib.com/polygon/nalika/lock.html) |
+| **Dashboards** | [Main Dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index.html), [Analytics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-1.html), [Projects](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html), [Statistics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/analytics.html), [Widgets](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/widgets.html) |
+| **E-commerce** | [Product List](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-list.html), [Product Edit](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-edit.html), [Product Detail](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-detail.html), [Product Cart](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-cart.html), [Product Payment](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-payment.html) |
+| **Charts** | [Bar](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/bar-charts.html), [Line](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/line-charts.html), [Area](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/area-charts.html), [Rounded](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/rounded-chart.html), [Sparkline](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/sparkline.html), [Mixed (C3)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/c3.html) |
+| **Forms** | [Basic Elements](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/basic-form-element.html), [Advanced Elements](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/advance-form-element.html), [Password Meter](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/password-meter.html), [Multi Upload](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/multi-upload.html), [Text Editor](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/tinymc.html), [Dual List Box](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/dual-list-box.html) |
+| **Tables** | [Static Table](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/static-table.html), [Data Table](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/data-table.html) |
+| **UI Components** | [Accordions](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/accordion.html), [Alerts](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/alerts.html), [Buttons](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/buttons.html), [Modals](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/modals.html), [Tabs](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/tabs.html), [Notifications](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/notifications.html) |
+| **Interface** | [Kanban Board](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/kanban-board.html), [Activity Timeline](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/activity-timeline.html), [Calendar](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/calendar.html), [Code Editor](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/code-editor.html), [Image Cropper](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/images-cropper.html), [PDF Viewer](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/pdf-viewer.html) |
+| **Mailbox** | [Inbox](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/mailbox.html), [View Mail](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/mailbox-view.html), [Compose Mail](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/mailbox-compose.html) |
+| **Miscellaneous** | [File Manager](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/file-manager.html), [Blog](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/blog.html), [Blog Details](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/blog-details.html), [404 Page](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/404.html), [500 Page](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/500.html) |
+| **Auth** | [Login](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/login.html), [Register](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/register.html), [Password Recovery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/password-recovery.html), [Lock Screen](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/lock.html) |
 
 ## Technology Stack
 
@@ -219,7 +221,7 @@ vendor/bootstrap/     Versioned Bootstrap CSS and JS
 vendor/bootstrap-icons/  Local stylesheet and icon font
 ```
 
-**Documentation:** [View Template Documentation](https://colorlib.com/polygon/nalika/documentation/index.html)
+**Documentation:** [View the alpha guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
 ## Architecture
 

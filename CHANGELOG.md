@@ -2,7 +2,7 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.1] - 2026-11-29
+## [4.0.0-alpha.1] - 2026-11-30
 
 - Add an experimental Bootstrap 6 Alpha 2 branch with local ES modules.
 - Modernize the dark overview, analytics and project dashboards.
@@ -11,6 +11,7 @@ All notable changes to the Nalika admin dashboard template.
 - Add month/quarter sales chart grouping and a CSV export.
 - Bundle Bootstrap Icons locally and replace broken glyph references.
 - Improve dark theme contrast across controls, data views, alerts and dialogs.
+- Publish the alpha demo, installable ZIP and setup guide as a separate release.
 
 ## [3.0.0] - 2026-11-27
 
