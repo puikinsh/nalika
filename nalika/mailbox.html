@@ -17,10 +17,10 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
+
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -43,7 +43,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -340,7 +340,6 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-
 <div class="header-advance-area">
 <div class="breadcome-area">
 <div class="container-fluid">
@@ -352,7 +351,7 @@
 <div class="breadcome-heading">
 <form class="" role="search">
 <input class="form-control" placeholder="Search..." type="text"/>
-<a href=""><i class="bi bi-search"></i></a>
+<a aria-label="Search" href=""><i aria-hidden="true" class="bi bi-search"></i></a>
 </form>
 </div>
 </div>
@@ -381,44 +380,44 @@
 <li class="active">
 <a href="#">
 <span class="float-end">12</span>
-<i class="bi bi-envelope-fill"></i> Inbox
+<i aria-hidden="true" class="bi bi-envelope-fill"></i> Inbox
 											</a>
 </li>
 <li>
-<a href="#"><i class="bi bi-send"></i> Sent</a>
+<a href="#"><i aria-hidden="true" class="bi bi-send"></i> Sent</a>
 </li>
 <li>
-<a href="#"><i class="bi bi-pencil"></i> Draft</a>
+<a href="#"><i aria-hidden="true" class="bi bi-pencil"></i> Draft</a>
 </li>
 <li>
-<a href="#"><i class="bi bi-trash"></i> Trash</a>
-</li>
-</ul>
-<hr/>
-<ul class="mailbox-list">
-<li>
-<a href="#"><i class="bi bi-airplane fg-danger"></i> Travel</a>
-</li>
-<li>
-<a href="#"><i class="bi bi-bar-chart fg-warning"></i> Finance</a>
-</li>
-<li>
-<a href="#"><i class="bi bi-people fg-info"></i> Social</a>
-</li>
-<li>
-<a href="#"><i class="bi bi-tag fg-success"></i> Promos</a>
-</li>
-<li>
-<a href="#"><i class="bi bi-flag fg-primary"></i> Updates</a>
+<a href="#"><i aria-hidden="true" class="bi bi-trash"></i> Trash</a>
 </li>
 </ul>
 <hr/>
 <ul class="mailbox-list">
 <li>
-<a href="#"><i class="bi bi-gear"></i> Settings</a>
+<a href="#"><i aria-hidden="true" class="bi bi-airplane fg-danger"></i> Travel</a>
 </li>
 <li>
-<a href="#"><i class="bi bi-info-circle"></i> Support</a>
+<a href="#"><i aria-hidden="true" class="bi bi-bar-chart fg-warning"></i> Finance</a>
+</li>
+<li>
+<a href="#"><i aria-hidden="true" class="bi bi-people fg-info"></i> Social</a>
+</li>
+<li>
+<a href="#"><i aria-hidden="true" class="bi bi-tag fg-success"></i> Promos</a>
+</li>
+<li>
+<a href="#"><i aria-hidden="true" class="bi bi-flag fg-primary"></i> Updates</a>
+</li>
+</ul>
+<hr/>
+<ul class="mailbox-list">
+<li>
+<a href="#"><i aria-hidden="true" class="bi bi-gear"></i> Settings</a>
+</li>
+<li>
+<a href="#"><i aria-hidden="true" class="bi bi-info-circle"></i> Support</a>
 </li>
 </ul>
 </div>
@@ -436,18 +435,18 @@
 <div class="row">
 <div class="md:col-6 sm:col-6 col-12 mg-b-15">
 <div class="btn-group">
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-eye"></i></button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-exclamation"></i></button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-trash"></i></button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-check"></i></button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-tag"></i></button>
+<button class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-arrow-clockwise"></i> Refresh</button>
+<button aria-label="Eye" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-eye"></i></button>
+<button aria-label="Exclamation" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-exclamation"></i></button>
+<button aria-label="Trash" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-trash"></i></button>
+<button aria-label="Check" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-check"></i></button>
+<button aria-label="Tag" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-tag"></i></button>
 </div>
 </div>
 <div class="md:col-6 sm:col-6 col-12 mailbox-pagination mg-b-15">
 <div class="btn-group">
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-arrow-left"></i></button>
-<button class="btn btn-solid theme-secondary btn-sm"><i class="bi bi-arrow-right"></i></button>
+<button aria-label="Arrow left" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-arrow-left"></i></button>
+<button aria-label="Arrow right" class="btn btn-solid theme-secondary btn-sm"><i aria-hidden="true" class="bi bi-arrow-right"></i></button>
 </div>
 </div>
 </div>
@@ -464,7 +463,7 @@
 <td><a href="#">Jeremy Massey</a></td>
 <td><a href="#">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</a>
 </td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Tue, Nov 25</td>
 </tr>
 <tr>
@@ -487,7 +486,7 @@
 <label></label>
 </div>
 </td>
-<td><a href="#">Grant Franco</a> <span class="badge bg-warning nk-fg-dark">Finance</span></td>
+<td><a href="#">Grant Franco</a> <span class="badge bg-warning">Finance</span></td>
 <td><a href="#">Etiam maximus tellus a turpis tempor mollis.</a></td>
 <td></td>
 <td class="text-end mail-date">Mon, Oct 19</td>
@@ -501,7 +500,7 @@
 </td>
 <td><a href="#">Ferdinand Meadows</a></td>
 <td><a href="#">Aenean hendrerit ligula eget augue gravida semper.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sat, Aug 29</td>
 </tr>
 <tr>
@@ -514,7 +513,7 @@
 <td><a href="#">Ivor Rios</a> <span class="badge bg-info">Social</span>
 </td>
 <td><a href="#">Sed quis augue in nunc venenatis finibus.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sat, Dec 12</td>
 </tr>
 <tr>
@@ -539,7 +538,7 @@
 <td><a href="#">Henry Patterson</a></td>
 <td><a href="#">Aliquam nec justo interdum, ornare mi non, elementum
 														lacus.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Thu, Aug 06</td>
 </tr>
 <tr>
@@ -563,7 +562,7 @@
 </td>
 <td><a href="#">Joseph Hurley</a></td>
 <td><a href="#">Nullam tempus leo id urna sagittis blandit.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sun, Aug 10</td>
 </tr>
 <tr>
@@ -602,7 +601,7 @@
 <td><a href="#">Jeremy Massey</a></td>
 <td><a href="#">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</a>
 </td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Tue, Nov 25</td>
 </tr>
 <tr>
@@ -625,7 +624,7 @@
 <label></label>
 </div>
 </td>
-<td><a href="#">Grant Franco</a> <span class="badge bg-warning nk-fg-dark">Finance</span></td>
+<td><a href="#">Grant Franco</a> <span class="badge bg-warning">Finance</span></td>
 <td><a href="#">Etiam maximus tellus a turpis tempor mollis.</a></td>
 <td></td>
 <td class="text-end mail-date">Mon, Oct 19</td>
@@ -639,7 +638,7 @@
 </td>
 <td><a href="#">Ferdinand Meadows</a></td>
 <td><a href="#">Aenean hendrerit ligula eget augue gravida semper.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sat, Aug 29</td>
 </tr>
 <tr>
@@ -652,7 +651,7 @@
 <td><a href="#">Ivor Rios</a> <span class="badge bg-info">Social</span>
 </td>
 <td><a href="#">Sed quis augue in nunc venenatis finibus.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sat, Dec 12</td>
 </tr>
 <tr>
@@ -677,7 +676,7 @@
 <td><a href="#">Henry Patterson</a></td>
 <td><a href="#">Aliquam nec justo interdum, ornare mi non, elementum
 														lacus.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Thu, Aug 06</td>
 </tr>
 <tr>
@@ -701,7 +700,7 @@
 </td>
 <td><a href="#">Joseph Hurley</a></td>
 <td><a href="#">Nullam tempus leo id urna sagittis blandit.</a></td>
-<td><i class="bi bi-paperclip"></i></td>
+<td><i aria-hidden="true" class="bi bi-paperclip"></i></td>
 <td class="text-end mail-date">Sun, Aug 10</td>
 </tr>
 <tr>
@@ -722,7 +721,7 @@
 </div>
 </div>
 <div class="card-footer">
-<i class="bi bi-eye"> </i> 6 unread
+<i aria-hidden="true" class="bi bi-eye"> </i> 6 unread
                             </div>
 </div>
 </div>

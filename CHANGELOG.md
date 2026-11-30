@@ -9,6 +9,8 @@ All notable changes to the Nalika admin dashboard template.
 - Add a shared sidebar and toolbar, searchable page dialog and mobile navigation drawer.
 - Migrate menus, dialogs, form controls, accordions and responsive grid classes.
 - Add month/quarter sales chart grouping and a CSV export.
+- Bundle Bootstrap Icons locally and replace broken glyph references.
+- Improve dark theme contrast across controls, data views, alerts and dialogs.
 
 ## [3.0.0] - 2026-11-27
 

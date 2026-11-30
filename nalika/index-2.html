@@ -17,10 +17,9 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -43,7 +42,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details open>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -352,7 +351,7 @@
 <div id="pmRadial1" style="height:120px;"></div>
 <div class="nk-pm-card-value">12</div>
 <div class="nk-pm-card-label">Active Projects</div>
-<span class="badge bg-success mt-1"><i class="bi bi-arrow-up"></i> 3 this week</span>
+<span class="badge bg-success mt-1"><i aria-hidden="true" class="bi bi-arrow-up"></i> 3 this week</span>
 </div>
 </div>
 <div class="lg:col-3 md:col-6">
@@ -360,7 +359,7 @@
 <div id="pmRadial2" style="height:120px;"></div>
 <div class="nk-pm-card-value">8</div>
 <div class="nk-pm-card-label">Tasks Due Today</div>
-<span class="badge bg-warning nk-fg-dark mt-1"><i class="bi bi-clock"></i> 3 urgent</span>
+<span class="badge bg-warning mt-1"><i aria-hidden="true" class="bi bi-clock"></i> 3 urgent</span>
 </div>
 </div>
 <div class="lg:col-3 md:col-6">
@@ -368,7 +367,7 @@
 <div id="pmRadial3" style="height:120px;"></div>
 <div class="nk-pm-card-value">65%</div>
 <div class="nk-pm-card-label">Sprint Progress</div>
-<span class="badge bg-info mt-1"><i class="bi bi-arrow-up"></i> On track</span>
+<span class="badge bg-info mt-1"><i aria-hidden="true" class="bi bi-arrow-up"></i> On track</span>
 </div>
 </div>
 <div class="lg:col-3 md:col-6">
@@ -376,7 +375,7 @@
 <div id="pmRadial4" style="height:120px;"></div>
 <div class="nk-pm-card-value">23</div>
 <div class="nk-pm-card-label">Completed This Week</div>
-<span class="badge bg-success mt-1"><i class="bi bi-arrow-up"></i> 15% more</span>
+<span class="badge bg-success mt-1"><i aria-hidden="true" class="bi bi-arrow-up"></i> 15% more</span>
 </div>
 </div>
 </div>
@@ -388,7 +387,7 @@
 <div class="white-box">
 <div class="d-flex justify-content-between align-items-center mb-3">
 <h3 class="box-title mb-0">Sprint 14 Tasks</h3>
-<a class="fg-info text-decoration-none" href="kanban-board.html" style="font-size:13px;">View Board <i class="bi bi-arrow-right"></i></a>
+<a class="fg-info text-decoration-none" href="kanban-board.html" style="font-size:13px;">View Board <i aria-hidden="true" class="bi bi-arrow-right"></i></a>
 </div>
 <div class="nk-pm-kanban-compact nk-kanban-columns">
 <!-- Todo Column -->
@@ -400,17 +399,17 @@
 </div>
 <div class="kanban-card-list" id="pmKanbanTodo" style="min-height:120px;">
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#775dd0; font-size:10px;">Design</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-primary">Design</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Update landing page hero section</div>
 <small class="fg-2">Due Feb 18</small>
 </div>
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#008ffb; font-size:10px;">Backend</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-info">Backend</span></div>
 <div class="nk-fg-white" style="font-size:13px;">API rate limiting middleware</div>
 <small class="fg-2">Due Feb 19</small>
 </div>
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#00e396; font-size:10px;">Testing</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-success">Testing</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Write E2E tests for checkout</div>
 <small class="fg-2">Due Feb 20</small>
 </div>
@@ -425,12 +424,12 @@
 </div>
 <div class="kanban-card-list" id="pmKanbanProgress" style="min-height:120px;">
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#ff4560; font-size:10px;">Bug Fix</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-danger">Bug Fix</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Fix payment gateway timeout</div>
 <small class="fg-2">Due Feb 15</small>
 </div>
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#775dd0; font-size:10px;">Design</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-primary">Design</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Mobile responsive navigation</div>
 <small class="fg-2">Due Feb 16</small>
 </div>
@@ -445,17 +444,17 @@
 </div>
 <div class="kanban-card-list" id="pmKanbanDone" style="min-height:120px;">
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#008ffb; font-size:10px;">Backend</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-info">Backend</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Database migration script</div>
 <small class="fg-2">Completed Feb 12</small>
 </div>
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#00e396; font-size:10px;">Testing</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-success">Testing</span></div>
 <div class="nk-fg-white" style="font-size:13px;">Unit tests for auth module</div>
 <small class="fg-2">Completed Feb 11</small>
 </div>
 <div class="kanban-card mb-2">
-<div class="kanban-card-labels mb-1"><span class="badge" style="background:#feb019; font-size:10px;">DevOps</span></div>
+<div class="kanban-card-labels mb-1"><span class="badge theme-warning">DevOps</span></div>
 <div class="nk-fg-white" style="font-size:13px;">CI/CD pipeline optimization</div>
 <small class="fg-2">Completed Feb 10</small>
 </div>
@@ -470,7 +469,7 @@
 <div data-simplebar="" style="max-height:350px;">
 <div class="d-flex align-items-start mb-3">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#00e396; font-size:14px;">
-<i class="bi bi-check-lg"></i>
+<i aria-hidden="true" class="bi bi-check-lg"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">Sarah completed "Database migration"</div>
@@ -479,7 +478,7 @@
 </div>
 <div class="d-flex align-items-start mb-3">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#008ffb; font-size:14px;">
-<i class="bi bi-chat-dots"></i>
+<i aria-hidden="true" class="bi bi-chat-dots"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">Mike commented on "API rate limiting"</div>
@@ -488,7 +487,7 @@
 </div>
 <div class="d-flex align-items-start mb-3">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#feb019; font-size:14px;">
-<i class="bi bi-arrow-left-right"></i>
+<i aria-hidden="true" class="bi bi-arrow-left-right"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">Alex moved "Fix payment" to In Progress</div>
@@ -497,7 +496,7 @@
 </div>
 <div class="d-flex align-items-start mb-3">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#ff4560; font-size:14px;">
-<i class="bi bi-flag"></i>
+<i aria-hidden="true" class="bi bi-flag"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">Sprint 14 deadline updated to Feb 21</div>
@@ -506,7 +505,7 @@
 </div>
 <div class="d-flex align-items-start mb-3">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#775dd0; font-size:14px;">
-<i class="bi bi-person-plus"></i>
+<i aria-hidden="true" class="bi bi-person-plus"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">Lisa joined the Design team</div>
@@ -515,7 +514,7 @@
 </div>
 <div class="d-flex align-items-start">
 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#00e396; font-size:14px;">
-<i class="bi bi-rocket-takeoff"></i>
+<i aria-hidden="true" class="bi bi-rocket-takeoff"></i>
 </div>
 <div class="ms-3">
 <div class="nk-fg-white" style="font-size:13px;">v2.4.1 deployed to production</div>
@@ -615,37 +614,37 @@
 <div class="row g-2">
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(0,227,150,0.1); color:#00e396;">
-<i class="bi bi-plus-circle" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-plus-circle" style="font-size:24px;"></i>
 <span>New Task</span>
 </a>
 </div>
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(0,143,251,0.1); color:#008ffb;">
-<i class="bi bi-lightning" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-lightning" style="font-size:24px;"></i>
 <span>New Sprint</span>
 </a>
 </div>
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(254,176,25,0.1); color:#feb019;">
-<i class="bi bi-calendar-event" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-calendar-event" style="font-size:24px;"></i>
 <span>Schedule Meeting</span>
 </a>
 </div>
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(119,93,208,0.1); color:#775dd0;">
-<i class="bi bi-file-earmark-bar-graph" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-file-earmark-bar-graph" style="font-size:24px;"></i>
 <span>Generate Report</span>
 </a>
 </div>
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(255,69,96,0.1); color:#ff4560;">
-<i class="bi bi-person-plus" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-person-plus" style="font-size:24px;"></i>
 <span>Invite Member</span>
 </a>
 </div>
 <div class="col-6">
 <a class="nk-pm-quick-action" href="#" style="background:rgba(6,182,212,0.1); color:#06b6d4;">
-<i class="bi bi-archive" style="font-size:24px;"></i>
+<i aria-hidden="true" class="bi bi-archive" style="font-size:24px;"></i>
 <span>View Archive</span>
 </a>
 </div>

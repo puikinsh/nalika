@@ -17,10 +17,10 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
+
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -43,7 +43,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -340,7 +340,6 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-
 <div class="header-advance-area">
 <div class="breadcome-area">
 <div class="container-fluid">
@@ -351,7 +350,7 @@
 <div class="lg:col-6 md:col-6 sm:col-6 col-6">
 <div class="breadcomb-wp">
 <div class="breadcomb-icon">
-<i class="icon nalika-home"></i>
+<i aria-hidden="true" class="nalika-home bi bi-house"></i>
 </div>
 <div class="breadcomb-ctn">
 <h2>Product Cart</h2>
@@ -361,7 +360,7 @@
 </div>
 <div class="lg:col-6 md:col-6 sm:col-6 col-6">
 <div class="breadcomb-report">
-<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i class="icon nalika-download"></i></button>
+<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i aria-hidden="true" class="nalika-download bi bi-download"></i></button>
 </div>
 </div>
 </div>
@@ -379,16 +378,16 @@
 <!-- Cart Stepper Navigation -->
 <ul class="nav nav-tabs mb-4" id="cartSteps" role="tablist">
 <li class="nav-item" role="presentation">
-<button class="nav-link active" data-bs-target="#step1" data-bs-toggle="tab" id="step1-tab" role="tab" type="button"><i class="bi bi-cart3 me-1"></i> Shopping Cart</button>
+<button class="nav-link active" data-bs-target="#step1" data-bs-toggle="tab" id="step1-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-cart3 me-1"></i> Shopping Cart</button>
 </li>
 <li class="nav-item" role="presentation">
-<button class="nav-link" data-bs-target="#step2" data-bs-toggle="tab" id="step2-tab" role="tab" type="button"><i class="bi bi-truck me-1"></i> Delivery Details</button>
+<button class="nav-link" data-bs-target="#step2" data-bs-toggle="tab" id="step2-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-truck me-1"></i> Delivery Details</button>
 </li>
 <li class="nav-item" role="presentation">
-<button class="nav-link" data-bs-target="#step3" data-bs-toggle="tab" id="step3-tab" role="tab" type="button"><i class="bi bi-credit-card me-1"></i> Payment</button>
+<button class="nav-link" data-bs-target="#step3" data-bs-toggle="tab" id="step3-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-credit-card me-1"></i> Payment</button>
 </li>
 <li class="nav-item" role="presentation">
-<button class="nav-link" data-bs-target="#step4" data-bs-toggle="tab" id="step4-tab" role="tab" type="button"><i class="bi bi-check-circle me-1"></i> Confirmation</button>
+<button class="nav-link" data-bs-target="#step4" data-bs-toggle="tab" id="step4-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-check-circle me-1"></i> Confirmation</button>
 </li>
 </ul>
 <div class="tab-content" id="cartStepsContent">
@@ -483,7 +482,7 @@
 </div>
 </div>
 <div class="text-end mt-3">
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()">Continue to Delivery <i class="bi bi-arrow-right ms-1"></i></button>
+<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()">Continue to Delivery <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
 </div>
 </div>
 <!-- Step 2: Delivery Details -->
@@ -531,8 +530,8 @@
 </div>
 </div>
 <div class="d-flex justify-content-between mt-3">
-<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step1-tab')).show()"><i class="bi bi-arrow-left me-1"></i> Back to Cart</button>
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step3-tab')).show()">Continue to Payment <i class="bi bi-arrow-right ms-1"></i></button>
+<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step1-tab')).show()"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Cart</button>
+<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step3-tab')).show()">Continue to Payment <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
 </div>
 </div>
 <!-- Step 3: Payment Details -->
@@ -599,17 +598,17 @@
 </div>
 </div>
 <div class="d-flex justify-content-between mt-3">
-<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()"><i class="bi bi-arrow-left me-1"></i> Back to Delivery</button>
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step4-tab')).show()">Place Order <i class="bi bi-check-circle ms-1"></i></button>
+<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Delivery</button>
+<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step4-tab')).show()">Place Order <i aria-hidden="true" class="bi bi-check-circle ms-1"></i></button>
 </div>
 </div>
 <!-- Step 4: Confirmation -->
 <div class="tab-pane fade" id="step4" role="tabpanel">
 <div class="product-confarmation text-center py-4">
-<i class="bi bi-check-circle" style="font-size:48px; color:#03a9f4;"></i>
+<i aria-hidden="true" class="bi bi-check-circle" style="font-size:48px; color:#03a9f4;"></i>
 <h2 class="mt-3">Order Confirmed</h2>
 <p class="fg-2">Your order has been placed successfully. You will receive a confirmation email with your order details and tracking information shortly.</p>
-<button class="btn btn-solid theme-primary mt-2"><i class="bi bi-box-seam me-1"></i> Track Order</button>
+<button class="btn btn-solid theme-primary mt-2"><i aria-hidden="true" class="bi bi-box-seam me-1"></i> Track Order</button>
 </div>
 </div>
 </div>

@@ -120,7 +120,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 ### UI Components
 
-- **Bootstrap Icons 1.13.1**: Complete icon system (replaced Font Awesome + Glyphicons)
+- **Bootstrap Icons 1.13.1**: Vendored icon CSS and WOFF2 font
 - **SweetAlert2**: Beautiful notification dialogs
 - **AOS**: Scroll-triggered animations
 - **SimpleBar**: Custom scrollbars for sidebar and dropdowns
@@ -211,11 +211,12 @@ nalika/
   css/responsive.css  Breakpoints (768px, 992px, 1169px)
   css/nalika-icon.css Custom icon font definitions
   js/main.js          Central vanilla JS (~440 lines, modular)
-  fonts/              Custom nalika icon font (local)
+  fonts/              Original template font assets
   img/                SVG placeholders organized by feature
   pdf/                Sample PDF for viewer page
 documentation/        Template guide
 vendor/bootstrap/     Versioned Bootstrap CSS and JS
+vendor/bootstrap-icons/  Local stylesheet and icon font
 ```
 
 **Documentation:** [View Template Documentation](https://colorlib.com/polygon/nalika/documentation/index.html)

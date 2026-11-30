@@ -17,10 +17,10 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
+
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -51,7 +51,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -348,7 +348,6 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-
 <div class="header-advance-area">
 <div class="breadcome-area">
 <div class="container-fluid">
@@ -359,7 +358,7 @@
 <div class="lg:col-6 md:col-6 sm:col-6 col-6">
 <div class="breadcomb-wp">
 <div class="breadcomb-icon">
-<i class="icon nalika-home"></i>
+<i aria-hidden="true" class="nalika-home bi bi-house"></i>
 </div>
 <div class="breadcomb-ctn">
 <h2>Product Edit</h2>
@@ -369,7 +368,7 @@
 </div>
 <div class="lg:col-6 md:col-6 sm:col-6 col-6">
 <div class="breadcomb-report">
-<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i class="icon nalika-download"></i></button>
+<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i aria-hidden="true" class="nalika-download bi bi-download"></i></button>
 </div>
 </div>
 </div>
@@ -388,9 +387,9 @@
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="review-tab-pro-inner">
 <ul class="tab-review-design nav nav-tabs" id="myTab3" role="tablist">
-<li class="nav-item"><a class="nav-link active" data-bs-target="#description" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="icon nalika-edit"></i> Product Edit</a></li>
-<li class="nav-item"><a class="nav-link" data-bs-target="#reviews" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="icon nalika-picture"></i> Pictures</a></li>
-<li class="nav-item"><a class="nav-link" data-bs-target="#INFORMATION" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="icon nalika-chat"></i> Review</a></li>
+<li class="nav-item"><a class="nav-link active" data-bs-target="#description" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-edit bi bi-pencil-square"></i> Product Edit</a></li>
+<li class="nav-item"><a class="nav-link" data-bs-target="#reviews" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-picture bi bi-image"></i> Pictures</a></li>
+<li class="nav-item"><a class="nav-link" data-bs-target="#INFORMATION" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-chat bi bi-chat-dots"></i> Review</a></li>
 </ul>
 <div class="tab-content custom-product-edit" id="myTabContent">
 <div class="product-tab-list tab-pane fade show active" id="description">
@@ -398,23 +397,23 @@
 <div class="lg:col-6 md:col-6 sm:col-6 col-12">
 <div class="review-content-section">
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-user"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-user bi bi-person"></i></span>
 <input class="form-control" placeholder="First Name" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-edit"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-edit bi bi-pencil-square"></i></span>
 <input class="form-control" placeholder="Product Title" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="bi bi-usd"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="bi bi-currency-dollar"></i></span>
 <input class="form-control" placeholder="Regular Price" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-new-file"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-new-file bi bi-file-earmark-plus"></i></span>
 <input class="form-control" placeholder="Tax" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-favorites"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-favorites bi bi-star"></i></span>
 <input class="form-control" placeholder="Quantity" type="text"/>
 </div>
 </div>
@@ -422,19 +421,19 @@
 <div class="lg:col-6 md:col-6 sm:col-6 col-12">
 <div class="review-content-section">
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-user"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-user bi bi-person"></i></span>
 <input class="form-control" placeholder="Last Name" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-favorites-button"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-favorites-button bi bi-star"></i></span>
 <input class="form-control" placeholder="Product Description" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="bi bi-usd"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="bi bi-currency-dollar"></i></span>
 <input class="form-control" placeholder="Sale Price" type="text"/>
 </div>
 <div class="input-group mg-b-pro-edt">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-like"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-like bi bi-heart"></i></span>
 <input class="form-control" placeholder="Category" type="text"/>
 </div>
 <select class="form-control pro-edt-select form-control-primary" name="select">
@@ -655,15 +654,15 @@
 </div>
 </div>
 <div class="input-group mg-b-15 mg-t-15">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-user"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-user bi bi-person"></i></span>
 <input class="form-control" placeholder="User Name" type="text"/>
 </div>
 <div class="input-group mg-b-15">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-user"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-user bi bi-person"></i></span>
 <input class="form-control" placeholder="Last Name" type="text"/>
 </div>
 <div class="input-group mg-b-15">
-<span class="input-group-text"><i aria-hidden="true" class="icon nalika-mail"></i></span>
+<span class="input-group-text"><i aria-hidden="true" class="nalika-mail bi bi-envelope"></i></span>
 <input class="form-control" placeholder="Email" type="text"/>
 </div>
 <div class="mb-3 review-pro-edt mg-b-0-pt">

@@ -17,10 +17,10 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
+
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -46,7 +46,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -343,7 +343,6 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-
 <div class="header-advance-area">
 <div class="breadcome-area">
 <div class="container-fluid">
@@ -355,7 +354,7 @@
 <div class="breadcome-heading">
 <form class="" role="search">
 <input class="form-control" placeholder="Search..." type="text"/>
-<a href=""><i class="bi bi-search"></i></a>
+<a aria-label="Search" href=""><i aria-hidden="true" class="bi bi-search"></i></a>
 </form>
 </div>
 </div>
@@ -382,9 +381,9 @@
 <div class="white-box">
 <h3 class="box-title">Basic Tabs</h3>
 <ul class="nav nav-tabs nk-tabs" role="tablist">
-<li class="nav-item"><button class="nav-link active" data-bs-target="#basicHome" data-bs-toggle="tab" type="button"><i class="bi bi-house me-1"></i>Home</button></li>
-<li class="nav-item"><button class="nav-link" data-bs-target="#basicProfile" data-bs-toggle="tab" type="button"><i class="bi bi-person me-1"></i>Profile</button></li>
-<li class="nav-item"><button class="nav-link" data-bs-target="#basicMessages" data-bs-toggle="tab" type="button"><i class="bi bi-chat me-1"></i>Messages</button></li>
+<li class="nav-item"><button class="nav-link active" data-bs-target="#basicHome" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-house me-1"></i>Home</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#basicProfile" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-person me-1"></i>Profile</button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#basicMessages" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-chat me-1"></i>Messages</button></li>
 <li class="nav-item"><button class="nav-link disabled" disabled="" type="button">Disabled</button></li>
 </ul>
 <div class="tab-content nk-tab-content">
@@ -392,8 +391,8 @@
 <h6 class="nk-fg-white mb-2">Welcome Home</h6>
 <p>This is the home tab with standard Bootstrap 5 navigation styling. Tabs provide a clean way to organize related content into separate views that users can switch between.</p>
 <div class="d-flex gap-2 mt-3">
-<span class="badge bg-info"><i class="bi bi-eye me-1"></i>2,847 views</span>
-<span class="badge bg-success"><i class="bi bi-hand-thumbs-up me-1"></i>148 likes</span>
+<span class="badge bg-info"><i aria-hidden="true" class="bi bi-eye me-1"></i>2,847 views</span>
+<span class="badge bg-success"><i aria-hidden="true" class="bi bi-hand-thumbs-up me-1"></i>148 likes</span>
 </div>
 </div>
 <div class="tab-pane fade" id="basicProfile">
@@ -408,7 +407,7 @@
 <h6 class="nk-fg-white mb-2">Messages</h6>
 <p>Your recent messages appear here. Unread items are highlighted for quick identification.</p>
 <div class="d-flex align-items-center mt-3 p-2 rounded" style="background:#1e3154;">
-<div class="rounded-circle bg-info d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px; height:32px;"><i class="bi bi-envelope-open nk-fg-white" style="font-size:14px;"></i></div>
+<div class="rounded-circle bg-info d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px; height:32px;"><i aria-hidden="true" class="bi bi-envelope-open nk-fg-white" style="font-size:14px;"></i></div>
 <div class="ms-3"><div class="nk-fg-white" style="font-size:13px;">3 new messages from Sarah</div><small class="fg-2">2 minutes ago</small></div>
 </div>
 </div>
@@ -458,18 +457,18 @@
 <div class="tab-pane fade" id="pillReports">
 <p>Available reports for download. Generated reports are cached for 24 hours.</p>
 <div class="list-group list-group-flush mt-3">
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">Monthly Summary <i class="bi bi-download fg-info"></i></a>
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">User Activity Log <i class="bi bi-download fg-info"></i></a>
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">Revenue Report <i class="bi bi-download fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">Monthly Summary <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">User Activity Log <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:#1e3154; color:inherit;">Revenue Report <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
 </div>
 </div>
 <div class="tab-pane fade" id="pillExport">
 <p>Choose your preferred export format:</p>
 <div class="d-flex gap-2 mt-3">
-<button class="btn btn-outline theme-info btn-sm"><i class="bi bi-filetype-csv me-1"></i>CSV</button>
-<button class="btn btn-outline theme-success btn-sm"><i class="bi bi-filetype-xlsx me-1"></i>Excel</button>
-<button class="btn btn-outline theme-danger btn-sm"><i class="bi bi-filetype-pdf me-1"></i>PDF</button>
-<button class="btn btn-outline theme-warning btn-sm"><i class="bi bi-filetype-json me-1"></i>JSON</button>
+<button class="btn btn-outline theme-info btn-sm"><i aria-hidden="true" class="bi bi-filetype-csv me-1"></i>CSV</button>
+<button class="btn btn-outline theme-success btn-sm"><i aria-hidden="true" class="bi bi-filetype-xlsx me-1"></i>Excel</button>
+<button class="btn btn-outline theme-danger btn-sm"><i aria-hidden="true" class="bi bi-filetype-pdf me-1"></i>PDF</button>
+<button class="btn btn-outline theme-warning btn-sm"><i aria-hidden="true" class="bi bi-filetype-json me-1"></i>JSON</button>
 </div>
 </div>
 </div>
@@ -483,10 +482,10 @@
 <h3 class="box-title">Vertical Tabs</h3>
 <div class="d-flex gap-3">
 <ul class="nav nav-pills nk-pills flex-column flex-shrink-0" role="tablist" style="min-width:140px;">
-<li class="nav-item"><button class="nav-link active text-start" data-bs-target="#vertGeneral" data-bs-toggle="tab" type="button"><i class="bi bi-gear me-2"></i>General</button></li>
-<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertSecurity" data-bs-toggle="tab" type="button"><i class="bi bi-shield-lock me-2"></i>Security</button></li>
-<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertNotify" data-bs-toggle="tab" type="button"><i class="bi bi-bell me-2"></i>Alerts</button></li>
-<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertBilling" data-bs-toggle="tab" type="button"><i class="bi bi-credit-card me-2"></i>Billing</button></li>
+<li class="nav-item"><button class="nav-link active text-start" data-bs-target="#vertGeneral" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-gear me-2"></i>General</button></li>
+<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertSecurity" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-shield-lock me-2"></i>Security</button></li>
+<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertNotify" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-bell me-2"></i>Alerts</button></li>
+<li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertBilling" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-credit-card me-2"></i>Billing</button></li>
 </ul>
 <div class="tab-content nk-tab-content flex-grow-1 mt-0 pt-0" style="border-left:1px solid #1e3154; padding-left:20px;">
 <div class="tab-pane fade show active" id="vertGeneral">
@@ -540,18 +539,18 @@
 <div class="white-box">
 <h3 class="box-title">Icon Tabs</h3>
 <ul class="nav nav-pills nk-icon-tabs justify-content-center" role="tablist">
-<li class="nav-item"><button class="nav-link active" data-bs-target="#iconDash" data-bs-toggle="tab" title="Dashboard" type="button"><i class="bi bi-speedometer2"></i><span>Dashboard</span></button></li>
-<li class="nav-item"><button class="nav-link" data-bs-target="#iconUsers" data-bs-toggle="tab" title="Users" type="button"><i class="bi bi-people"></i><span>Users</span></button></li>
-<li class="nav-item"><button class="nav-link" data-bs-target="#iconOrders" data-bs-toggle="tab" title="Orders" type="button"><i class="bi bi-bag-check"></i><span>Orders</span></button></li>
-<li class="nav-item"><button class="nav-link" data-bs-target="#iconChart" data-bs-toggle="tab" title="Revenue" type="button"><i class="bi bi-graph-up-arrow"></i><span>Revenue</span></button></li>
+<li class="nav-item"><button class="nav-link active" data-bs-target="#iconDash" data-bs-toggle="tab" title="Dashboard" type="button"><i aria-hidden="true" class="bi bi-speedometer2"></i><span>Dashboard</span></button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#iconUsers" data-bs-toggle="tab" title="Users" type="button"><i aria-hidden="true" class="bi bi-people"></i><span>Users</span></button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#iconOrders" data-bs-toggle="tab" title="Orders" type="button"><i aria-hidden="true" class="bi bi-bag-check"></i><span>Orders</span></button></li>
+<li class="nav-item"><button class="nav-link" data-bs-target="#iconChart" data-bs-toggle="tab" title="Revenue" type="button"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i><span>Revenue</span></button></li>
 </ul>
 <div class="tab-content nk-tab-content">
 <div class="tab-pane fade show active" id="iconDash">
 <div class="row g-2 text-center">
-<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i class="bi bi-arrow-up-right fg-success"></i> <span class="nk-fg-white fw-bold">12.5%</span><br/><small>Growth</small></div></div>
-<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i class="bi bi-clock fg-warning"></i> <span class="nk-fg-white fw-bold">4.2s</span><br/><small>Load Time</small></div></div>
-<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i class="bi bi-check-circle fg-info"></i> <span class="nk-fg-white fw-bold">99.9%</span><br/><small>Uptime</small></div></div>
-<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i class="bi bi-exclamation-triangle fg-danger"></i> <span class="nk-fg-white fw-bold">3</span><br/><small>Issues</small></div></div>
+<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-arrow-up-right fg-success"></i> <span class="nk-fg-white fw-bold">12.5%</span><br/><small>Growth</small></div></div>
+<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-clock fg-warning"></i> <span class="nk-fg-white fw-bold">4.2s</span><br/><small>Load Time</small></div></div>
+<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-check-circle fg-info"></i> <span class="nk-fg-white fw-bold">99.9%</span><br/><small>Uptime</small></div></div>
+<div class="col-6"><div class="p-3 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-exclamation-triangle fg-danger"></i> <span class="nk-fg-white fw-bold">3</span><br/><small>Issues</small></div></div>
 </div>
 </div>
 <div class="tab-pane fade" id="iconUsers">
@@ -564,7 +563,7 @@
 <thead><tr style="border-color:#1e3154;"><th>Order</th><th>Customer</th><th>Status</th><th class="text-end">Total</th></tr></thead>
 <tbody>
 <tr style="border-color:#1e3154;"><td class="nk-fg-white">#1042</td><td>John D.</td><td><span class="badge bg-success">Paid</span></td><td class="text-end nk-fg-white">$128</td></tr>
-<tr style="border-color:#1e3154;"><td class="nk-fg-white">#1041</td><td>Anna P.</td><td><span class="badge bg-warning nk-fg-dark">Pending</span></td><td class="text-end nk-fg-white">$245</td></tr>
+<tr style="border-color:#1e3154;"><td class="nk-fg-white">#1041</td><td>Anna P.</td><td><span class="badge bg-warning">Pending</span></td><td class="text-end nk-fg-white">$245</td></tr>
 <tr style="border-color:#1e3154;"><td class="nk-fg-white">#1040</td><td>Mike R.</td><td><span class="badge bg-success">Paid</span></td><td class="text-end nk-fg-white">$89</td></tr>
 </tbody>
 </table></div>
@@ -572,7 +571,7 @@
 <div class="tab-pane fade" id="iconChart">
 <div class="text-center py-3">
 <div style="font-size:36px; font-weight:700; color:#fff;">$24,580</div>
-<small class="fg-success"><i class="bi bi-arrow-up"></i> 18.2% from last month</small>
+<small class="fg-success"><i aria-hidden="true" class="bi bi-arrow-up"></i> 18.2% from last month</small>
 <div class="d-flex justify-content-around mt-4 pt-3" style="border-top:1px solid #1e3154;">
 <div><div class="nk-fg-white fw-bold">$18,200</div><small>Products</small></div>
 <div><div class="nk-fg-white fw-bold">$4,380</div><small>Services</small></div>
@@ -597,8 +596,8 @@
 <div class="tab-content nk-tab-content">
 <div class="tab-pane fade show active" id="fillDay">
 <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom:1px solid #1e3154;">
-<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$1,240</div><small class="fg-success"><i class="bi bi-arrow-up"></i> 8% vs yesterday</small></div>
-<div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i class="bi bi-currency-dollar fg-success" style="font-size:20px;"></i></div>
+<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$1,240</div><small class="fg-success"><i aria-hidden="true" class="bi bi-arrow-up"></i> 8% vs yesterday</small></div>
+<div class="rounded-circle bg-success bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i aria-hidden="true" class="bi bi-currency-dollar fg-success" style="font-size:20px;"></i></div>
 </div>
 <div class="d-flex justify-content-between mb-2"><span>Orders</span><span class="nk-fg-white">24</span></div>
 <div class="d-flex justify-content-between mb-2"><span>Customers</span><span class="nk-fg-white">18</span></div>
@@ -606,8 +605,8 @@
 </div>
 <div class="tab-pane fade" id="fillWeek">
 <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom:1px solid #1e3154;">
-<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$8,640</div><small class="fg-success"><i class="bi bi-arrow-up"></i> 12% vs last week</small></div>
-<div class="rounded-circle bg-info bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i class="bi bi-graph-up fg-info" style="font-size:20px;"></i></div>
+<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$8,640</div><small class="fg-success"><i aria-hidden="true" class="bi bi-arrow-up"></i> 12% vs last week</small></div>
+<div class="rounded-circle bg-info bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i aria-hidden="true" class="bi bi-graph-up fg-info" style="font-size:20px;"></i></div>
 </div>
 <div class="d-flex justify-content-between mb-2"><span>Orders</span><span class="nk-fg-white">168</span></div>
 <div class="d-flex justify-content-between mb-2"><span>Customers</span><span class="nk-fg-white">134</span></div>
@@ -615,8 +614,8 @@
 </div>
 <div class="tab-pane fade" id="fillMonth">
 <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom:1px solid #1e3154;">
-<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$34,580</div><small class="fg-warning"><i class="bi bi-dash"></i> Same as last month</small></div>
-<div class="rounded-circle bg-warning bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i class="bi bi-calendar3 fg-warning" style="font-size:20px;"></i></div>
+<div><div class="nk-fg-white fw-bold" style="font-size:20px;">$34,580</div><small class="fg-warning"><i aria-hidden="true" class="bi bi-dash"></i> Same as last month</small></div>
+<div class="rounded-circle bg-warning bg-opacity-10 d-flex align-items-center justify-content-center" style="width:48px; height:48px;"><i aria-hidden="true" class="bi bi-calendar3 fg-warning" style="font-size:20px;"></i></div>
 </div>
 <div class="d-flex justify-content-between mb-2"><span>Orders</span><span class="nk-fg-white">712</span></div>
 <div class="d-flex justify-content-between mb-2"><span>Customers</span><span class="nk-fg-white">489</span></div>
@@ -635,18 +634,18 @@
 </ul>
 <div class="tab-content nk-tab-content">
 <div class="tab-pane fade show active" id="ulAll">
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-pdf fg-danger me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Annual Report 2025.pdf</div><small>2.4 MB · Feb 10, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-image fg-info me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">hero-banner.png</div><small>840 KB · Feb 8, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-excel fg-success me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Sales Q4 Data.xlsx</div><small>1.1 MB · Feb 5, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
-<div class="d-flex align-items-center p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-word fg-primary me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Project Proposal.docx</div><small>520 KB · Feb 1, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-pdf fg-danger me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Annual Report 2025.pdf</div><small>2.4 MB · Feb 10, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-image fg-info me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">hero-banner.png</div><small>840 KB · Feb 8, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-excel fg-success me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Sales Q4 Data.xlsx</div><small>1.1 MB · Feb 5, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-word fg-primary me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Project Proposal.docx</div><small>520 KB · Feb 1, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
 </div>
 <div class="tab-pane fade" id="ulDocs">
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-pdf fg-danger me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Annual Report 2025.pdf</div><small>2.4 MB · Feb 10, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-excel fg-success me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Sales Q4 Data.xlsx</div><small>1.1 MB · Feb 5, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
-<div class="d-flex align-items-center p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-word fg-primary me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Project Proposal.docx</div><small>520 KB · Feb 1, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-pdf fg-danger me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Annual Report 2025.pdf</div><small>2.4 MB · Feb 10, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-excel fg-success me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Sales Q4 Data.xlsx</div><small>1.1 MB · Feb 5, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-word fg-primary me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">Project Proposal.docx</div><small>520 KB · Feb 1, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
 </div>
 <div class="tab-pane fade" id="ulImages">
-<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i class="bi bi-file-earmark-image fg-info me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">hero-banner.png</div><small>840 KB · Feb 8, 2026</small></div><i class="bi bi-three-dots-vertical"></i></div>
+<div class="d-flex align-items-center mb-3 p-2 rounded" style="background:#1e3154;"><i aria-hidden="true" class="bi bi-file-earmark-image fg-info me-3" style="font-size:20px;"></i><div class="flex-grow-1"><div class="nk-fg-white" style="font-size:13px;">hero-banner.png</div><small>840 KB · Feb 8, 2026</small></div><i aria-hidden="true" class="bi bi-three-dots-vertical"></i></div>
 <p class="text-center mt-3"><small>1 image file found</small></p>
 </div>
 </div>

@@ -2,9 +2,9 @@
 .nalika-refresh :is(.basic-form-area, .sparkline7-list, .product-status-wrap, .breadcome-list) { border-radius: .68rem; }
 .nalika-refresh :is(input, select, textarea).form-control { border-radius: .45rem; }
 .nalika-refresh .nk-overview {
-  background: #1b2a47;
-  color: #f2f6ff;
-  border: 1px solid #364b6b;
+  background: var(--nk-surface);
+  color: var(--nk-text);
+  border: 1px solid var(--nk-line);
   border-radius: .9rem;
   padding: clamp(1.15rem, 4vw, 2.25rem);
 }
@@ -64,13 +64,14 @@
   border: 1px solid var(--nk-line);
   border-radius: .8rem;
   background: var(--nk-surface);
+  box-shadow: 0 1px 2px #090e1930;
 }
 .nk-metric[data-color="red"] { --nk-metric-ink: #ff9b9a; }
 .nk-metric[data-color="blue"] { --nk-metric-ink: #84d3ff; }
 .nk-metric[data-color="violet"] { --nk-metric-ink: #ceb6fb; }
 .nk-metric-title, .nk-metric-change { display: flex; align-items: center; gap: .5rem; }
 .nk-metric-title { justify-content: space-between; }
-.nk-metric-title h2 { margin: 0; color: var(--nk-muted); font-size: .83rem; line-height: 1.25; }
+.nk-metric-title h2 { margin: 0; color: var(--nk-muted); font-size: .9rem; line-height: 1.25; }
 .nk-metric-title > i {
   display: grid;
   place-items: center;
@@ -84,13 +85,13 @@
 .nk-metric-value {
   color: var(--nk-text);
   margin: .45rem 0;
-  font-size: clamp(1.38rem, 2.55vw, 2.1rem);
+  font-size: clamp(1.42rem, 2.45vw, 2.18rem);
   font-weight: 725;
   letter-spacing: -.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
-.nk-metric-change { margin: 0; color: var(--nk-muted); font-size: .73rem; flex-wrap: wrap; }
+.nk-metric-change { margin: 0; color: var(--nk-muted); font-size: .82rem; flex-wrap: wrap; }
 .nk-metric-change > span {
   border-radius: .35rem;
   background: color-mix(in srgb, var(--nk-metric-ink) 12%, transparent);

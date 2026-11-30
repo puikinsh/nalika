@@ -17,10 +17,10 @@
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
 <!-- Bootstrap Icons 1.13.1
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
 <!-- nalika Icon CSS
 		============================================ -->
-<link href="css/nalika-icon.css" rel="stylesheet"/>
+
 <!-- AOS 2.3.4 CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
@@ -46,7 +46,7 @@
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
-  <a class="nk-brand" href="index.html"><img src="img/logo/logo.png" alt="Nalika" width="95" height="24"></a>
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
   <nav class="nk-navigation" aria-label="Workspace pages">
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
@@ -343,7 +343,6 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-
 <div class="header-advance-area">
 <div class="breadcome-area">
 <div class="container-fluid">
@@ -355,7 +354,7 @@
 <div class="breadcome-heading">
 <form class="" role="search">
 <input class="form-control" placeholder="Search..." type="text"/>
-<a href=""><i class="bi bi-search"></i></a>
+<a aria-label="Search" href=""><i aria-hidden="true" class="bi bi-search"></i></a>
 </form>
 </div>
 </div>
@@ -381,7 +380,7 @@
 <!-- Default Accordion — FAQ -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-question-circle me-2"></i>Default Accordion — FAQ</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-question-circle me-2"></i>Default Accordion — FAQ</h6>
 <p class="nk-section-desc">Standard accordion with single-open behavior. Click a header to expand.</p>
 <div class="accordion nk-accordion" id="accDefault">
 <details class="accordion-item" id="defOne" name="nk-1-accDefault" open=""><summary class="accordion-summary">
@@ -410,11 +409,11 @@
 <!-- Flush Accordion — Settings -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-sliders me-2"></i>Flush Accordion — Settings</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-sliders me-2"></i>Flush Accordion — Settings</h6>
 <p class="nk-section-desc">Borderless flush variant. Blends into the card background.</p>
 <div class="accordion accordion-flush nk-accordion nk-accordion-flush" id="accFlush">
 <details class="accordion-item" id="flushOne" name="nk-2-accFlush" open=""><summary class="accordion-summary">
-<i class="bi bi-person me-2"></i> Profile Settings
+<i aria-hidden="true" class="bi bi-person me-2"></i> Profile Settings
                                     </summary><div class="accordion-body">
 <div class="row g-3">
 <div class="md:col-6">
@@ -432,7 +431,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="flushTwo" name="nk-2-accFlush"><summary class="accordion-summary">
-<i class="bi bi-bell me-2"></i> Notification Preferences
+<i aria-hidden="true" class="bi bi-bell me-2"></i> Notification Preferences
                                     </summary><div class="accordion-body">
 <div class="d-flex justify-content-between align-items-center mb-3">
 <span>Email notifications</span>
@@ -452,7 +451,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="flushThree" name="nk-2-accFlush"><summary class="accordion-summary">
-<i class="bi bi-shield-lock me-2"></i> Privacy &amp; Security
+<i aria-hidden="true" class="bi bi-shield-lock me-2"></i> Privacy &amp; Security
                                     </summary><div class="accordion-body">
 <div class="d-flex justify-content-between align-items-center mb-3">
 <span>Two-factor authentication</span>
@@ -472,7 +471,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="flushFour" name="nk-2-accFlush"><summary class="accordion-summary">
-<i class="bi bi-palette me-2"></i> Appearance
+<i aria-hidden="true" class="bi bi-palette me-2"></i> Appearance
                                     </summary><div class="accordion-body">
 <div class="d-flex justify-content-between align-items-center mb-3">
 <span>Theme</span>
@@ -501,7 +500,7 @@
 <!-- Always Open — Features -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-arrows-expand me-2"></i>Always Open — Features</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-arrows-expand me-2"></i>Always Open — Features</h6>
 <p class="nk-section-desc">Multiple panels can stay open simultaneously. No <code>data-bs-parent</code>.</p>
 <div class="accordion nk-accordion" id="accAlways">
 <details class="accordion-item" id="aoOne" open=""><summary class="accordion-summary">
@@ -535,11 +534,11 @@
 <!-- Icon Accordion — Order Status -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-box-seam me-2"></i>Icon Accordion — Order Tracking</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-box-seam me-2"></i>Icon Accordion — Order Tracking</h6>
 <p class="nk-section-desc">Accordion headers with status icons and badges.</p>
 <div class="accordion nk-accordion nk-icon-accordion" id="accIcon">
 <details class="accordion-item" id="iconOne" name="nk-4-accIcon" open=""><summary class="accordion-summary">
-<i class="bi bi-check-circle-fill fg-success me-2"></i>
+<i aria-hidden="true" class="bi bi-check-circle-fill fg-success me-2"></i>
                                         Order Confirmed
                                         <span class="badge bg-success ms-auto me-3">Complete</span>
 </summary><div class="accordion-body">
@@ -554,7 +553,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="iconTwo" name="nk-4-accIcon"><summary class="accordion-summary">
-<i class="bi bi-truck fg-info me-2"></i>
+<i aria-hidden="true" class="bi bi-truck fg-info me-2"></i>
                                         Shipped
                                         <span class="badge bg-info ms-auto me-3">In Transit</span>
 </summary><div class="accordion-body">
@@ -569,9 +568,9 @@
 </div>
 </div></details>
 <details class="accordion-item" id="iconThree" name="nk-4-accIcon"><summary class="accordion-summary">
-<i class="bi bi-geo-alt fg-warning me-2"></i>
+<i aria-hidden="true" class="bi bi-geo-alt fg-warning me-2"></i>
                                         Out for Delivery
-                                        <span class="badge bg-warning nk-fg-dark ms-auto me-3">Today</span>
+                                        <span class="badge bg-warning ms-auto me-3">Today</span>
 </summary><div class="accordion-body">
 <div class="d-flex justify-content-between mb-2">
 <span>Driver</span><span class="nk-fg-white">Michael R.</span>
@@ -584,7 +583,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="iconFour" name="nk-4-accIcon"><summary class="accordion-summary">
-<i class="bi bi-house-door fg-2 me-2"></i>
+<i aria-hidden="true" class="bi bi-house-door fg-2 me-2"></i>
                                         Delivered
                                         <span class="badge bg-secondary ms-auto me-3">Pending</span>
 </summary><div class="accordion-body">
@@ -599,32 +598,32 @@
 <!-- Bordered Accordion — Activity Log -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-clock-history me-2"></i>Bordered Accordion — Activity</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-clock-history me-2"></i>Bordered Accordion — Activity</h6>
 <p class="nk-section-desc">Left-bordered items with color-coded severity levels.</p>
 <div class="accordion nk-accordion nk-bordered-accordion" id="accBordered">
 <details class="accordion-item" id="bordOne" name="nk-5-accBordered" open=""><summary class="accordion-summary">
-<i class="bi bi-check2-circle fg-success me-2"></i>
+<i aria-hidden="true" class="bi bi-check2-circle fg-success me-2"></i>
                                         Deployment Successful
                                         <small class="ms-auto me-3 fg-3">2 min ago</small>
 </summary><div class="accordion-body">
 <strong>v2.4.1</strong> deployed to production. 3 services updated, 0 errors. Build time: 1m 24s. All health checks passed. Rollback available until Feb 15.
                                     </div></details>
 <details class="accordion-item" id="bordTwo" name="nk-5-accBordered"><summary class="accordion-summary">
-<i class="bi bi-exclamation-triangle fg-warning me-2"></i>
+<i aria-hidden="true" class="bi bi-exclamation-triangle fg-warning me-2"></i>
                                         High Memory Usage
                                         <small class="ms-auto me-3 fg-3">18 min ago</small>
 </summary><div class="accordion-body">
                                         Server <strong>node-03</strong> reached 87% memory utilization. Auto-scaling triggered, adding 2 additional instances. Current usage stabilized at 62% across the cluster.
                                     </div></details>
 <details class="accordion-item" id="bordThree" name="nk-5-accBordered"><summary class="accordion-summary">
-<i class="bi bi-x-circle fg-danger me-2"></i>
+<i aria-hidden="true" class="bi bi-x-circle fg-danger me-2"></i>
                                         Failed Login Attempts
                                         <small class="ms-auto me-3 fg-3">1 hr ago</small>
 </summary><div class="accordion-body">
                                         12 failed login attempts detected from IP <strong>203.0.113.42</strong>. Account temporarily locked. Geo-location: Unknown VPN provider. Recommend reviewing firewall rules.
                                     </div></details>
 <details class="accordion-item" id="bordFour" name="nk-5-accBordered"><summary class="accordion-summary">
-<i class="bi bi-info-circle fg-info me-2"></i>
+<i aria-hidden="true" class="bi bi-info-circle fg-info me-2"></i>
                                         Database Backup Complete
                                         <small class="ms-auto me-3 fg-3">3 hrs ago</small>
 </summary><div class="accordion-body">
@@ -636,11 +635,11 @@
 <!-- Nested Accordion — Documentation -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i class="bi bi-folder2-open me-2"></i>Nested Accordion — Documentation</h6>
+<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-folder2-open me-2"></i>Nested Accordion — Documentation</h6>
 <p class="nk-section-desc">Accordion within accordion for hierarchical content.</p>
 <div class="accordion nk-accordion" id="accNested">
 <details class="accordion-item" id="nestOne" name="nk-6-accNested" open=""><summary class="accordion-summary">
-<i class="bi bi-rocket-takeoff me-2"></i> Getting Started
+<i aria-hidden="true" class="bi bi-rocket-takeoff me-2"></i> Getting Started
                                     </summary><div class="accordion-body p-0">
 <div class="accordion accordion-flush nk-accordion nk-nested-inner" id="nestOneInner">
 <details class="accordion-item" id="nestOneA" name="nk-7-nestOneInner"><summary class="accordion-summary">
@@ -661,7 +660,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="nestTwo" name="nk-6-accNested"><summary class="accordion-summary">
-<i class="bi bi-puzzle me-2"></i> Components
+<i aria-hidden="true" class="bi bi-puzzle me-2"></i> Components
                                     </summary><div class="accordion-body p-0">
 <div class="accordion accordion-flush nk-accordion nk-nested-inner" id="nestTwoInner">
 <details class="accordion-item" id="nestTwoA" name="nk-8-nestTwoInner"><summary class="accordion-summary">
@@ -682,7 +681,7 @@
 </div>
 </div></details>
 <details class="accordion-item" id="nestThree" name="nk-6-accNested"><summary class="accordion-summary">
-<i class="bi bi-cloud-arrow-up me-2"></i> Deployment
+<i aria-hidden="true" class="bi bi-cloud-arrow-up me-2"></i> Deployment
                                     </summary><div class="accordion-body">
                                         Deploy to Vercel, Netlify, or any static host. Run <code>npm run build</code> to generate production files. Output directory: <code>dist/</code>. Docker images available at <code>ghcr.io/nalika/dashboard</code>.
                                     </div></details>

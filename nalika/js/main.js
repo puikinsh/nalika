@@ -21,7 +21,8 @@ function initScrollToTop() {
   var btn = document.createElement('a');
   btn.id = 'scrollUp';
   btn.href = '#';
-  btn.innerHTML = '<i class="bi bi-chevron-up"></i>';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="bi bi-chevron-up" aria-hidden="true"></i>';
   btn.style.cssText = 'display:none;position:fixed;bottom:20px;right:20px;z-index:9999;' +
     'width:40px;height:40px;line-height:40px;text-align:center;border-radius:4px;' +
     'background:#ec4445;color:#fff;font-size:18px;text-decoration:none;transition:opacity 0.3s;';
@@ -225,7 +226,7 @@ function initDashboardCharts() {
     ];
     const chart = new ApexCharts(curvedEl, {
       chart: { type: 'area', height: 330, toolbar: { show: false },
-        foreColor: '#abbad0', background: 'transparent' },
+        foreColor: '#b5c3d7', background: 'transparent' },
       series: monthly,
       colors: ['#66e4c3', '#bd9af2'],
       stroke: { curve: 'smooth', width: 2 },
@@ -267,7 +268,7 @@ function initDashboardCharts() {
   if (lineEl) {
     new ApexCharts(lineEl, {
       chart: { type: 'line', height: 350, toolbar: { show: false },
-        foreColor: '#8e8e8e', background: 'transparent' },
+        foreColor: '#b5c3d7', background: 'transparent' },
       series: [
         { name: 'Orders', data: [10, 41, 35, 51, 49, 62, 69, 91, 80, 65, 72, 85] },
         { name: 'Returns', data: [5, 12, 8, 15, 10, 18, 12, 20, 15, 10, 8, 12] },
@@ -286,7 +287,7 @@ function initDashboardCharts() {
     salesHomeEl.textContent = '';
     new ApexCharts(salesHomeEl, {
       chart: { type: 'bar', height: 350, toolbar: { show: false },
-        foreColor: '#8e8e8e', background: 'transparent' },
+        foreColor: '#b5c3d7', background: 'transparent' },
       series: [
         { name: 'Product Sales', data: [44, 55, 41, 67, 22, 43, 36, 52, 24, 58, 46, 65] },
         { name: 'Expenses', data: [13, 23, 20, 8, 13, 27, 18, 22, 10, 16, 24, 12] },
@@ -333,7 +334,7 @@ function initDashboardCharts() {
 function initAnalyticsDashboard() {
   if (typeof ApexCharts === 'undefined') return;
 
-  var darkChart = { foreColor: '#8e8e8e', background: 'transparent' };
+  var darkChart = { foreColor: '#b5c3d7', background: 'transparent' };
   var darkGrid = { borderColor: '#1e3154' };
   var darkTooltip = { theme: 'dark' };
 
@@ -487,7 +488,7 @@ function initAnalyticsDashboard() {
 function initProjectDashboard() {
   if (typeof ApexCharts === 'undefined') return;
 
-  var darkChart = { foreColor: '#8e8e8e', background: 'transparent' };
+  var darkChart = { foreColor: '#b5c3d7', background: 'transparent' };
   var darkGrid = { borderColor: '#1e3154' };
   var darkTooltip = { theme: 'dark' };
 

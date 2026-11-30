@@ -14,7 +14,7 @@ nalika/                    # All template files live here (not repo root)
 ├── css/                   # Theme CSS and feature styles
 ├── js/main.js             # Central vanilla JS init (~440 lines, modular)
 ├── js/                    # Page-specific JavaScript
-├── fonts/                 # Bootstrap Icons (CDN), custom nalika icon font (local)
+├── fonts/                 # Original template font assets
 ├── img/                   # Images by feature (blog, products, etc.)
 ├── style.css              # Main theme stylesheet (dark theme + BS5 compat)
 └── pdf/
@@ -57,7 +57,7 @@ Bootstrap is bundled locally. Optional widget libraries load from a CDN.
 - **Sidebar** is 228px wide on desktop, with a drawer on mobile. Static shell markup is generated with `python3 tools/sync-shell.py`. Drawer and toolbar behavior is in `js/shell.js`.
 - **Common page structure:** shared sidebar and toolbar around `#main-content`.
 - **Bootstrap 6 data attributes** used throughout: `data-bs-toggle`, `data-bs-target`.
-- **Icons:** Bootstrap Icons (`bi bi-*`) + custom nalika icon font (`icon nalika-*`).
+- **Icons:** Bootstrap Icons (`bi bi-*`) from the local `vendor/bootstrap-icons/1.13.1/` stylesheet and WOFF2 font.
 - **AOS initialization** is called outside `DOMContentLoaded` (scripts are at body bottom).
 
 ## Key Files
