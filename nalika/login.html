@@ -106,17 +106,19 @@
 <div class="nk-auth-card mx-auto mb-4">
 <div class="nk-auth-logo mb-2">N<span>alika</span></div>
 <p class="fg-2 mb-4" style="font-size:14px;">Sign in to your dashboard</p>
-<form action="#" id="loginForm">
+<form id="loginForm" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Demo sign-in. Use sample details only.</p>
+<noscript>Enable JavaScript to try the demo.</noscript>
 <div class="mb-3 text-start">
 <label class="form-label" for="username">Email</label>
-<input class="form-control" id="username" name="username" placeholder="you@example.com" required="" type="email"/>
+<input class="form-control" id="username" placeholder="you@example.com" required="" type="email"/>
 </div>
 <div class="mb-3 text-start">
 <label class="form-label d-flex justify-content-between" for="password">
                         Password
                         <a class="text-decoration-none" href="password-recovery.html" style="color:#03a9f4; font-size:12px;">Forgot password?</a>
 </label>
-<input class="form-control" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+<input class="form-control" id="password" placeholder="Enter your password" required="" autocomplete="new-password" type="password"/>
 </div>
 <div class="mb-4 text-start">
 <div class="nk-check-field">
@@ -124,9 +126,10 @@
 <label class="nk-check-label" for="remember">Remember me</label>
 </div>
 </div>
-<button class="btn btn-nk-primary w-100 mb-3" type="submit">Sign In</button>
+<button class="btn btn-nk-primary w-100 mb-3" type="submit" disabled>Sign In</button>
 <div class="nk-divider"><span>or</span></div>
 <a class="btn btn-nk-outline w-100" href="register.html">Create an account</a>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No account was accessed."></p>
 </form>
 </div>
 <a class="text-decoration-none" href="index.html" style="color:var(--nk-muted); font-size:13px;">
@@ -137,5 +140,6 @@
 </div>
 </div>
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
+<script src="js/demo-form.js" defer></script>
 </body>
 </html>

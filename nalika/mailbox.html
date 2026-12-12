@@ -340,41 +340,22 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<div class="header-advance-area">
-<div class="breadcome-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="breadcome-list single-page-breadcome">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcome-heading">
-<form class="" role="search">
-<input class="form-control" placeholder="Search..." type="text"/>
-<a aria-label="Search" href=""><i aria-hidden="true" class="bi bi-search"></i></a>
-</form>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<ul class="breadcome-menu">
-<li><a href="#">Home</a> <span class="bread-slash">/</span>
-</li>
-<li><span class="bread-blod">Inbox</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><main id="main-content" tabindex="-1">
+<!-- nk:breadcrumb -->
+<nav class="nk-breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
+  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  <span aria-current="page">Inbox</span>
+</nav>
+<!-- /nk:breadcrumb -->
+<main id="main-content" tabindex="-1">
 <div class="mailbox-area mg-tb-15">
 <div class="container-fluid">
 <div class="row">
 <div class="md:col-3 sm:col-3 col-12">
-<div class="hpanel responsive-mg-b-30">
+<button type="button" class="nk-mail-toggle btn btn-solid theme-secondary" aria-controls="mail-folders" aria-expanded="false" hidden>
+  <i class="bi bi-folder2" aria-hidden="true"></i> Folders and labels <i class="bi bi-chevron-down" aria-hidden="true"></i>
+</button>
+<div id="mail-folders" class="hpanel responsive-mg-b-30">
 <div class="card-body">
 <ul class="mailbox-list">
 <li class="active">
@@ -456,7 +437,7 @@
 <tr class="unread">
 <td class="">
 <div class="checkbox checkbox-single checkbox-success">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 1 from Jeremy Massey"/>
 <label></label>
 </div>
 </td>
@@ -469,7 +450,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 2 from Marshall Horne"/>
 <label></label>
 </div>
 </td>
@@ -482,7 +463,7 @@
 <tr class="active">
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 3 from Grant Franco"/>
 <label></label>
 </div>
 </td>
@@ -494,7 +475,7 @@
 <tr class="unread active">
 <td class="">
 <div class="checkbox checkbox-single">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 4 from Ferdinand Meadows"/>
 <label></label>
 </div>
 </td>
@@ -506,7 +487,7 @@
 <tr>
 <td class="">
 <div class="checkbox checkbox-single">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 5 from Ivor Rios"/>
 <label></label>
 </div>
 </td>
@@ -519,7 +500,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 6 from Maxwell Murphy"/>
 <label></label>
 </div>
 </td>
@@ -531,7 +512,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 7 from Henry Patterson"/>
 <label></label>
 </div>
 </td>
@@ -544,7 +525,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 8 from Brent Rasmussen"/>
 <label></label>
 </div>
 </td>
@@ -556,7 +537,7 @@
 <tr class="unread">
 <td class="">
 <div class="checkbox checkbox-single checkbox-success">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 9 from Joseph Hurley"/>
 <label></label>
 </div>
 </td>
@@ -568,7 +549,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 10 from Alan Matthews"/>
 <label></label>
 </div>
 </td>
@@ -581,7 +562,7 @@
 <tr class="active">
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 11 from Colby Lynch"/>
 <label></label>
 </div>
 </td>
@@ -594,7 +575,7 @@
 <tr class="unread">
 <td class="">
 <div class="checkbox checkbox-single checkbox-success">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 12 from Jeremy Massey"/>
 <label></label>
 </div>
 </td>
@@ -607,7 +588,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 13 from Marshall Horne"/>
 <label></label>
 </div>
 </td>
@@ -620,7 +601,7 @@
 <tr class="active">
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 14 from Grant Franco"/>
 <label></label>
 </div>
 </td>
@@ -632,7 +613,7 @@
 <tr class="unread active">
 <td class="">
 <div class="checkbox checkbox-single">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 15 from Ferdinand Meadows"/>
 <label></label>
 </div>
 </td>
@@ -644,7 +625,7 @@
 <tr>
 <td class="">
 <div class="checkbox checkbox-single">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 16 from Ivor Rios"/>
 <label></label>
 </div>
 </td>
@@ -657,7 +638,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 17 from Maxwell Murphy"/>
 <label></label>
 </div>
 </td>
@@ -669,7 +650,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 18 from Henry Patterson"/>
 <label></label>
 </div>
 </td>
@@ -682,7 +663,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 19 from Brent Rasmussen"/>
 <label></label>
 </div>
 </td>
@@ -694,7 +675,7 @@
 <tr class="unread">
 <td class="">
 <div class="checkbox checkbox-single checkbox-success">
-<input checked="" type="checkbox"/>
+<input checked="" type="checkbox" aria-label="Select message 20 from Joseph Hurley"/>
 <label></label>
 </div>
 </td>
@@ -706,7 +687,7 @@
 <tr>
 <td class="">
 <div class="checkbox">
-<input type="checkbox"/>
+<input type="checkbox" aria-label="Select message 21 from Alan Matthews"/>
 <label></label>
 </div>
 </td>

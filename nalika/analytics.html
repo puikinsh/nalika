@@ -340,36 +340,14 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<div class="header-advance-area">
-<div class="breadcome-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="breadcome-list">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-wp">
-<div class="breadcomb-icon">
-<i aria-hidden="true" class="nalika-home bi bi-house"></i>
-</div>
-<div class="breadcomb-ctn">
-<h2>Analytics</h2>
-<p>Welcome to Nalika <span class="bread-ntd">Admin Template</span></p>
-</div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-report">
-<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i aria-hidden="true" class="nalika-download bi bi-download"></i></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><main id="main-content" tabindex="-1">
+<!-- nk:breadcrumb -->
+<nav class="nk-breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
+  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  <span aria-current="page">Statistics</span>
+</nav>
+<!-- /nk:breadcrumb -->
+<main id="main-content" tabindex="-1">
 <!-- Single pro tab start-->
 <!-- income order visit user Start -->
 <div class="income-order-visit-user-area">
@@ -626,8 +604,8 @@
 <div class="analysis-progrebar-content">
 <h5>Usage</h5>
 <h2><span class="counter">90</span>%</h2>
-<div class="progress progress-mini">
-<div class="progress-bar" style="width: 68%;"></div>
+<div class="progress progress-mini" role="progressbar" aria-label="Usage" aria-valuenow="90">
+<div class="progress-bar" style="width: 90%;"></div>
 </div>
 <div class="m-t-sm small">
 <p>Server down since 1:32 pm.</p>
@@ -640,8 +618,8 @@
 <div class="analysis-progrebar-content">
 <h5>Memory</h5>
 <h2><span class="counter">70</span>%</h2>
-<div class="progress progress-mini">
-<div class="progress-bar" style="width: 78%;"></div>
+<div class="progress progress-mini" role="progressbar" aria-label="Memory" aria-valuenow="70">
+<div class="progress-bar" style="width: 70%;"></div>
 </div>
 <div class="m-t-sm small">
 <p>Server down since 12:32 pm.</p>
@@ -654,8 +632,8 @@
 <div class="analysis-progrebar-content">
 <h5>Data</h5>
 <h2><span class="counter">50</span>%</h2>
-<div class="progress progress-mini">
-<div class="progress-bar progress-bar-danger" style="width: 38%;"></div>
+<div class="progress progress-mini" role="progressbar" aria-label="Data" aria-valuenow="50">
+<div class="progress-bar progress-bar-danger" style="width: 50%;"></div>
 </div>
 <div class="m-t-sm small">
 <p>Server down since 8:32 pm.</p>
@@ -668,8 +646,8 @@
 <div class="analysis-progrebar-content">
 <h5>Space</h5>
 <h2><span class="counter">40</span>%</h2>
-<div class="progress progress-mini">
-<div class="progress-bar progress-bar-danger" style="width: 28%;"></div>
+<div class="progress progress-mini" role="progressbar" aria-label="Space" aria-valuenow="40">
+<div class="progress-bar progress-bar-danger" style="width: 40%;"></div>
 </div>
 <div class="m-t-sm small">
 <p>Server down since 5:32 pm.</p>

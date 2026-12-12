@@ -30,6 +30,20 @@ def navigation(page):
         )
     return "\n".join(groups)
 
+def breadcrumb(page):
+    # Older URLs render the same examples as their corresponding navigation entries.
+    aliases = {"contacts.html": "c3.html", "peity.html": "sparkline.html",
+               "project-details.html": "product-detail.html", "projects.html": "product-detail.html"}
+    target = aliases.get(page, page)
+    title = next(title for group in GROUPS for title, path in group["pages"] if path == target)
+    return (
+        '<nav class="nk-breadcrumb" aria-label="Breadcrumb">\n'
+        '  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>\n'
+        '  <i class="bi bi-chevron-right" aria-hidden="true"></i>\n'
+        f'  <span aria-current="page">{escape(title)}</span>\n'
+        '</nav>'
+    )
+
 def refresh(html, name, markup):
     pattern = rf"<!-- nk:{name} -->.*?<!-- /nk:{name} -->"
     replacement = f"<!-- nk:{name} -->\n{markup}\n<!-- /nk:{name} -->"
@@ -51,6 +65,8 @@ def main():
         count += 1
         new = refresh(html, "sidebar", START.substitute(navigation=navigation(page.name)))
         new = refresh(new, "toolbar", HEADER)
+        if "<!-- nk:breadcrumb -->" in html:
+            new = refresh(new, "breadcrumb", breadcrumb(page.name))
         if new != html:
             stale.append(page.name)
             if not check:

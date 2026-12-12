@@ -340,36 +340,14 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<div class="header-advance-area">
-<div class="breadcome-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="breadcome-list">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-wp">
-<div class="breadcomb-icon">
-<i aria-hidden="true" class="nalika-home bi bi-house"></i>
-</div>
-<div class="breadcomb-ctn">
-<h2>Product Payment</h2>
-<p>Welcome to Nalika <span class="bread-ntd">Admin Template</span></p>
-</div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-report">
-<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i aria-hidden="true" class="nalika-download bi bi-download"></i></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><main id="main-content" tabindex="-1">
+<!-- nk:breadcrumb -->
+<nav class="nk-breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
+  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  <span aria-current="page">Product Payment</span>
+</nav>
+<!-- /nk:breadcrumb -->
+<main id="main-content" tabindex="-1">
 <div class="payment-cart-pro mg-b-30">
 <div class="container-fluid">
 <div class="row">
@@ -447,26 +425,29 @@
 <div class="lg:col-3"></div>
 <div class="lg:col-6 md:col-8 col-12">
 <div class="review-content-section">
-<form class="payment-form">
+<form class="payment-form" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Payment demo. Use fictional details only.</p>
+<noscript>Enable JavaScript to try the demo.</noscript>
 <div class="mb-3">
-<label class="form-label">Card Number</label>
-<input class="form-control" name="number" placeholder="0000 0000 0000 0000" type="tel"/>
+<label class="form-label" for="demo-card-number">Card Number</label>
+<input id="demo-card-number" required class="form-control" placeholder="0000 0000 0000 0000" type="tel"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Cardholder Name</label>
-<input class="form-control" name="name" placeholder="Full Name" type="text"/>
+<label class="form-label" for="demo-cardholder-name">Cardholder Name</label>
+<input id="demo-cardholder-name" required class="form-control" placeholder="Full Name" type="text"/>
 </div>
 <div class="row">
 <div class="col-8 mb-3">
-<label class="form-label">Expiration</label>
-<input class="form-control" name="expiry" placeholder="MM/YY" type="tel"/>
+<label class="form-label" for="demo-expiration">Expiration</label>
+<input id="demo-expiration" required class="form-control" placeholder="MM/YY" type="tel"/>
 </div>
 <div class="col-4 mb-3">
-<label class="form-label">CVV</label>
-<input class="form-control" maxlength="4" name="cvc" placeholder="123" type="text"/>
+<label class="form-label" for="demo-cvv">CVV</label>
+<input id="demo-cvv" required class="form-control" maxlength="4" placeholder="123" type="text"/>
 </div>
 </div>
-<button class="btn btn-solid theme-primary w-100" type="submit">Pay Now</button>
+<button class="btn btn-solid theme-primary w-100" type="submit" disabled>Pay Now</button>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No payment was made."></p>
 </form>
 </div>
 </div>
@@ -695,5 +676,6 @@
 <!-- main JS
 		============================================ -->
 <script src="js/main.js" type="module"></script>
-<script src="js/shell.js" type="module"></script></body>
+<script src="js/shell.js" type="module"></script><script src="js/demo-form.js" defer></script>
+</body>
 </html>

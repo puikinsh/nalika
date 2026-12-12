@@ -340,43 +340,22 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<div class="header-advance-area">
-<div class="breadcome-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="breadcome-list">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-wp">
-<div class="breadcomb-icon">
-<i aria-hidden="true" class="nalika-home bi bi-house"></i>
-</div>
-<div class="breadcomb-ctn">
-<h2>Product Cart</h2>
-<p>Welcome to Nalika <span class="bread-ntd">Admin Template</span></p>
-</div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-6">
-<div class="breadcomb-report">
-<button class="btn" data-bs-placement="left" data-bs-toggle="tooltip" title="Download Report"><i aria-hidden="true" class="nalika-download bi bi-download"></i></button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div><main id="main-content" tabindex="-1">
+<!-- nk:breadcrumb -->
+<nav class="nk-breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
+  <i class="bi bi-chevron-right" aria-hidden="true"></i>
+  <span aria-current="page">Product Cart</span>
+</nav>
+<!-- /nk:breadcrumb -->
+<main id="main-content" tabindex="-1">
 <div class="product-cart-area mg-b-30">
 <div class="container-fluid">
 <div class="row">
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="product-cart-inner">
 <!-- Cart Stepper Navigation -->
-<ul class="nav nav-tabs mb-4" id="cartSteps" role="tablist">
+<p class="small mb-3">Checkout demo. Use fictional details only.</p>
+<ul class="nav nav-tabs mb-4" aria-label="Checkout steps" id="cartSteps" role="tablist">
 <li class="nav-item" role="presentation">
 <button class="nav-link active" data-bs-target="#step1" data-bs-toggle="tab" id="step1-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-cart3 me-1"></i> Shopping Cart</button>
 </li>
@@ -410,7 +389,7 @@
 <p>Bluetooth 5.0 with active noise cancellation and 30hr battery.</p>
 </td>
 <td>
-<input class="form-control" type="text" value="2"/>
+<input class="form-control" aria-label="Quantity for Wireless Headphones" type="number" min="1" value="2"/>
 </td>
 <td>$18</td>
 <td>
@@ -425,7 +404,7 @@
 <p>Fitness tracker with heart rate monitor and GPS.</p>
 </td>
 <td>
-<input class="form-control" type="text" value="1"/>
+<input class="form-control" aria-label="Quantity for Smart Watch Pro" type="number" min="1" value="1"/>
 </td>
 <td>$17</td>
 <td>
@@ -440,7 +419,7 @@
 <p>Ergonomic aluminum stand with 6 height settings.</p>
 </td>
 <td>
-<input class="form-control" type="text" value="3"/>
+<input class="form-control" aria-label="Quantity for Adjustable Laptop Stand" type="number" min="1" value="3"/>
 </td>
 <td>$15</td>
 <td>
@@ -455,7 +434,7 @@
 <p>7-in-1 hub with HDMI, USB 3.0 and SD card reader.</p>
 </td>
 <td>
-<input class="form-control" type="text" value="2"/>
+<input class="form-control" aria-label="Quantity for USB-C Multiport Hub" type="number" min="1" value="2"/>
 </td>
 <td>$12</td>
 <td>
@@ -470,7 +449,7 @@
 <p>RGB backlit wireless keyboard with hot-swappable switches.</p>
 </td>
 <td>
-<input class="form-control" type="text" value="1"/>
+<input class="form-control" aria-label="Quantity for Mechanical Keyboard" type="number" min="1" value="1"/>
 </td>
 <td>$18</td>
 <td>
@@ -482,7 +461,7 @@
 </div>
 </div>
 <div class="text-end mt-3">
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()">Continue to Delivery <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
+<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step2-tab">Continue to Delivery <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
 </div>
 </div>
 <!-- Step 2: Delivery Details -->
@@ -529,9 +508,9 @@
 <input class="form-control" id="delivery-phone" name="phone" type="tel"/>
 </div>
 </div>
-<div class="d-flex justify-content-between mt-3">
-<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step1-tab')).show()"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Cart</button>
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step3-tab')).show()">Continue to Payment <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
+<div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
+<button class="btn btn-solid theme-secondary" type="button" data-cart-target="#step1-tab"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Cart</button>
+<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step3-tab">Continue to Payment <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
 </div>
 </div>
 <!-- Step 3: Payment Details -->
@@ -549,7 +528,7 @@
 </div>
 <div class="mb-3">
 <label class="form-label" for="cart-card-number">Card number</label>
-<input class="form-control" id="cart-card-number" name="card_number" placeholder="0000 0000 0000 0000" type="text"/>
+<input class="form-control" id="cart-card-number" autocomplete="off" placeholder="0000 0000 0000 0000" type="text"/>
 </div>
 <div class="row">
 <div class="md:col-4 mb-3">
@@ -589,7 +568,7 @@
 </div>
 <div class="md:col-4 mb-3">
 <label class="form-label" for="cart-cvv">CVV</label>
-<input class="form-control" id="cart-cvv" maxlength="4" name="cvv" placeholder="123" type="text"/>
+<input class="form-control" id="cart-cvv" maxlength="4" autocomplete="off" placeholder="123" type="text"/>
 </div>
 </div>
 <div class="mb-3">
@@ -597,18 +576,18 @@
 <input class="form-control" id="cart-promo" name="promotional_code" placeholder="Enter promo code" type="text"/>
 </div>
 </div>
-<div class="d-flex justify-content-between mt-3">
-<button class="btn btn-solid theme-secondary" onclick="new bootstrap.Tab(document.querySelector('#step2-tab')).show()"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Delivery</button>
-<button class="btn btn-solid theme-primary" onclick="new bootstrap.Tab(document.querySelector('#step4-tab')).show()">Place Order <i aria-hidden="true" class="bi bi-check-circle ms-1"></i></button>
+<div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
+<button class="btn btn-solid theme-secondary" type="button" data-cart-target="#step2-tab"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Delivery</button>
+<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step4-tab">Place Order <i aria-hidden="true" class="bi bi-check-circle ms-1"></i></button>
 </div>
 </div>
 <!-- Step 4: Confirmation -->
 <div class="tab-pane fade" id="step4" role="tabpanel">
 <div class="product-confarmation text-center py-4">
 <i aria-hidden="true" class="bi bi-check-circle" style="font-size:48px; color:#03a9f4;"></i>
-<h2 class="mt-3">Order Confirmed</h2>
-<p class="fg-2">Your order has been placed successfully. You will receive a confirmation email with your order details and tracking information shortly.</p>
-<button class="btn btn-solid theme-primary mt-2"><i aria-hidden="true" class="bi bi-box-seam me-1"></i> Track Order</button>
+<h2 class="mt-3">Demo complete</h2>
+<p class="fg-2">This was a preview. No order was placed or payment taken.</p>
+<a class="btn btn-solid theme-primary mt-2" href="product-list.html">Return to catalog</a>
 </div>
 </div>
 </div>
@@ -643,5 +622,6 @@
 <!-- main JS
 		============================================ -->
 <script src="js/main.js" type="module"></script>
-<script src="js/shell.js" type="module"></script></body>
+<script src="js/shell.js" type="module"></script><script src="js/cart-steps.js" type="module"></script>
+</body>
 </html>

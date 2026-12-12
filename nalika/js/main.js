@@ -213,55 +213,88 @@ function initCalendar() {
 
 /* ─── ApexCharts — Dashboard Charts (replaces Morris.js/Flot/Sparkline) ── */
 
-function initDashboardCharts() {
-  if (typeof ApexCharts === 'undefined') return;
+function initSalesReport() {
+  const curvedEl = document.getElementById('curved-line-chart');
+  const control = document.getElementById('nk-chart-period');
+  if (!curvedEl || !control) return;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthly = [
+    { name: 'Sales', data: [31, 40, 28, 51, 42, 109, 100, 120, 80, 95, 60, 70] },
+    { name: 'Revenue', data: [11, 32, 45, 32, 34, 52, 41, 60, 50, 70, 40, 50] },
+  ];
 
-  // Sales overview
-  var curvedEl = document.getElementById('curved-line-chart');
-  if (curvedEl) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const monthly = [
-      { name: 'Sales', data: [31, 40, 28, 51, 42, 109, 100, 120, 80, 95, 60, 70] },
-      { name: 'Revenue', data: [11, 32, 45, 32, 34, 52, 41, 60, 50, 70, 40, 50] },
-    ];
-    const chart = new ApexCharts(curvedEl, {
+  function groupSales() {
+    if (control.value !== 'quarter') return { unit: 'Month', labels: months, series: monthly };
+    const labels = ['Q1', 'Q2', 'Q3', 'Q4'];
+    const series = monthly.map(({ name, data }) => ({
+      name,
+      data: labels.map((_, i) => data.slice(i * 3, i * 3 + 3).reduce((sum, value) => sum + value, 0)),
+    }));
+    return { unit: 'Quarter', labels, series };
+  }
+
+  const status = document.getElementById('nk-chart-status');
+  const initial = groupSales();
+  let chart;
+  if (typeof ApexCharts !== 'undefined') {
+    chart = new ApexCharts(curvedEl, {
       chart: { type: 'area', height: 330, toolbar: { show: false },
         foreColor: '#b5c3d7', background: 'transparent' },
-      series: monthly,
+      series: initial.series,
       colors: ['#66e4c3', '#bd9af2'],
       stroke: { curve: 'smooth', width: 2 },
       fill: { type: 'gradient', gradient: { opacityFrom: 0.32, opacityTo: 0.04 } },
       dataLabels: { enabled: false },
-      xaxis: { categories: months },
+      xaxis: { categories: initial.labels },
       grid: { borderColor: '#364b6b' },
       tooltip: { theme: 'dark' },
     });
     chart.render();
-
-    const control = document.getElementById('nk-chart-period');
-    const status = document.getElementById('nk-chart-status');
-    control?.addEventListener('change', async () => {
-      const groupByQuarter = control.value === 'quarter';
-      const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
-      const series = groupByQuarter ? monthly.map(({ name, data }) => ({
-        name,
-        data: quarters.map((_, index) => data.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0)),
-      })) : monthly;
-      await chart.updateOptions({ series, xaxis: { categories: groupByQuarter ? quarters : months } });
-      status.textContent = groupByQuarter ? 'Showing results by quarter.' : 'Showing results by month.';
-    });
-
-    document.getElementById('nk-export-sales')?.addEventListener('click', () => {
-      const rows = ['Month,Sales,Revenue', ...months.map((month, index) =>
-        [month, ...monthly.map(series => series.data[index])].join(','))];
-      const url = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/csv' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'nalika-sales-report.csv';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
   }
+
+  function showTable({ labels, series, unit }) {
+    const table = document.createElement('table');
+    table.className = 'table';
+    table.createCaption().textContent = 'Product sales by ' + unit.toLowerCase();
+    const header = table.createTHead().insertRow();
+    for (const name of [unit, ...series.map(item => item.name)]) {
+      const col = document.createElement('th');
+      col.scope = 'col';
+      col.textContent = name;
+      header.append(col);
+    }
+    const body = table.createTBody();
+    labels.forEach((label, i) => {
+      const row = body.insertRow();
+      for (const value of [label, ...series.map(item => item.data[i])]) row.insertCell().textContent = value;
+    });
+    curvedEl.replaceChildren(table);
+  }
+
+  if (!chart) showTable(initial);
+  control.addEventListener('change', () => {
+    const view = groupSales();
+    if (chart) chart.updateOptions({ series: view.series, xaxis: { categories: view.labels } });
+    else showTable(view);
+    status.textContent = 'Showing results by ' + view.unit.toLowerCase() + '.';
+  });
+
+  document.getElementById('nk-export-sales')?.addEventListener('click', () => {
+    const { labels, series, unit } = groupSales();
+    const rows = [[unit, ...series.map(item => item.name)].join(','),
+      ...labels.map((label, index) => [label, ...series.map(item => item.data[index])].join(','))];
+    const url = URL.createObjectURL(new Blob([rows.join('\n') + '\n'], { type: 'text/csv' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'nalika-sales-report.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+
+function initDashboardCharts() {
+  initSalesReport();
+  if (typeof ApexCharts === 'undefined') return;
 
   // Line chart (replaces Flot line-chart)
   var lineEl = document.getElementById('line-chart');
