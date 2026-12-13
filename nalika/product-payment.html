@@ -523,8 +523,7 @@
 <!-- Credit Card -->
 <div class="product-tab-list tab-pane fade show active" id="creditcard">
 <div class="row">
-<div class="lg:col-3"></div>
-<div class="lg:col-6 md:col-8 col-12">
+<div class="lg:col-6 md:col-10 col-12 mx-auto">
 <div class="review-content-section">
 <form class="payment-form" autocomplete="off" method="post" data-demo-form>
 <p class="small mb-3">Payment demo. Use fictional details only.</p>
@@ -552,31 +551,31 @@
 </form>
 </div>
 </div>
-<div class="lg:col-3"></div>
 </div>
 </div>
 <!-- Debit Card -->
 <div class="product-tab-list tab-pane fade" id="debitcard">
 <div class="row">
-<div class="lg:col-3"></div>
-<div class="lg:col-6 md:col-8 col-12">
+<div class="lg:col-6 md:col-10 col-12 mx-auto">
 <div class="review-content-section">
+<form class="payment-form" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Payment demo. Use fictional details only.</p>
 <div class="mb-3">
-<label class="form-label">Cardholder Name</label>
-<input class="form-control" placeholder="Full Name" type="text"/>
+<label class="form-label" for="debitcard-cardholder-name">Cardholder Name</label>
+<input id="debitcard-cardholder-name" required class="form-control" placeholder="Full Name" type="text"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Card Number</label>
-<input class="form-control" placeholder="0000 0000 0000 0000" type="text"/>
+<label class="form-label" for="debitcard-card-number">Card Number</label>
+<input id="debitcard-card-number" required class="form-control" placeholder="0000 0000 0000 0000" type="text"/>
 </div>
 <div class="row">
 <div class="col-4 mb-3">
-<label class="form-label">CVV</label>
-<input class="form-control" maxlength="4" placeholder="123" type="text"/>
+<label class="form-label" for="debitcard-cvv">CVV</label>
+<input id="debitcard-cvv" required class="form-control" maxlength="4" placeholder="123" type="text"/>
 </div>
 <div class="col-4 mb-3">
-<label class="form-label">Month</label>
-<select class="form-control">
+<label class="form-label" for="debitcard-month">Month</label>
+<select id="debitcard-month" required class="form-control">
 <option value="">Month</option>
 <option value="01">January</option>
 <option value="02">February</option>
@@ -593,8 +592,8 @@
 </select>
 </div>
 <div class="col-4 mb-3">
-<label class="form-label">Year</label>
-<select class="form-control">
+<label class="form-label" for="debitcard-year">Year</label>
+<select id="debitcard-year" required class="form-control">
 <option value="">Year</option>
 <option value="2026">2026</option>
 <option value="2027">2027</option>
@@ -616,21 +615,23 @@
 <span><i aria-hidden="true" class="bi bi-credit-card"></i></span>
 <span><i aria-hidden="true" class="bi bi-credit-card-2-front"></i></span>
 </div>
-<button class="btn btn-solid theme-primary w-100" type="submit">Pay Now</button>
+<button class="btn btn-solid theme-primary w-100" type="submit" disabled>Pay Now</button>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No payment was made."></p>
+</form>
 </div>
 </div>
-<div class="lg:col-3"></div>
 </div>
 </div>
 <!-- Installments -->
 <div class="product-tab-list tab-pane fade" id="installments">
 <div class="row">
-<div class="lg:col-3"></div>
-<div class="lg:col-6 md:col-8 col-12">
+<div class="lg:col-6 md:col-10 col-12 mx-auto">
 <div class="review-content-section">
+<form class="payment-form" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Payment demo. Use fictional details only.</p>
 <div class="mb-3">
-<label class="form-label">Select Card</label>
-<select class="form-control">
+<label class="form-label" for="installments-select-card">Select Card</label>
+<select id="installments-select-card" required class="form-control">
 <option value="">Select Card</option>
 <option>Visa ending in 1234</option>
 <option>Mastercard ending in 2133</option>
@@ -638,8 +639,8 @@
 </select>
 </div>
 <div class="mb-3">
-<label class="form-label">Installment Plan</label>
-<select class="form-control">
+<label class="form-label" for="installments-installment-plan">Installment Plan</label>
+<select id="installments-installment-plan" required class="form-control">
 <option value="">Select Duration</option>
 <option>3 months</option>
 <option>6 months</option>
@@ -649,21 +650,23 @@
 <option>24 months</option>
 </select>
 </div>
-<button class="btn btn-solid theme-primary w-100" type="submit">Continue</button>
+<button class="btn btn-solid theme-primary w-100" type="submit" disabled>Continue</button>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No payment was made."></p>
+</form>
 </div>
 </div>
-<div class="lg:col-3"></div>
 </div>
 </div>
 <!-- Bank Transfer -->
 <div class="product-tab-list tab-pane fade" id="bankwire">
 <div class="row">
-<div class="lg:col-3"></div>
-<div class="lg:col-6 md:col-8 col-12">
+<div class="lg:col-6 md:col-10 col-12 mx-auto">
 <div class="review-content-section">
+<form class="payment-form" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Payment demo. Use fictional details only.</p>
 <div class="mb-3">
-<label class="form-label">Select Bank</label>
-<select class="form-control">
+<label class="form-label" for="bankwire-select-bank">Select Bank</label>
+<select id="bankwire-select-bank" required class="form-control">
 <option value="">Select Bank</option>
 <option>Chase</option>
 <option>Bank of America</option>
@@ -673,10 +676,11 @@
 <option>Barclays</option>
 </select>
 </div>
-<button class="btn btn-solid theme-primary w-100" type="submit">Continue</button>
+<button class="btn btn-solid theme-primary w-100" type="submit" disabled>Continue</button>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No payment was made."></p>
+</form>
 </div>
 </div>
-<div class="lg:col-3"></div>
 </div>
 </div>
 <!-- Billing Address -->
@@ -684,29 +688,31 @@
 <div class="row">
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="review-content-section">
+<form class="payment-form" autocomplete="off" method="post" data-demo-form>
+<p class="small mb-3">Payment demo. Use fictional details only.</p>
 <div class="row">
 <div class="lg:col-6">
 <div class="mb-3">
-<label class="form-label">First Name</label>
-<input class="form-control" placeholder="First Name" type="text"/>
+<label class="form-label" for="billing-first-name">First Name</label>
+<input id="billing-first-name" required class="form-control" placeholder="First Name" type="text"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Last Name</label>
-<input class="form-control" placeholder="Last Name" type="text"/>
+<label class="form-label" for="billing-last-name">Last Name</label>
+<input id="billing-last-name" required class="form-control" placeholder="Last Name" type="text"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Address</label>
-<input class="form-control" placeholder="Street address" type="text"/>
+<label class="form-label" for="billing-address">Address</label>
+<input id="billing-address" required class="form-control" placeholder="Street address" type="text"/>
 </div>
 <div class="mb-3">
-<label class="form-label">ZIP / Postal Code</label>
-<input class="form-control" placeholder="ZIP / Postal Code" type="text"/>
+<label class="form-label" for="billing-zip-postal-code">ZIP / Postal Code</label>
+<input id="billing-zip-postal-code" required class="form-control" placeholder="ZIP / Postal Code" type="text"/>
 </div>
 </div>
 <div class="lg:col-6">
 <div class="mb-3">
-<label class="form-label">Country</label>
-<select class="form-control">
+<label class="form-label" for="billing-country">Country</label>
+<select id="billing-country" required class="form-control">
 <option value="">Select country</option>
 <option>United States</option>
 <option>United Kingdom</option>
@@ -717,8 +723,8 @@
 </select>
 </div>
 <div class="mb-3">
-<label class="form-label">State / Province</label>
-<select class="form-control">
+<label class="form-label" for="billing-state-province">State / Province</label>
+<select id="billing-state-province" required class="form-control">
 <option value="">Select state</option>
 <option>California</option>
 <option>New York</option>
@@ -729,17 +735,19 @@
 </select>
 </div>
 <div class="mb-3">
-<label class="form-label">City</label>
-<input class="form-control" placeholder="City" type="text"/>
+<label class="form-label" for="billing-city">City</label>
+<input id="billing-city" required class="form-control" placeholder="City" type="text"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Phone</label>
-<input class="form-control" placeholder="Phone number" type="tel"/>
+<label class="form-label" for="billing-phone">Phone</label>
+<input id="billing-phone" required class="form-control" placeholder="Phone number" type="tel"/>
 </div>
 </div>
 </div>
 <div class="text-end mt-2">
-<button class="btn btn-solid theme-primary" type="submit">Save Address</button>
+<button class="btn btn-solid theme-primary" type="submit" disabled>Save Address</button>
+<p role="status" class="mt-2 mb-0" data-result="Demo complete. No address was saved."></p>
+</form>
 </div>
 </div>
 </div>

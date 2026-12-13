@@ -534,13 +534,16 @@
 <form action="#">
 <div class="row g-3">
 <div class="sm:col-6">
-<input class="form-control" placeholder="Name *" required="" type="text"/>
+<label class="form-label" for="comment-name">Name</label>
+<input id="comment-name" class="form-control" placeholder="Name *" required="" type="text"/>
 </div>
 <div class="sm:col-6">
-<input class="form-control" placeholder="Email *" required="" type="email"/>
+<label class="form-label" for="comment-email">Email</label>
+<input id="comment-email" class="form-control" placeholder="Email *" required="" type="email"/>
 </div>
 <div class="col-12">
-<textarea class="form-control" placeholder="Your message..." required="" rows="6"></textarea>
+<label class="form-label" for="comment-body">Comment</label>
+<textarea id="comment-body" class="form-control" placeholder="Your message..." required="" rows="6"></textarea>
 </div>
 <div class="col-12">
 <button class="btn btn-nk-submit" type="submit">Send Comment</button>

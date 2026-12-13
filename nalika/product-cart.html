@@ -455,7 +455,11 @@
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="product-cart-inner">
 <!-- Cart Stepper Navigation -->
-<p class="small mb-3">Checkout demo. Use fictional details only.</p>
+<div class="nk-cart-head">
+  <p>Checkout demo. Use fictional details only.</p>
+  <strong id="cart-summary" aria-live="polite"></strong>
+</div>
+<p id="cart-local-only" hidden>Storage is unavailable. Changes last only while this page is open.</p>
 <ul class="nav nav-tabs mb-4" aria-label="Checkout steps" id="cartSteps" role="tablist">
 <li class="nav-item" role="presentation">
 <button class="nav-link active" data-bs-target="#step1" data-bs-toggle="tab" id="step1-tab" role="tab" type="button"><i aria-hidden="true" class="bi bi-cart3 me-1"></i> Shopping Cart</button>
@@ -474,95 +478,21 @@
 <!-- Step 1: Shopping Cart -->
 <div class="tab-pane fade show active" id="step1" role="tabpanel">
 <div class="product-list-cart">
-<div class="product-status-wrap border-pdt-ct">
-<div aria-label="Scrollable data table" class="table-responsive nk-table-scroll" role="region" tabindex="0"><table>
-<tr>
-<th>Image</th>
-<th>Product Title</th>
-<th>Quantity</th>
-<th>Price</th>
-<th>Action</th>
-</tr>
-<tr>
-<td><img alt="" src="img/product/1.svg"/></td>
-<td>
-<h3>Wireless Headphones</h3>
-<p>Bluetooth 5.0 with active noise cancellation and 30hr battery.</p>
-</td>
-<td>
-<input class="form-control" aria-label="Quantity for Wireless Headphones" type="number" min="1" value="2"/>
-</td>
-<td>$18</td>
-<td>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Edit"><i aria-hidden="true" class="bi bi-pencil-square"></i></button>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Trash"><i aria-hidden="true" class="bi bi-trash"></i></button>
-</td>
-</tr>
-<tr>
-<td><img alt="" src="img/product/2.svg"/></td>
-<td>
-<h3>Smart Watch Pro</h3>
-<p>Fitness tracker with heart rate monitor and GPS.</p>
-</td>
-<td>
-<input class="form-control" aria-label="Quantity for Smart Watch Pro" type="number" min="1" value="1"/>
-</td>
-<td>$17</td>
-<td>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Edit"><i aria-hidden="true" class="bi bi-pencil-square"></i></button>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Trash"><i aria-hidden="true" class="bi bi-trash"></i></button>
-</td>
-</tr>
-<tr>
-<td><img alt="" src="img/product/3.svg"/></td>
-<td>
-<h3>Adjustable Laptop Stand</h3>
-<p>Ergonomic aluminum stand with 6 height settings.</p>
-</td>
-<td>
-<input class="form-control" aria-label="Quantity for Adjustable Laptop Stand" type="number" min="1" value="3"/>
-</td>
-<td>$15</td>
-<td>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Edit"><i aria-hidden="true" class="bi bi-pencil-square"></i></button>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Trash"><i aria-hidden="true" class="bi bi-trash"></i></button>
-</td>
-</tr>
-<tr>
-<td><img alt="" src="img/product/2.svg"/></td>
-<td>
-<h3>USB-C Multiport Hub</h3>
-<p>7-in-1 hub with HDMI, USB 3.0 and SD card reader.</p>
-</td>
-<td>
-<input class="form-control" aria-label="Quantity for USB-C Multiport Hub" type="number" min="1" value="2"/>
-</td>
-<td>$12</td>
-<td>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Edit"><i aria-hidden="true" class="bi bi-pencil-square"></i></button>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Trash"><i aria-hidden="true" class="bi bi-trash"></i></button>
-</td>
-</tr>
-<tr>
-<td><img alt="" src="img/product/1.svg"/></td>
-<td>
-<h3>Mechanical Keyboard</h3>
-<p>RGB backlit wireless keyboard with hot-swappable switches.</p>
-</td>
-<td>
-<input class="form-control" aria-label="Quantity for Mechanical Keyboard" type="number" min="1" value="1"/>
-</td>
-<td>$18</td>
-<td>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Edit"><i aria-hidden="true" class="bi bi-pencil-square"></i></button>
-<button class="pd-setting-ed" data-bs-toggle="tooltip" title="Trash"><i aria-hidden="true" class="bi bi-trash"></i></button>
-</td>
-</tr>
-</table></div>
+  <div class="product-status-wrap border-pdt-ct">
+    <div aria-label="Shopping cart items" class="table-responsive nk-table-scroll" role="region" tabindex="0">
+      <table>
+        <tbody id="cart-rows">
+          <tr><th scope="col">Item</th><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Subtotal</th><th scope="col">Actions</th></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
-</div>
-<div class="text-end mt-3">
-<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step2-tab">Continue to Delivery <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
+<div id="empty-cart" hidden><h2>Your cart is empty</h2><button class="nk-action" id="cart-reset" type="button">Restore sample items</button></div>
+<div class="nk-cart-notice"><span id="cart-message" role="status"></span><button type="button" class="nk-action" id="cart-undo" hidden>Undo</button></div>
+<div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
+  <a class="nk-action" href="product-detail.html">View headphones</a>
+  <button class="btn btn-solid theme-primary" type="button" data-cart-target="#step2-tab">Continue to Delivery <i aria-hidden="true" class="bi bi-arrow-right ms-1"></i></button>
 </div>
 </div>
 <!-- Step 2: Delivery Details -->
@@ -679,7 +609,7 @@
 </div>
 <div class="d-flex flex-wrap gap-2 justify-content-between mt-3">
 <button class="btn btn-solid theme-secondary" type="button" data-cart-target="#step2-tab"><i aria-hidden="true" class="bi bi-arrow-left me-1"></i> Back to Delivery</button>
-<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step4-tab">Place Order <i aria-hidden="true" class="bi bi-check-circle ms-1"></i></button>
+<button class="btn btn-solid theme-primary" type="button" data-cart-target="#step4-tab">Finish demo <i aria-hidden="true" class="bi bi-check-circle ms-1"></i></button>
 </div>
 </div>
 <!-- Step 4: Confirmation -->
@@ -723,6 +653,6 @@
 <!-- main JS
 		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script><script src="js/cart-steps.js" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script><script src="js/cart-steps.js?v=4.0.0-alpha.15" type="module"></script>
 </body>
 </html>
