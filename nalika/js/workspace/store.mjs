@@ -24,7 +24,13 @@ export function workspace(storage) {
       if(!evt || !Object.hasOwn(routes,evt.kind) || !evt.id || !evt.fields) continue
       const rows=data[evt.kind]
       const row=rows.find(r=>r.id===evt.id)
-      if(row) Object.assign(row,evt.fields)
+      if(row && evt.kind==='tickets' && evt.fields.message) row.messages.push(evt.fields.message)
+      else if(row) {
+        if(evt.kind==='orders' && evt.fields.status==='Cancelled' && row.status!=='Cancelled'){
+          data.inventory.find(p=>p.id===row.product).stock+=row.quantity
+        }
+        Object.assign(row,evt.fields)
+      }
       else if(evt.create) rows.unshift({...evt.fields,id:evt.id})
       if(evt.time>read('cleared',0)) activity.unshift({kind:evt.kind,id:evt.id,title:evt.title,time:evt.time})
     }

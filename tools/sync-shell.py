@@ -19,7 +19,7 @@ def navigation(page):
         for title, target in group["pages"]:
             if not (PAGES / target).is_file():
                 raise ValueError(f"Unknown navigation route: {target}")
-            active = ' aria-current="page"' if target == page else ""
+            active = ' aria-current="page"' if target == ("index-2.html" if page == "projects.html" else page) else ""
             links.append(f'        <a href="{escape(target)}"{active}>{escape(title)}</a>')
         opened = " open" if any(target == page for _, target in group["pages"]) else ""
         groups.append(
@@ -32,8 +32,7 @@ def navigation(page):
 
 def breadcrumb(page):
     # Older URLs render the same examples as their corresponding navigation entries.
-    aliases = {"contacts.html": "c3.html", "peity.html": "sparkline.html",
-               "project-details.html": "product-detail.html", "projects.html": "product-detail.html"}
+    aliases = {"peity.html": "sparkline.html", "projects.html": "index-2.html"}
     target = aliases.get(page, page)
     title = next(title for group in GROUPS for title, path in group["pages"] if path == target)
     return (

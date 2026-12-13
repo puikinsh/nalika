@@ -1,42 +1,17 @@
-<!DOCTYPE html>
-
-<html data-bs-theme="dark" lang="en">
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
 <head>
-<meta charset="utf-8"/>
-<title>Kanban Board | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<!-- favicon
-		============================================ -->
-<link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
-<!-- Bootstrap 6.0.0-alpha.2 CSS
-		============================================ -->
-<link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
-<!-- Bootstrap Icons 1.13.1
-		============================================ -->
-<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
-<!-- nalika Icon CSS
-		============================================ -->
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
-<!-- main CSS
-		============================================ -->
-<link href="css/main.css" rel="stylesheet"/>
-<!-- style CSS
-		============================================ -->
-<link href="style.css" rel="stylesheet"/>
-<!-- responsive CSS
-		============================================ -->
-<link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.1.1" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css" rel="stylesheet"/></head>
-<body class="nalika-refresh has-nk-shell">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nalika 4.0.0-alpha.13">
+  <title>Task board · Nalika</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="nalika-refresh has-nk-shell" data-workspace="kanban-board">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
@@ -45,9 +20,12 @@
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
         <a href="index.html">Overview</a>
         <a href="index-1.html">Analytics</a>
-        <a href="index-2.html">Projects</a>
         <a href="analytics.html">Statistics</a>
         <a href="widgets.html">Widgets</a>
       </div>
@@ -55,11 +33,62 @@
     <details>
       <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
         <a href="product-list.html">Product List</a>
         <a href="product-edit.html">Product Edit</a>
         <a href="product-detail.html">Product Detail</a>
         <a href="product-cart.html">Product Cart</a>
         <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html" aria-current="page">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
       </div>
     </details>
     <details>
@@ -70,12 +99,10 @@
         <a href="mailbox-compose.html">Compose Mail</a>
       </div>
     </details>
-    <details open>
+    <details>
       <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
-        <a href="kanban-board.html" aria-current="page">Kanban Board</a>
         <a href="activity-timeline.html">Activity Timeline</a>
-        <a href="calendar.html">Calendar</a>
         <a href="code-editor.html">Code Editor</a>
         <a href="images-cropper.html">Image cropper</a>
         <a href="pdf-viewer.html">PDF Viewer</a>
@@ -159,9 +186,12 @@
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
         <a href="index.html">Overview</a>
         <a href="index-1.html">Analytics</a>
-        <a href="index-2.html">Projects</a>
         <a href="analytics.html">Statistics</a>
         <a href="widgets.html">Widgets</a>
       </div>
@@ -169,11 +199,62 @@
     <details>
       <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
         <a href="product-list.html">Product List</a>
         <a href="product-edit.html">Product Edit</a>
         <a href="product-detail.html">Product Detail</a>
         <a href="product-cart.html">Product Cart</a>
         <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html" aria-current="page">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
       </div>
     </details>
     <details>
@@ -184,12 +265,10 @@
         <a href="mailbox-compose.html">Compose Mail</a>
       </div>
     </details>
-    <details open>
+    <details>
       <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
-        <a href="kanban-board.html" aria-current="page">Kanban Board</a>
         <a href="activity-timeline.html">Activity Timeline</a>
-        <a href="calendar.html">Calendar</a>
         <a href="code-editor.html">Code Editor</a>
         <a href="images-cropper.html">Image cropper</a>
         <a href="pdf-viewer.html">PDF Viewer</a>
@@ -267,7 +346,6 @@
   </nav><a class="nk-sidebar-footer" href="../documentation/"><i class="bi bi-book" aria-hidden="true"></i> Template guide</a></div>
 </dialog>
 <!-- /nk:sidebar -->
-<!-- Start Welcome area -->
 <div class="all-content-wrapper">
 <!-- nk:toolbar -->
 <header class="nk-topbar" aria-label="Workspace toolbar">
@@ -277,7 +355,7 @@
     <a class="nk-topbar-brand" href="index.html" aria-label="Nalika home">Nalika</a>
   </div>
   <div class="nk-topbar-actions">
-    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find a page</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
+    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page or record" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find anything</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
     <div class="nk-menu-anchor">
       <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Messages"><i class="bi bi-envelope" aria-hidden="true"></i></button>
       <div class="menu nk-pop-menu"><p class="nk-menu-heading">Messages</p>
@@ -286,13 +364,7 @@
         <a class="menu-item" href="mailbox.html">Open inbox</a>
       </div>
     </div>
-    <div class="nk-menu-anchor">
-      <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-unread" aria-hidden="true"></span></button>
-      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Notifications</p>
-        <a class="menu-item" href="activity-timeline.html"><span>New order received</span><small>Order activity · Today</small></a>
-        <a class="menu-item" href="notifications.html">View notifications</a>
-      </div>
-    </div>
+    <a href="action-inbox.html" class="nk-icon-button nk-inbox-link" aria-label="Action inbox"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-inbox-badge" hidden></span></a>
     <button class="nk-icon-button nk-settings-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#nk-settings" aria-controls="nk-settings" aria-label="Workspace settings"><i class="bi bi-sliders" aria-hidden="true"></i></button>
     <div class="nk-menu-anchor nk-account-anchor">
       <button class="nk-icon-button nk-account-trigger" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Account"><span class="nk-avatar" aria-hidden="true">AS</span><span class="nk-account-name">Aigars</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
@@ -305,10 +377,10 @@
   </div>
 </header>
 <dialog class="dialog dialog-instant nk-page-finder" id="nk-page-finder" aria-labelledby="nk-find-title">
-  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
+  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page or record</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
   <div class="dialog-body">
     <label class="visually-hidden" for="nk-page-query">Search pages</label>
-    <input class="form-control" id="nk-page-query" type="search" placeholder="Search dashboards, forms, charts…" autocomplete="off" autofocus>
+    <input class="form-control" id="nk-page-query" type="search" placeholder="Search pages, orders, customers, tickets…" autocomplete="off" autofocus>
     <p id="nk-search-status" role="status" class="visually-hidden"></p>
     <ul class="nk-search-results" id="nk-search-results" aria-label="Matching pages"></ul>
   </div>
@@ -323,330 +395,24 @@
     </div>
     <div class="tab-content nk-settings-panels">
       <div class="tab-pane show active" id="nkSettings" role="tabpanel" aria-labelledby="nk-settings-preferences" tabindex="0">
-        <label class="switch nk-option"><input type="checkbox"> <span>Show notifications</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Disable chat</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Enable history</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Show charts</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Update every day</span></label>
-        <label class="switch nk-option"><input type="checkbox" checked> <span>Global search</span></label>
-        <label class="switch nk-option"><input type="checkbox" checked> <span>Show offline users</span></label>
+        <a href="appearance.html">Appearance and layout</a>
+        <a href="team.html">Manage team</a>
+        <a href="workspace-settings.html">Demo data and settings</a>
       </div>
-      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-timeline.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-center.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
       <div class="tab-pane" id="nkNews" role="tabpanel" aria-labelledby="nk-settings-news" tabindex="0"><a href="blog.html">Read the latest updates <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
     </div>
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<!-- nk:breadcrumb -->
-<nav class="nk-breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
-  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-  <span aria-current="page">Kanban Board</span>
-</nav>
-<!-- /nk:breadcrumb -->
-<main id="main-content" tabindex="-1">
-<!-- Kanban Board Start -->
-<div class="kanban-area mg-tb-15">
-<div class="container-fluid">
-<!-- Board Header -->
-<div class="row mb-4">
-<div class="col-12">
-<div class="d-flex align-items-center justify-content-between">
-<div>
-<h4 class="mb-1" style="color: var(--nk-text-primary);">Project Sprint Board</h4>
-<p class="mb-0" style="color: var(--nk-text-muted);">Sprint 14 · Feb 3 – Feb 17, 2026</p>
-</div>
-<button class="btn btn-solid theme-primary btn-sm" id="addTaskBtn" type="button">
-<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Add Task
-                            </button>
-</div>
-</div>
-</div>
-<!-- Board Columns -->
-<div class="row kanban-board">
-<!-- Todo Column -->
-<div class="lg:col-3 md:col-6 col-12 mb-3">
-<div class="kanban-column">
-<div class="kanban-column-header">
-<span class="kanban-dot" style="background: var(--nk-text-muted);"></span>
-<h6>Todo</h6>
-<span class="kanban-count" id="countTodo">4</span>
-</div>
-<div class="kanban-list" id="kanbanTodo">
-<div class="kanban-card" data-id="1">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-feature">Feature</span>
-</div>
-<h6 class="kanban-card-title">User authentication flow</h6>
-<p class="kanban-card-desc">Implement OAuth 2.0 login with Google and GitHub providers</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 10</span>
-<div class="kanban-card-assignee" title="Sarah M.">SM</div>
-</div>
-</div>
-<div class="kanban-card" data-id="2">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-bug">Bug</span>
-<span class="kanban-label kanban-label-urgent">Urgent</span>
-</div>
-<h6 class="kanban-card-title">Fix pagination offset error</h6>
-<p class="kanban-card-desc">Products page shows duplicate items on page 3+</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 7</span>
-<div class="kanban-card-assignee" title="Alex K.">AK</div>
-</div>
-</div>
-<div class="kanban-card" data-id="3">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-design">Design</span>
-</div>
-<h6 class="kanban-card-title">Dashboard chart redesign</h6>
-<p class="kanban-card-desc">Replace bar charts with area charts per new design spec</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 12</span>
-<div class="kanban-card-assignee" title="Jordan L.">JL</div>
-</div>
-</div>
-<div class="kanban-card" data-id="4">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-feature">Feature</span>
-</div>
-<h6 class="kanban-card-title">Export to CSV endpoint</h6>
-<p class="kanban-card-desc">Add /api/export route for order and product data</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 14</span>
-<div class="kanban-card-assignee" title="Mike T.">MT</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- In Progress Column -->
-<div class="lg:col-3 md:col-6 col-12 mb-3">
-<div class="kanban-column">
-<div class="kanban-column-header">
-<span class="kanban-dot" style="background: var(--nk-accent-blue);"></span>
-<h6>In Progress</h6>
-<span class="kanban-count" id="countProgress">3</span>
-</div>
-<div class="kanban-list" id="kanbanProgress">
-<div class="kanban-card" data-id="5">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-feature">Feature</span>
-</div>
-<h6 class="kanban-card-title">Real-time notifications</h6>
-<p class="kanban-card-desc">WebSocket integration for order status and chat messages</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 9</span>
-<div class="kanban-card-assignee" title="Sarah M.">SM</div>
-</div>
-</div>
-<div class="kanban-card" data-id="6">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-bug">Bug</span>
-</div>
-<h6 class="kanban-card-title">Mobile sidebar z-index overlap</h6>
-<p class="kanban-card-desc">Sidebar overlay blocks modal on viewports &lt; 768px</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 8</span>
-<div class="kanban-card-assignee" title="Alex K.">AK</div>
-</div>
-</div>
-<div class="kanban-card" data-id="7">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-improvement">Improvement</span>
-</div>
-<h6 class="kanban-card-title">Optimize image loading</h6>
-<p class="kanban-card-desc">Implement lazy loading + AVIF format with fallbacks</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 11</span>
-<div class="kanban-card-assignee" title="Jordan L.">JL</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Review Column -->
-<div class="lg:col-3 md:col-6 col-12 mb-3">
-<div class="kanban-column">
-<div class="kanban-column-header">
-<span class="kanban-dot" style="background: var(--nk-accent-purple);"></span>
-<h6>Review</h6>
-<span class="kanban-count" id="countReview">2</span>
-</div>
-<div class="kanban-list" id="kanbanReview">
-<div class="kanban-card" data-id="8">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-feature">Feature</span>
-</div>
-<h6 class="kanban-card-title">Multi-currency support</h6>
-<p class="kanban-card-desc">EUR, GBP, JPY conversion using live exchange rates</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 6</span>
-<div class="kanban-card-assignee" title="Mike T.">MT</div>
-</div>
-</div>
-<div class="kanban-card" data-id="9">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-design">Design</span>
-</div>
-<h6 class="kanban-card-title">Empty state illustrations</h6>
-<p class="kanban-card-desc">SVG illustrations for empty tables, no results, and errors</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-calendar3 me-1"></i>Feb 7</span>
-<div class="kanban-card-assignee" title="Jordan L.">JL</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Done Column -->
-<div class="lg:col-3 md:col-6 col-12 mb-3">
-<div class="kanban-column">
-<div class="kanban-column-header">
-<span class="kanban-dot" style="background: var(--nk-accent-teal);"></span>
-<h6>Done</h6>
-<span class="kanban-count" id="countDone">3</span>
-</div>
-<div class="kanban-list" id="kanbanDone">
-<div class="kanban-card kanban-card-done" data-id="10">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-bug">Bug</span>
-</div>
-<h6 class="kanban-card-title">Fix date picker locale</h6>
-<p class="kanban-card-desc">Date picker shows US format instead of user locale</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-check-circle me-1"></i>Feb 4</span>
-<div class="kanban-card-assignee" title="Alex K.">AK</div>
-</div>
-</div>
-<div class="kanban-card kanban-card-done" data-id="11">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-improvement">Improvement</span>
-</div>
-<h6 class="kanban-card-title">Upgrade Bootstrap to 5.3.9</h6>
-<p class="kanban-card-desc">Migrate data attributes, utility classes, and JS API</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-check-circle me-1"></i>Feb 3</span>
-<div class="kanban-card-assignee" title="Sarah M.">SM</div>
-</div>
-</div>
-<div class="kanban-card kanban-card-done" data-id="12">
-<div class="kanban-card-labels">
-<span class="kanban-label kanban-label-feature">Feature</span>
-</div>
-<h6 class="kanban-card-title">Dark theme CSS tokens</h6>
-<p class="kanban-card-desc">Replaced 300+ hardcoded colors with CSS custom properties</p>
-<div class="kanban-card-meta">
-<span class="kanban-card-due"><i aria-hidden="true" class="bi bi-check-circle me-1"></i>Feb 2</span>
-<div class="kanban-card-assignee" title="Mike T.">MT</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Kanban Board End -->
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
-<script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- SortableJS 1.15.6
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
-<!-- main JS
-		============================================ -->
-<script src="js/main.js" type="module"></script>
-<!-- Kanban Init
-		============================================ -->
-<script>
-    (function () {
-        var lists = ['kanbanTodo', 'kanbanProgress', 'kanbanReview', 'kanbanDone'];
-        var counters = {
-            kanbanTodo: document.getElementById('countTodo'),
-            kanbanProgress: document.getElementById('countProgress'),
-            kanbanReview: document.getElementById('countReview'),
-            kanbanDone: document.getElementById('countDone')
-        };
-
-        function updateCounts() {
-            lists.forEach(function (id) {
-                var el = document.getElementById(id);
-                if (el && counters[id]) {
-                    counters[id].textContent = el.querySelectorAll('.kanban-card').length;
-                }
-            });
-        }
-
-        lists.forEach(function (id) {
-            var el = document.getElementById(id);
-            if (!el) return;
-            new Sortable(el, {
-                group: 'kanban',
-                animation: 200,
-                ghostClass: 'kanban-ghost',
-                chosenClass: 'kanban-chosen',
-                dragClass: 'kanban-drag',
-                handle: '.kanban-card',
-                onEnd: function () {
-                    updateCounts();
-                    // Toggle done styling
-                    document.querySelectorAll('.kanban-card').forEach(function (card) {
-                        if (card.closest('#kanbanDone')) {
-                            card.classList.add('kanban-card-done');
-                        } else {
-                            card.classList.remove('kanban-card-done');
-                        }
-                    });
-                }
-            });
-        });
-
-        // Add task button
-        var addBtn = document.getElementById('addTaskBtn');
-        if (addBtn) {
-            addBtn.addEventListener('click', function () {
-                var todoList = document.getElementById('kanbanTodo');
-                if (!todoList) return;
-                var newId = Date.now();
-                var card = document.createElement('div');
-                card.className = 'kanban-card';
-                card.setAttribute('data-id', newId);
-                card.innerHTML =
-                    '<div class="kanban-card-labels">' +
-                        '<span class="kanban-label kanban-label-feature">Feature</span>' +
-                    '</div>' +
-                    '<h6 class="kanban-card-title" contenteditable="true">New task title...</h6>' +
-                    '<p class="kanban-card-desc" contenteditable="true">Task description</p>' +
-                    '<div class="kanban-card-meta">' +
-                        '<span class="kanban-card-due"><i class="bi bi-calendar3 me-1"></i>TBD</span>' +
-                        '<div class="kanban-card-assignee" title="Unassigned">?</div>' +
-                    '</div>';
-                todoList.prepend(card);
-                updateCounts();
-                card.querySelector('.kanban-card-title').focus();
-            });
-        }
-    })();
-    </script>
-<script src="js/shell.js" type="module"></script></body>
+  <main id="main-content" class="w-root" tabindex="-1">
+    <noscript>Enable JavaScript to use this interactive demo.</noscript>
+  </main>
+  <footer class="w-foot">Nalika · Local demo data · <a href="workspace-settings.html">Workspace settings</a></footer>
+</div>
+<dialog id="workspace-dialog" class="w-root" aria-labelledby="modal-title"></dialog>
+<div id="workspace-status" role="status"></div>
+<script type="module" src="js/shell.js"></script>
+<script type="module" src="js/workspace/app.mjs"></script>
+</body>
 </html>

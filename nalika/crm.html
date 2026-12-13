@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nalika 4.0.0-alpha.13">
+  <title>CRM pipeline · Nalika</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="nalika-refresh has-nk-shell" data-workspace="crm">
+<!-- nk:sidebar -->
+<a class="nk-skip-link" href="#main-content">Skip to content</a>
+<aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
+  <a class="nk-brand" href="index.html"><img src="img/logo/logosn.png" alt="" width="28" height="28"><span>Nalika</span></a>
+  <nav class="nk-navigation" aria-label="Workspace pages">
+    <details>
+      <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Overview</a>
+        <a href="index-1.html">Analytics</a>
+        <a href="analytics.html">Statistics</a>
+        <a href="widgets.html">Widgets</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="product-list.html">Product List</a>
+        <a href="product-edit.html">Product Edit</a>
+        <a href="product-detail.html">Product Detail</a>
+        <a href="product-cart.html">Product Cart</a>
+        <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html" aria-current="page">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-envelope" aria-hidden="true"></i><span>Mailbox</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="mailbox.html">Inbox</a>
+        <a href="mailbox-view.html">View Mail</a>
+        <a href="mailbox-compose.html">Compose Mail</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="activity-timeline.html">Activity Timeline</a>
+        <a href="code-editor.html">Code Editor</a>
+        <a href="images-cropper.html">Image cropper</a>
+        <a href="pdf-viewer.html">PDF Viewer</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Resources</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="file-manager.html">File Manager</a>
+        <a href="blog.html">Blog</a>
+        <a href="blog-details.html">Blog Details</a>
+        <a href="404.html">404 Page</a>
+        <a href="500.html">500 Page</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Charts</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="bar-charts.html">Bar Charts</a>
+        <a href="line-charts.html">Line Charts</a>
+        <a href="area-charts.html">Area Charts</a>
+        <a href="rounded-chart.html">Rounded Charts</a>
+        <a href="c3.html">Mixed Charts</a>
+        <a href="sparkline.html">Sparkline Charts</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-table" aria-hidden="true"></i><span>Data Tables</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="static-table.html">Static Table</a>
+        <a href="data-table.html">Interactive table</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Forms</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="basic-form-element.html">Basic Elements</a>
+        <a href="advance-form-element.html">Advanced Elements</a>
+        <a href="password-meter.html">Password Meter</a>
+        <a href="multi-upload.html">Multi Upload</a>
+        <a href="tinymc.html">Text Editor</a>
+        <a href="dual-list-box.html">Dual List Box</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-display" aria-hidden="true"></i><span>UI components</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="notifications.html">Notifications</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="modals.html">Dialogs</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="tabs.html">Tabs</a>
+        <a href="accordion.html">Accordion</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-files" aria-hidden="true"></i><span>Authentication</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="lock.html">Lock</a>
+        <a href="password-recovery.html">Password Recovery</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-puzzle" aria-hidden="true"></i><span>More examples</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="data-maps.html">Regional sales</a>
+        <a href="google-map.html">Map locations</a>
+        <a href="tree-view.html">File tree</a>
+        <a href="preloader.html">Loading state</a>
+        <a href="x-editable.html">Editable record</a>
+      </div>
+    </details>
+  </nav>
+  <a class="nk-sidebar-footer" href="../documentation/"><i class="bi bi-book" aria-hidden="true"></i> Template guide</a>
+</aside>
+<dialog class="drawer drawer-start nk-nav-drawer" id="nk-mobile-sidebar" aria-labelledby="nk-nav-title">
+  <div class="drawer-header"><h2 id="nk-nav-title" class="drawer-title">Workspace pages</h2><button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close navigation"></button></div>
+  <div class="drawer-body"><nav class="nk-navigation" aria-label="Workspace pages">
+    <details>
+      <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Overview</a>
+        <a href="index-1.html">Analytics</a>
+        <a href="analytics.html">Statistics</a>
+        <a href="widgets.html">Widgets</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="product-list.html">Product List</a>
+        <a href="product-edit.html">Product Edit</a>
+        <a href="product-detail.html">Product Detail</a>
+        <a href="product-cart.html">Product Cart</a>
+        <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html" aria-current="page">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-envelope" aria-hidden="true"></i><span>Mailbox</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="mailbox.html">Inbox</a>
+        <a href="mailbox-view.html">View Mail</a>
+        <a href="mailbox-compose.html">Compose Mail</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="activity-timeline.html">Activity Timeline</a>
+        <a href="code-editor.html">Code Editor</a>
+        <a href="images-cropper.html">Image cropper</a>
+        <a href="pdf-viewer.html">PDF Viewer</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-pie-chart" aria-hidden="true"></i><span>Resources</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="file-manager.html">File Manager</a>
+        <a href="blog.html">Blog</a>
+        <a href="blog-details.html">Blog Details</a>
+        <a href="404.html">404 Page</a>
+        <a href="500.html">500 Page</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Charts</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="bar-charts.html">Bar Charts</a>
+        <a href="line-charts.html">Line Charts</a>
+        <a href="area-charts.html">Area Charts</a>
+        <a href="rounded-chart.html">Rounded Charts</a>
+        <a href="c3.html">Mixed Charts</a>
+        <a href="sparkline.html">Sparkline Charts</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-table" aria-hidden="true"></i><span>Data Tables</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="static-table.html">Static Table</a>
+        <a href="data-table.html">Interactive table</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-ui-checks" aria-hidden="true"></i><span>Forms</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="basic-form-element.html">Basic Elements</a>
+        <a href="advance-form-element.html">Advanced Elements</a>
+        <a href="password-meter.html">Password Meter</a>
+        <a href="multi-upload.html">Multi Upload</a>
+        <a href="tinymc.html">Text Editor</a>
+        <a href="dual-list-box.html">Dual List Box</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-display" aria-hidden="true"></i><span>UI components</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="notifications.html">Notifications</a>
+        <a href="alerts.html">Alerts</a>
+        <a href="modals.html">Dialogs</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="tabs.html">Tabs</a>
+        <a href="accordion.html">Accordion</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-files" aria-hidden="true"></i><span>Authentication</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="lock.html">Lock</a>
+        <a href="password-recovery.html">Password Recovery</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-puzzle" aria-hidden="true"></i><span>More examples</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="data-maps.html">Regional sales</a>
+        <a href="google-map.html">Map locations</a>
+        <a href="tree-view.html">File tree</a>
+        <a href="preloader.html">Loading state</a>
+        <a href="x-editable.html">Editable record</a>
+      </div>
+    </details>
+  </nav><a class="nk-sidebar-footer" href="../documentation/"><i class="bi bi-book" aria-hidden="true"></i> Template guide</a></div>
+</dialog>
+<!-- /nk:sidebar -->
+<div class="all-content-wrapper">
+<!-- nk:toolbar -->
+<header class="nk-topbar" aria-label="Workspace toolbar">
+  <div class="nk-topbar-left">
+    <button class="nk-icon-button nk-desktop-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="nk-desktop-sidebar"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+    <button class="nk-icon-button nk-mobile-toggle" type="button" data-bs-toggle="drawer" data-bs-target="#nk-mobile-sidebar" aria-controls="nk-mobile-sidebar" aria-label="Open navigation"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <a class="nk-topbar-brand" href="index.html" aria-label="Nalika home">Nalika</a>
+  </div>
+  <div class="nk-topbar-actions">
+    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page or record" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find anything</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
+    <div class="nk-menu-anchor">
+      <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Messages"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Messages</p>
+        <a class="menu-item" href="mailbox-view.html"><span>Inventory update</span><small>Purchasing team · Today</small></a>
+        <a class="menu-item" href="mailbox-compose.html">Compose message</a>
+        <a class="menu-item" href="mailbox.html">Open inbox</a>
+      </div>
+    </div>
+    <a href="action-inbox.html" class="nk-icon-button nk-inbox-link" aria-label="Action inbox"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-inbox-badge" hidden></span></a>
+    <button class="nk-icon-button nk-settings-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#nk-settings" aria-controls="nk-settings" aria-label="Workspace settings"><i class="bi bi-sliders" aria-hidden="true"></i></button>
+    <div class="nk-menu-anchor nk-account-anchor">
+      <button class="nk-icon-button nk-account-trigger" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Account"><span class="nk-avatar" aria-hidden="true">AS</span><span class="nk-account-name">Aigars</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Aigars Silkalns</p>
+        <a class="menu-item" href="register.html"><i class="bi bi-person-plus" aria-hidden="true"></i> Register</a>
+        <a class="menu-item" href="lock.html"><i class="bi bi-lock" aria-hidden="true"></i> Lock screen</a>
+        <a class="menu-item" href="login.html"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</a>
+      </div>
+    </div>
+  </div>
+</header>
+<dialog class="dialog dialog-instant nk-page-finder" id="nk-page-finder" aria-labelledby="nk-find-title">
+  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page or record</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
+  <div class="dialog-body">
+    <label class="visually-hidden" for="nk-page-query">Search pages</label>
+    <input class="form-control" id="nk-page-query" type="search" placeholder="Search pages, orders, customers, tickets…" autocomplete="off" autofocus>
+    <p id="nk-search-status" role="status" class="visually-hidden"></p>
+    <ul class="nk-search-results" id="nk-search-results" aria-label="Matching pages"></ul>
+  </div>
+</dialog>
+<dialog class="drawer drawer-end nk-settings" id="nk-settings" aria-labelledby="nk-settings-title">
+  <div class="drawer-header"><h2 id="nk-settings-title" class="drawer-title">Workspace settings</h2><button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close settings"></button></div>
+  <div class="drawer-body">
+    <div class="nav nav-tabs" role="tablist" aria-label="Workspace panels">
+      <button class="nav-link active" id="nk-settings-preferences" role="tab" aria-selected="true" aria-controls="nkSettings" type="button" data-bs-toggle="tab" data-bs-target="#nkSettings">Preferences</button>
+      <button class="nav-link" id="nk-settings-activity" role="tab" aria-selected="false" aria-controls="nkActivity" type="button" data-bs-toggle="tab" data-bs-target="#nkActivity">Activity</button>
+      <button class="nav-link" id="nk-settings-news" role="tab" aria-selected="false" aria-controls="nkNews" type="button" data-bs-toggle="tab" data-bs-target="#nkNews">News</button>
+    </div>
+    <div class="tab-content nk-settings-panels">
+      <div class="tab-pane show active" id="nkSettings" role="tabpanel" aria-labelledby="nk-settings-preferences" tabindex="0">
+        <a href="appearance.html">Appearance and layout</a>
+        <a href="team.html">Manage team</a>
+        <a href="workspace-settings.html">Demo data and settings</a>
+      </div>
+      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-center.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="tab-pane" id="nkNews" role="tabpanel" aria-labelledby="nk-settings-news" tabindex="0"><a href="blog.html">Read the latest updates <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</dialog>
+<!-- /nk:toolbar -->
+  <main id="main-content" class="w-root" tabindex="-1">
+    <noscript>Enable JavaScript to use this interactive demo.</noscript>
+  </main>
+  <footer class="w-foot">Nalika · Local demo data · <a href="workspace-settings.html">Workspace settings</a></footer>
+</div>
+<dialog id="workspace-dialog" class="w-root" aria-labelledby="modal-title"></dialog>
+<div id="workspace-status" role="status"></div>
+<script type="module" src="js/shell.js"></script>
+<script type="module" src="js/workspace/app.mjs"></script>
+</body>
+</html>

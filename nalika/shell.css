@@ -584,3 +584,22 @@ body.nalika-refresh {
   .product-list-cart td:nth-child(4) { grid-row: 2; grid-column: 2; justify-self: end; }
   .product-list-cart td:nth-child(5) { grid-column: 1 / -1; display: flex; gap: .5rem; }
 }
+
+.nk-inbox-link { text-decoration: none; }
+.nk-inbox-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1px 5px;
+  line-height: 1.35;
+  border-radius: 20px;
+  background: var(--nk-accent);
+  color: var(--nk-on-accent);
+  font-size: .68rem;
+  font-weight: 750;
+}
+#nkSettings a { display: block; padding-block: .6rem; }
+.nk-search-results a { overflow-wrap: anywhere; }
+@media (max-width: 374px) {
+  .nk-topbar-brand { display:none; }
+}

@@ -1,45 +1,17 @@
-<!DOCTYPE html>
-
-<html data-bs-theme="dark" lang="en">
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
 <head>
-<meta charset="utf-8"/>
-<title>Mixed Charts | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<!-- favicon
-		============================================ -->
-<link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
-<!-- Bootstrap 6.0.0-alpha.2 CSS
-		============================================ -->
-<link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
-<!-- Bootstrap Icons 1.13.1
-		============================================ -->
-<link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"/>
-<!-- nalika Icon CSS
-		============================================ -->
-
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
-<!-- Sidebar Navigation CSS
-		============================================ -->
-<!-- main CSS
-		============================================ -->
-<link href="css/main.css" rel="stylesheet"/>
-<!-- style CSS
-		============================================ -->
-<link href="style.css" rel="stylesheet"/>
-<!-- responsive CSS
-		============================================ -->
-<link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.1.1" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css" rel="stylesheet"/></head>
-<body class="nalika-refresh has-nk-shell">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nalika 4.0.0-alpha.13">
+  <title>Contacts · Nalika</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="nalika-refresh has-nk-shell" data-workspace="contacts">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
 <aside id="nk-desktop-sidebar" class="nk-sidebar" aria-label="Workspace sidebar">
@@ -48,9 +20,12 @@
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
         <a href="index.html">Overview</a>
         <a href="index-1.html">Analytics</a>
-        <a href="index-2.html">Projects</a>
         <a href="analytics.html">Statistics</a>
         <a href="widgets.html">Widgets</a>
       </div>
@@ -58,11 +33,62 @@
     <details>
       <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
         <a href="product-list.html">Product List</a>
         <a href="product-edit.html">Product Edit</a>
         <a href="product-detail.html">Product Detail</a>
         <a href="product-cart.html">Product Cart</a>
         <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html" aria-current="page">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
       </div>
     </details>
     <details>
@@ -76,9 +102,7 @@
     <details>
       <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
-        <a href="kanban-board.html">Kanban Board</a>
         <a href="activity-timeline.html">Activity Timeline</a>
-        <a href="calendar.html">Calendar</a>
         <a href="code-editor.html">Code Editor</a>
         <a href="images-cropper.html">Image cropper</a>
         <a href="pdf-viewer.html">PDF Viewer</a>
@@ -162,9 +186,12 @@
     <details>
       <summary><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboards</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="workspace-home.html">Workspace home</a>
+        <a href="action-inbox.html">Action inbox</a>
+        <a href="activity-center.html">Activity center</a>
+        <a href="reports.html">Reports</a>
         <a href="index.html">Overview</a>
         <a href="index-1.html">Analytics</a>
-        <a href="index-2.html">Projects</a>
         <a href="analytics.html">Statistics</a>
         <a href="widgets.html">Widgets</a>
       </div>
@@ -172,11 +199,62 @@
     <details>
       <summary><i class="bi bi-bag" aria-hidden="true"></i><span>Commerce</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
+        <a href="commerce.html">Commerce overview</a>
+        <a href="orders.html">Orders</a>
+        <a href="order-detail.html">Order details</a>
+        <a href="inventory.html">Inventory</a>
         <a href="product-list.html">Product List</a>
         <a href="product-edit.html">Product Edit</a>
         <a href="product-detail.html">Product Detail</a>
         <a href="product-cart.html">Product Cart</a>
         <a href="product-payment.html">Product Payment</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>SaaS &amp; Billing</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="saas.html">SaaS overview</a>
+        <a href="customers.html">Customers</a>
+        <a href="customer-profile.html">Customer profile</a>
+        <a href="subscriptions.html">Subscriptions</a>
+        <a href="invoices.html">Invoices</a>
+        <a href="invoice.html">Invoice details</a>
+        <a href="team.html">Team</a>
+        <a href="workspace-settings.html">Workspace settings</a>
+      </div>
+    </details>
+    <details open>
+      <summary><i class="bi bi-funnel" aria-hidden="true"></i><span>CRM &amp; Sales</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="crm.html">CRM pipeline</a>
+        <a href="deals.html">Deal details</a>
+        <a href="contacts.html" aria-current="page">Contacts</a>
+        <a href="follow-ups.html">Follow-ups</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-kanban" aria-hidden="true"></i><span>Projects</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="index-2.html">Project workspace</a>
+        <a href="project-details.html">Project details</a>
+        <a href="kanban-board.html">Task board</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="task.html">Task details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-headset" aria-hidden="true"></i><span>Support</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="support.html">Support desk</a>
+        <a href="ticket.html">Ticket details</a>
+      </div>
+    </details>
+    <details>
+      <summary><i class="bi bi-palette" aria-hidden="true"></i><span>Toolkit</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
+      <div class="nk-navigation-links">
+        <a href="appearance.html">Appearance</a>
+        <a href="components.html">Component library</a>
+        <a href="starter.html">Starter page</a>
       </div>
     </details>
     <details>
@@ -190,9 +268,7 @@
     <details>
       <summary><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Interface</span><i class="bi bi-chevron-down nk-chevron" aria-hidden="true"></i></summary>
       <div class="nk-navigation-links">
-        <a href="kanban-board.html">Kanban Board</a>
         <a href="activity-timeline.html">Activity Timeline</a>
-        <a href="calendar.html">Calendar</a>
         <a href="code-editor.html">Code Editor</a>
         <a href="images-cropper.html">Image cropper</a>
         <a href="pdf-viewer.html">PDF Viewer</a>
@@ -270,7 +346,6 @@
   </nav><a class="nk-sidebar-footer" href="../documentation/"><i class="bi bi-book" aria-hidden="true"></i> Template guide</a></div>
 </dialog>
 <!-- /nk:sidebar -->
-<!-- Start Welcome area -->
 <div class="all-content-wrapper">
 <!-- nk:toolbar -->
 <header class="nk-topbar" aria-label="Workspace toolbar">
@@ -280,7 +355,7 @@
     <a class="nk-topbar-brand" href="index.html" aria-label="Nalika home">Nalika</a>
   </div>
   <div class="nk-topbar-actions">
-    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find a page</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
+    <button class="nk-icon-button nk-search-trigger" type="button" data-bs-toggle="dialog" data-bs-target="#nk-page-finder" aria-label="Find a page or record" aria-keyshortcuts="Control+k Meta+k"><i class="bi bi-search" aria-hidden="true"></i><span>Find anything</span><kbd aria-hidden="true">Ctrl / ⌘ K</kbd></button>
     <div class="nk-menu-anchor">
       <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Messages"><i class="bi bi-envelope" aria-hidden="true"></i></button>
       <div class="menu nk-pop-menu"><p class="nk-menu-heading">Messages</p>
@@ -289,13 +364,7 @@
         <a class="menu-item" href="mailbox.html">Open inbox</a>
       </div>
     </div>
-    <div class="nk-menu-anchor">
-      <button class="nk-icon-button" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-unread" aria-hidden="true"></span></button>
-      <div class="menu nk-pop-menu"><p class="nk-menu-heading">Notifications</p>
-        <a class="menu-item" href="activity-timeline.html"><span>New order received</span><small>Order activity · Today</small></a>
-        <a class="menu-item" href="notifications.html">View notifications</a>
-      </div>
-    </div>
+    <a href="action-inbox.html" class="nk-icon-button nk-inbox-link" aria-label="Action inbox"><i class="bi bi-bell" aria-hidden="true"></i><span class="nk-inbox-badge" hidden></span></a>
     <button class="nk-icon-button nk-settings-trigger" type="button" data-bs-toggle="drawer" data-bs-target="#nk-settings" aria-controls="nk-settings" aria-label="Workspace settings"><i class="bi bi-sliders" aria-hidden="true"></i></button>
     <div class="nk-menu-anchor nk-account-anchor">
       <button class="nk-icon-button nk-account-trigger" type="button" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false" aria-label="Account"><span class="nk-avatar" aria-hidden="true">AS</span><span class="nk-account-name">Aigars</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
@@ -308,10 +377,10 @@
   </div>
 </header>
 <dialog class="dialog dialog-instant nk-page-finder" id="nk-page-finder" aria-labelledby="nk-find-title">
-  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
+  <div class="dialog-header"><h2 class="dialog-title" id="nk-find-title">Find a page or record</h2><button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close search"></button></div>
   <div class="dialog-body">
     <label class="visually-hidden" for="nk-page-query">Search pages</label>
-    <input class="form-control" id="nk-page-query" type="search" placeholder="Search dashboards, forms, charts…" autocomplete="off" autofocus>
+    <input class="form-control" id="nk-page-query" type="search" placeholder="Search pages, orders, customers, tickets…" autocomplete="off" autofocus>
     <p id="nk-search-status" role="status" class="visually-hidden"></p>
     <ul class="nk-search-results" id="nk-search-results" aria-label="Matching pages"></ul>
   </div>
@@ -326,279 +395,24 @@
     </div>
     <div class="tab-content nk-settings-panels">
       <div class="tab-pane show active" id="nkSettings" role="tabpanel" aria-labelledby="nk-settings-preferences" tabindex="0">
-        <label class="switch nk-option"><input type="checkbox"> <span>Show notifications</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Disable chat</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Enable history</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Show charts</span></label>
-        <label class="switch nk-option"><input type="checkbox"> <span>Update every day</span></label>
-        <label class="switch nk-option"><input type="checkbox" checked> <span>Global search</span></label>
-        <label class="switch nk-option"><input type="checkbox" checked> <span>Show offline users</span></label>
+        <a href="appearance.html">Appearance and layout</a>
+        <a href="team.html">Manage team</a>
+        <a href="workspace-settings.html">Demo data and settings</a>
       </div>
-      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-timeline.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+      <div class="tab-pane" id="nkActivity" role="tabpanel" aria-labelledby="nk-settings-activity" tabindex="0"><a href="activity-center.html">Review recent account and order activity <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
       <div class="tab-pane" id="nkNews" role="tabpanel" aria-labelledby="nk-settings-news" tabindex="0"><a href="blog.html">Read the latest updates <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
     </div>
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<!-- nk:breadcrumb -->
-<nav class="nk-breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
-  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-  <span aria-current="page">Mixed Charts</span>
-</nav>
-<!-- /nk:breadcrumb -->
-<main id="main-content" tabindex="-1">
-<!-- Mixed Charts Start -->
-<div class="charts-area mg-tb-15">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro responsive-mg-b-30">
-<div class="alert-title">
-<h2>Multi-Line with Custom Colors</h2>
-<p>Multiple datasets with distinct styling, showing different trend patterns side by side.</p>
+  <main id="main-content" class="w-root" tabindex="-1">
+    <noscript>Enable JavaScript to use this interactive demo.</noscript>
+  </main>
+  <footer class="w-foot">Nalika · Local demo data · <a href="workspace-settings.html">Workspace settings</a></footer>
 </div>
-<div><canvas id="mixedLine"></canvas></div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro">
-<div class="alert-title">
-<h2>Combo: Line + Bar</h2>
-<p>Mixed chart type combining bar and line datasets on the same axis for correlation analysis.</p>
-</div>
-<div><canvas id="comboChart"></canvas></div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro mg-tb-30 responsive-mg-b-0">
-<div class="alert-title">
-<h2>Scatter Plot</h2>
-<p>XY point distribution showing correlation between two variables with grouped datasets.</p>
-</div>
-<div><canvas id="scatterChart"></canvas></div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro mg-tb-30">
-<div class="alert-title">
-<h2>Bubble Chart</h2>
-<p>Three-dimensional data on a 2D plane where the bubble radius represents the third value.</p>
-</div>
-<div><canvas id="bubbleChart"></canvas></div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro responsive-mg-b-30">
-<div class="alert-title">
-<h2>Horizontal Floating Bar</h2>
-<p>Floating bars showing ranges (min to max) for each category, useful for schedule or range data.</p>
-</div>
-<div><canvas id="floatingBar"></canvas></div>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="charts-single-pro">
-<div class="alert-title">
-<h2>Gauge (Half Doughnut)</h2>
-<p>Semi-circular gauge chart showing a percentage value against a maximum, built with a half-rotation doughnut.</p>
-</div>
-<div><canvas id="gaugeChart"></canvas></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Mixed Charts End -->
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
-<script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- Chart.js 4.5.1
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-<!-- main JS
-		============================================ -->
-<script src="js/main.js" type="module"></script>
-<!-- Mixed Charts Init
-		============================================ -->
-<script>
-    (function () {
-        Chart.defaults.color = '#8e8e8e';
-        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
-
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var blue = '#03a9f4', teal = '#24caa1', purple = '#ab8ce4', red = '#ec4445', amber = '#ffc107';
-
-        // 1 — Multi-Line with Custom Colors
-        new Chart(document.getElementById('mixedLine'), {
-            type: 'line',
-            data: {
-                labels: months,
-                datasets: [
-                    { label: 'Revenue', data: [18,22,28,24,32,30,38,35,42,40,48,52], borderColor: blue, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2.5 },
-                    { label: 'Expenses', data: [14,16,20,18,22,24,20,26,28,24,30,34], borderColor: red, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2.5, borderDash: [6,3] },
-                    { label: 'Profit', data: [4,6,8,6,10,6,18,9,14,16,18,18], borderColor: teal, backgroundColor: 'transparent', tension: 0.4, borderWidth: 2.5 }
-                ]
-            },
-            options: { responsive: true, plugins: { legend: { labels: { usePointStyle: true, padding: 16 } } } }
-        });
-
-        // 2 — Combo: Line + Bar
-        new Chart(document.getElementById('comboChart'), {
-            type: 'bar',
-            data: {
-                labels: months.slice(0,7),
-                datasets: [
-                    { label: 'Orders', data: [120,190,170,220,160,200,240], backgroundColor: 'rgba(3,169,244,0.6)', borderRadius: 3, order: 2 },
-                    { label: 'Avg Value ($)', data: [85,92,78,105,88,95,110], type: 'line', borderColor: amber, backgroundColor: 'transparent', tension: 0.3, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: amber, order: 1 }
-                ]
-            },
-            options: { responsive: true, plugins: { legend: { labels: { usePointStyle: true, padding: 16 } } } }
-        });
-
-        // 3 — Scatter Plot
-        new Chart(document.getElementById('scatterChart'), {
-            type: 'scatter',
-            data: {
-                datasets: [
-                    {
-                        label: 'Group A',
-                        data: [{x:10,y:20},{x:15,y:25},{x:20,y:30},{x:25,y:28},{x:30,y:35},{x:35,y:40},{x:40,y:38},{x:45,y:45},{x:50,y:50},{x:55,y:48},{x:60,y:55},{x:65,y:60}],
-                        backgroundColor: blue, pointRadius: 5
-                    },
-                    {
-                        label: 'Group B',
-                        data: [{x:12,y:30},{x:18,y:22},{x:22,y:38},{x:28,y:32},{x:32,y:42},{x:38,y:35},{x:42,y:48},{x:48,y:40},{x:52,y:55},{x:58,y:45},{x:62,y:58},{x:68,y:52}],
-                        backgroundColor: purple, pointRadius: 5
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    x: { title: { display: true, text: 'Load Time (ms)' } },
-                    y: { title: { display: true, text: 'Bounce Rate (%)' } }
-                },
-                plugins: { legend: { labels: { usePointStyle: true, padding: 16 } } }
-            }
-        });
-
-        // 4 — Bubble Chart
-        new Chart(document.getElementById('bubbleChart'), {
-            type: 'bubble',
-            data: {
-                datasets: [
-                    {
-                        label: 'Desktop',
-                        data: [{x:20,y:30,r:12},{x:40,y:10,r:8},{x:30,y:22,r:15},{x:50,y:35,r:10},{x:15,y:40,r:6}],
-                        backgroundColor: 'rgba(3,169,244,0.5)', borderColor: blue
-                    },
-                    {
-                        label: 'Mobile',
-                        data: [{x:25,y:15,r:10},{x:35,y:25,r:14},{x:45,y:18,r:7},{x:55,y:28,r:11},{x:60,y:12,r:9}],
-                        backgroundColor: 'rgba(171,140,228,0.5)', borderColor: purple
-                    },
-                    {
-                        label: 'Tablet',
-                        data: [{x:18,y:20,r:8},{x:42,y:32,r:6},{x:28,y:38,r:10},{x:52,y:22,r:5}],
-                        backgroundColor: 'rgba(36,202,161,0.5)', borderColor: teal
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    x: { title: { display: true, text: 'Page Views (K)' } },
-                    y: { title: { display: true, text: 'Session Duration (min)' } }
-                },
-                plugins: { legend: { labels: { usePointStyle: true, padding: 16 } } }
-            }
-        });
-
-        // 5 — Horizontal Floating Bar (ranges)
-        new Chart(document.getElementById('floatingBar'), {
-            type: 'bar',
-            data: {
-                labels: ['Planning','Design','Frontend','Backend','Testing','Deployment'],
-                datasets: [{
-                    label: 'Sprint Timeline (days)',
-                    data: [[0,3],[2,6],[4,10],[3,9],[8,12],[11,14]],
-                    backgroundColor: [
-                        'rgba(3,169,244,0.6)','rgba(171,140,228,0.6)','rgba(36,202,161,0.6)',
-                        'rgba(236,68,69,0.6)','rgba(255,193,7,0.6)','rgba(3,169,244,0.6)'
-                    ],
-                    borderRadius: 3
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                scales: { x: { title: { display: true, text: 'Day' }, min: 0, max: 15 } },
-                plugins: { legend: { display: false } }
-            }
-        });
-
-        // 6 — Gauge (Half Doughnut)
-        new Chart(document.getElementById('gaugeChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['Used','Available'],
-                datasets: [{
-                    data: [73, 27],
-                    backgroundColor: [teal, 'rgba(255,255,255,0.06)'],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                circumference: 180,
-                rotation: -90,
-                cutout: '75%',
-                plugins: {
-                    legend: { display: false },
-                    tooltip: { enabled: false }
-                }
-            },
-            plugins: [{
-                id: 'gaugeLabel',
-                afterDraw: function (chart) {
-                    var ctx = chart.ctx;
-                    var w = chart.width, h = chart.height;
-                    ctx.save();
-                    ctx.textAlign = 'center';
-                    ctx.fillStyle = '#fff';
-                    ctx.font = 'bold 36px Roboto, sans-serif';
-                    ctx.fillText('73%', w / 2, h - 40);
-                    ctx.font = '14px Roboto, sans-serif';
-                    ctx.fillStyle = '#8e8e8e';
-                    ctx.fillText('Server Load', w / 2, h - 14);
-                    ctx.restore();
-                }
-            }]
-        });
-    })();
-    </script>
-<script src="js/shell.js" type="module"></script></body>
+<dialog id="workspace-dialog" class="w-root" aria-labelledby="modal-title"></dialog>
+<div id="workspace-status" role="status"></div>
+<script type="module" src="js/shell.js"></script>
+<script type="module" src="js/workspace/app.mjs"></script>
+</body>
 </html>

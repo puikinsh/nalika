@@ -4,16 +4,28 @@
     "icon": "bi-speedometer2",
     "pages": [
       [
+        "Workspace home",
+        "workspace-home.html"
+      ],
+      [
+        "Action inbox",
+        "action-inbox.html"
+      ],
+      [
+        "Activity center",
+        "activity-center.html"
+      ],
+      [
+        "Reports",
+        "reports.html"
+      ],
+      [
         "Overview",
         "index.html"
       ],
       [
         "Analytics",
         "index-1.html"
-      ],
-      [
-        "Projects",
-        "index-2.html"
       ],
       [
         "Statistics",
@@ -29,6 +41,22 @@
     "title": "Commerce",
     "icon": "bi-bag",
     "pages": [
+      [
+        "Commerce overview",
+        "commerce.html"
+      ],
+      [
+        "Orders",
+        "orders.html"
+      ],
+      [
+        "Order details",
+        "order-detail.html"
+      ],
+      [
+        "Inventory",
+        "inventory.html"
+      ],
       [
         "Product List",
         "product-list.html"
@@ -48,6 +76,124 @@
       [
         "Product Payment",
         "product-payment.html"
+      ]
+    ]
+  },
+  {
+    "title": "SaaS & Billing",
+    "icon": "bi-wallet2",
+    "pages": [
+      [
+        "SaaS overview",
+        "saas.html"
+      ],
+      [
+        "Customers",
+        "customers.html"
+      ],
+      [
+        "Customer profile",
+        "customer-profile.html"
+      ],
+      [
+        "Subscriptions",
+        "subscriptions.html"
+      ],
+      [
+        "Invoices",
+        "invoices.html"
+      ],
+      [
+        "Invoice details",
+        "invoice.html"
+      ],
+      [
+        "Team",
+        "team.html"
+      ],
+      [
+        "Workspace settings",
+        "workspace-settings.html"
+      ]
+    ]
+  },
+  {
+    "title": "CRM & Sales",
+    "icon": "bi-funnel",
+    "pages": [
+      [
+        "CRM pipeline",
+        "crm.html"
+      ],
+      [
+        "Deal details",
+        "deals.html"
+      ],
+      [
+        "Contacts",
+        "contacts.html"
+      ],
+      [
+        "Follow-ups",
+        "follow-ups.html"
+      ]
+    ]
+  },
+  {
+    "title": "Projects",
+    "icon": "bi-kanban",
+    "pages": [
+      [
+        "Project workspace",
+        "index-2.html"
+      ],
+      [
+        "Project details",
+        "project-details.html"
+      ],
+      [
+        "Task board",
+        "kanban-board.html"
+      ],
+      [
+        "Calendar",
+        "calendar.html"
+      ],
+      [
+        "Task details",
+        "task.html"
+      ]
+    ]
+  },
+  {
+    "title": "Support",
+    "icon": "bi-headset",
+    "pages": [
+      [
+        "Support desk",
+        "support.html"
+      ],
+      [
+        "Ticket details",
+        "ticket.html"
+      ]
+    ]
+  },
+  {
+    "title": "Toolkit",
+    "icon": "bi-palette",
+    "pages": [
+      [
+        "Appearance",
+        "appearance.html"
+      ],
+      [
+        "Component library",
+        "components.html"
+      ],
+      [
+        "Starter page",
+        "starter.html"
       ]
     ]
   },
@@ -74,16 +220,8 @@
     "icon": "bi-grid-3x3",
     "pages": [
       [
-        "Kanban Board",
-        "kanban-board.html"
-      ],
-      [
         "Activity Timeline",
         "activity-timeline.html"
-      ],
-      [
-        "Calendar",
-        "calendar.html"
       ],
       [
         "Code Editor",

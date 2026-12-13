@@ -1,3 +1,5 @@
+import { db, relevant } from './workspace/store.mjs';
+import { queue, href, routes } from './workspace/model.mjs';
 import { Dialog, Drawer } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 
 const sidebar = document.querySelector('#nk-desktop-sidebar');
@@ -28,18 +30,50 @@ if (sidebar) {
     group: link.closest('details').querySelector('summary span').textContent,
   }));
 
+  let records = [];
+  function updateWorkspace() {
+    const { data } = db.load();
+    const count = queue(data, db.read('flags', {})).filter(t => !t.later && !t.read).length;
+    const badge = document.querySelector('.nk-inbox-badge');
+    badge.textContent = String(count);
+    badge.hidden = !count;
+    badge.parentElement.setAttribute('aria-label', 'Action inbox, ' + count + ' unread');
+    records = Object.keys(routes).filter(kind => kind !== 'team').flatMap(kind =>
+      data[kind].map(row => ({
+        name: [row.id, row.subject || row.name || data.customers.find(c => c.id === row.customer)?.name].filter(Boolean).join(' · '),
+        path: href(kind,row.id),
+        group: kind,
+      })));
+  }
+  updateWorkspace();
+  document.addEventListener('workspace-change',updateWorkspace);
+  window.addEventListener('storage',e=>{ if(relevant(e)) updateWorkspace(); });
+  setInterval(updateWorkspace,60000);
+  const current = location.pathname.split('/').pop() + location.search;
+  const recent = () => db.read('recent',[]);
+  function remember(path) {
+    try { db.save('recent',[path,...recent().filter(p=>p!==path)].slice(0,5)); } catch {}
+  }
+  if(records.some(r=>r.path===current)) remember(current);
+  results.addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(a) remember(a.getAttribute('href'));
+  });
+  search.addEventListener('beforetoggle',e=>{if(e.newState==='open'){input.value='';renderResults();}});
   function renderResults() {
     const query = input.value.toLocaleLowerCase().trim();
+    const all = [...pages,...records];
+    const recents = recent().map(path=>all.find(p=>p.path===path)).filter(Boolean);
     const matches = query
-      ? pages.filter(page => `${page.name} ${page.group} ${page.path}`.toLocaleLowerCase().includes(query))
-      : pages.slice(0, 5);
+      ? all.filter(page => `${page.name} ${page.group} ${page.path}`.toLocaleLowerCase().includes(query))
+      : [...new Set([...recents,...pages])].slice(0, 6);
 
     results.replaceChildren();
-    status.textContent = `${matches.length} matching ${matches.length === 1 ? 'page' : 'pages'}`;
+    status.textContent = `${matches.length} matching ${matches.length === 1 ? 'result' : 'results'}`;
     if (!matches.length) {
       const message = document.createElement('li');
       message.className = 'nk-no-results';
-      message.textContent = 'No pages match your search.';
+      message.textContent = 'No results match your search.';
       results.append(message);
     }
 

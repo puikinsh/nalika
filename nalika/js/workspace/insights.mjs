@@ -42,7 +42,7 @@ function chart(points,style){
   return `<div class="w-chart"><div class="w-scale">${[1,.5,0].map(n=>`<span>${money(Math.round(n*max))}</span>`).join('')}</div>
     <div class="w-plot">${style==='line'?`<svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sales" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs><polygon points="0,180 ${line} 600,180" fill="url(#sales)"/><polyline points="${line}" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`:
     points.map(p=>`<div title="${p.label} · ${money(p.value)}" style="height:${p.value/max*100}%"></div>`).join('')}</div>
-    <div class="w-axis">${points.filter((p,i)=>i===points.length-1||i%Math.ceil(points.length/5)===0&&i<points.length-2).map(p=>`<small>${p.label}</small>`).join('')}</div></div>
+    <div class="w-axis ${style==='bar'?'w-months':''}">${points.filter((p,i)=>style==='bar'||i===points.length-1||i%Math.ceil(points.length/5)===0&&i<points.length-2).map(p=>`<small>${p.label}</small>`).join('')}</div></div>
     <details><summary>View chart data</summary>${points.map(p=>`<div class="w-between"><span>${p.label}</span><b>${money(p.value)}</b></div>`).join('')}</details>`
 }
 export const matchingOrders=()=>data.orders.filter(r=>r.date>=day(1-range()) && r.date<=day() && (!q.channel || q.channel===r.channel))
