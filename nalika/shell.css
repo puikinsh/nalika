@@ -11,6 +11,7 @@ html[data-bs-theme="dark"],
   --nk-text: #f1f5fd;
   --nk-muted: #b5c3d7;
   --nk-accent: #ffd48e;
+  --nk-gold: #ffd48e;
   --nk-blue: #91c3ff;
   --nk-teal: #78ddbe;
   --nk-danger: #ffabb3;
@@ -27,7 +28,7 @@ html[data-bs-theme="light"],
   --nk-surface: #fff;
   --nk-raised: #e9eff8;
   --nk-line: #dce3ee;
-  --nk-control-line: #99a9c0;
+  --nk-control-line: #7889a1;
   --nk-text: #15243b;
   --nk-muted: #506079;
   --nk-accent: #855000;
@@ -53,6 +54,10 @@ html[data-bs-theme="light"],
 }
 
 html[data-bs-theme] {
+  --nk-panel-radius: .875rem;
+  --nk-inset-radius: .625rem;
+  --nk-control-radius: .5rem;
+  --nk-control-height: 2.625rem;
   --nk-sidebar-width: 228px;
   --nk-topbar-height: 64px;
   --nk-content-gutter: clamp(.875rem, 2vw, 2rem);
@@ -433,7 +438,7 @@ body.nalika-refresh {
 .nalika-refresh :is(.form-floating > label, .form-text, .datatable-info, .nk-metric-label, .cal-up-time) { color: var(--nk-muted); }
 .nalika-refresh :is(.check, .radio, .switch) { --bs-check-border-color: var(--nk-control-line); --bs-switch-border-color: var(--nk-control-line); }
 .nalika-refresh .datatable-search .datatable-input,
-.nalika-refresh .datatable-dropdown .datatable-selector { min-height: 2.125rem; border-radius: .45rem; }
+.nalika-refresh .datatable-dropdown .datatable-selector { min-height: var(--nk-control-height); border-radius: var(--nk-control-radius); }
 
 .nalika-refresh :is(.button-ad-wrap, .sparkline7-list, .sparkline8-list, .sparkline9-list, .sparkline10-list, .sparkline11-list, .sparkline12-list, .basic-form-area, .product-status-wrap, .calender-inner) {
   background: var(--nk-surface);

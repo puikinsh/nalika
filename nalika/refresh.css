@@ -1,6 +1,5 @@
 .nalika-refresh .breadcome-area { margin-block: .85rem 1.25rem; }
 .nalika-refresh :is(.basic-form-area, .sparkline7-list, .product-status-wrap, .breadcome-list) { border-radius: .68rem; }
-.nalika-refresh :is(input, select, textarea).form-control { border-radius: .45rem; }
 .nalika-refresh .nk-overview {
   background: var(--nk-surface);
   color: var(--nk-text);

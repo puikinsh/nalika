@@ -35,15 +35,16 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- tabs CSS
 		============================================ -->
 <link href="css/tabs.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -450,13 +451,14 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Tabs</h1>
 <!-- Tabs Showcase Start -->
 <div class="container-fluid mt-4">
 <!-- Row 1: Basic Tabs + Pills -->
 <div class="row g-3">
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Basic Tabs</h3>
+<h2 class="h3 box-title">Basic Tabs</h2>
 <ul class="nav nav-tabs nk-tabs" role="tablist">
 <li class="nav-item"><button class="nav-link active" data-bs-target="#basicHome" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-house me-1"></i>Home</button></li>
 <li class="nav-item"><button class="nav-link" data-bs-target="#basicProfile" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-person me-1"></i>Profile</button></li>
@@ -465,7 +467,7 @@
 </ul>
 <div class="tab-content nk-tab-content">
 <div class="tab-pane fade show active" id="basicHome">
-<h6 class="nk-fg-white mb-2">Welcome Home</h6>
+<h3 class="h6 nk-fg-white mb-2">Welcome Home</h3>
 <p>This is the home tab with standard Bootstrap 5 navigation styling. Tabs provide a clean way to organize related content into separate views that users can switch between.</p>
 <div class="d-flex gap-2 mt-3">
 <span class="badge bg-info"><i aria-hidden="true" class="bi bi-eye me-1"></i>2,847 views</span>
@@ -473,7 +475,7 @@
 </div>
 </div>
 <div class="tab-pane fade" id="basicProfile">
-<h6 class="nk-fg-white mb-2">User Profile</h6>
+<h3 class="h6 nk-fg-white mb-2">User Profile</h3>
 <p>Profile information and settings go here. Use tabs to separate different sections of user data — personal info, security settings, and preferences.</p>
 <div class="mt-3">
 <div class="d-flex justify-content-between mb-2"><span>Profile Completion</span><span class="nk-fg-white">78%</span></div>
@@ -481,7 +483,7 @@
 </div>
 </div>
 <div class="tab-pane fade" id="basicMessages">
-<h6 class="nk-fg-white mb-2">Messages</h6>
+<h3 class="h6 nk-fg-white mb-2">Messages</h3>
 <p>Your recent messages appear here. Unread items are highlighted for quick identification.</p>
 <div class="d-flex align-items-center mt-3 p-2 rounded" style="background:var(--nk-light-raised,#1e3154);">
 <div class="rounded-circle bg-info d-flex align-items-center justify-content-center flex-shrink-0" style="width:32px; height:32px;"><i aria-hidden="true" class="bi bi-envelope-open nk-fg-white" style="font-size:14px;"></i></div>
@@ -493,7 +495,7 @@
 </div>
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Pill Tabs</h3>
+<h2 class="h3 box-title">Pill Tabs</h2>
 <ul class="nav nav-pills nk-pills" role="tablist">
 <li class="nav-item"><button class="nav-link active" data-bs-target="#pillOverview" data-bs-toggle="tab" type="button">Overview</button></li>
 <li class="nav-item"><button class="nav-link" data-bs-target="#pillAnalytics" data-bs-toggle="tab" type="button">Analytics</button></li>
@@ -556,8 +558,8 @@
 <div class="row g-3 mt-1">
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Vertical Tabs</h3>
-<div class="d-flex gap-3">
+<h2 class="h3 box-title">Vertical Tabs</h2>
+<div class="d-flex gap-3 nk-vertical-tabs">
 <ul class="nav nav-pills nk-pills flex-column flex-shrink-0" role="tablist" style="min-width:140px;">
 <li class="nav-item"><button class="nav-link active text-start" data-bs-target="#vertGeneral" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-gear me-2"></i>General</button></li>
 <li class="nav-item"><button class="nav-link text-start" data-bs-target="#vertSecurity" data-bs-toggle="tab" type="button"><i aria-hidden="true" class="bi bi-shield-lock me-2"></i>Security</button></li>
@@ -566,18 +568,18 @@
 </ul>
 <div class="tab-content nk-tab-content flex-grow-1 mt-0 pt-0" style="border-left:1px solid var(--nk-light-line,#1e3154); padding-left:20px;">
 <div class="tab-pane fade show active" id="vertGeneral">
-<h6 class="nk-fg-white mb-3">General Settings</h6>
+<h3 class="h6 nk-fg-white mb-3">General Settings</h3>
 <div class="mb-3">
-<label class="form-label">Display Name</label>
-<input class="form-control" placeholder="Your name" type="text" value="Aigars Silkalns"/>
+<label class="form-label" for="profile-name">Display Name</label>
+<input id="profile-name" class="form-control" placeholder="Your name" type="text" value="Aigars Silkalns"/>
 </div>
 <div class="mb-3">
-<label class="form-label">Timezone</label>
-<select class="form-control"><option>UTC +2:00 (Riga)</option><option>UTC +0:00 (London)</option><option>UTC -5:00 (New York)</option></select>
+<label class="form-label" for="profile-zone">Timezone</label>
+<select id="profile-zone" class="form-control"><option>UTC +2:00 (Riga)</option><option>UTC +0:00 (London)</option><option>UTC -5:00 (New York)</option></select>
 </div>
 </div>
 <div class="tab-pane fade" id="vertSecurity">
-<h6 class="nk-fg-white mb-3">Security Settings</h6>
+<h3 class="h6 nk-fg-white mb-3">Security Settings</h3>
 <div class="nk-check-field switch mb-3">
 <input checked="" class="" id="twoFactor" type="checkbox"/>
 <label class="nk-check-label" for="twoFactor">Two-factor authentication</label>
@@ -592,14 +594,14 @@
 </div>
 </div>
 <div class="tab-pane fade" id="vertNotify">
-<h6 class="nk-fg-white mb-3">Notification Preferences</h6>
+<h3 class="h6 nk-fg-white mb-3">Notification Preferences</h3>
 <div class="nk-check-field mb-2"><input checked="" class="check" id="notifEmail" type="checkbox"/><label class="nk-check-label" for="notifEmail">Email notifications</label></div>
 <div class="nk-check-field mb-2"><input checked="" class="check" id="notifPush" type="checkbox"/><label class="nk-check-label" for="notifPush">Push notifications</label></div>
 <div class="nk-check-field mb-2"><input class="check" id="notifSMS" type="checkbox"/><label class="nk-check-label" for="notifSMS">SMS notifications</label></div>
 <div class="nk-check-field"><input class="check" id="notifSlack" type="checkbox"/><label class="nk-check-label" for="notifSlack">Slack integration</label></div>
 </div>
 <div class="tab-pane fade" id="vertBilling">
-<h6 class="nk-fg-white mb-3">Billing &amp; Plan</h6>
+<h3 class="h6 nk-fg-white mb-3">Billing &amp; Plan</h3>
 <div class="p-3 rounded mb-3" style="background:var(--nk-light-raised,#1e3154);">
 <div class="d-flex justify-content-between align-items-center">
 <div><strong class="nk-fg-white">Pro Plan</strong><br/><small>$29/month, renews Mar 1</small></div>
@@ -614,7 +616,7 @@
 </div>
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Icon Tabs</h3>
+<h2 class="h3 box-title">Icon Tabs</h2>
 <ul class="nav nav-pills nk-icon-tabs justify-content-center" role="tablist">
 <li class="nav-item"><button class="nav-link active" data-bs-target="#iconDash" data-bs-toggle="tab" title="Dashboard" type="button"><i aria-hidden="true" class="bi bi-speedometer2"></i><span>Dashboard</span></button></li>
 <li class="nav-item"><button class="nav-link" data-bs-target="#iconUsers" data-bs-toggle="tab" title="Users" type="button"><i aria-hidden="true" class="bi bi-people"></i><span>Users</span></button></li>
@@ -664,7 +666,7 @@
 <div class="row g-3 mt-1 mb-4">
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Justified Fill Tabs</h3>
+<h2 class="h3 box-title">Justified Fill Tabs</h2>
 <ul class="nav nav-tabs nav-fill nk-tabs" role="tablist">
 <li class="nav-item"><button class="nav-link active" data-bs-target="#fillDay" data-bs-toggle="tab" type="button">Today</button></li>
 <li class="nav-item"><button class="nav-link" data-bs-target="#fillWeek" data-bs-toggle="tab" type="button">This Week</button></li>
@@ -703,7 +705,7 @@
 </div>
 <div class="lg:col-6">
 <div class="white-box">
-<h3 class="box-title">Underline Tabs</h3>
+<h2 class="h3 box-title">Underline Tabs</h2>
 <ul class="nav nk-underline-tabs" role="tablist">
 <li class="nav-item"><button class="nav-link active" data-bs-target="#ulAll" data-bs-toggle="tab" type="button">All Files</button></li>
 <li class="nav-item"><button class="nav-link" data-bs-target="#ulDocs" data-bs-toggle="tab" type="button">Documents</button></li>
@@ -754,6 +756,6 @@
 <script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>

@@ -24,9 +24,7 @@ function initScrollToTop() {
   btn.href = '#';
   btn.setAttribute('aria-label', 'Back to top');
   btn.innerHTML = '<i class="bi bi-chevron-up" aria-hidden="true"></i>';
-  btn.style.cssText = 'display:none;position:fixed;bottom:20px;right:20px;z-index:9999;' +
-    'width:40px;height:40px;line-height:40px;text-align:center;border-radius:4px;' +
-    'background:#ec4445;color:#fff;font-size:18px;text-decoration:none;transition:opacity 0.3s;';
+  btn.className = 'nk-back-top';
   document.body.appendChild(btn);
 
   window.addEventListener('scroll', function () {
@@ -43,7 +41,7 @@ function initScrollToTop() {
 
   btn.addEventListener('click', function (e) {
     e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 }
 
@@ -344,6 +342,12 @@ function initDashboardCharts() {
     { id: 'sparkline8', data: [8, 14, 28, 16, 22, 10, 18, 26, 20, 30], color: '#00c292' },
     { id: 'sparkline9', data: [10, 8, 16, 12, 22, 14, 18, 20, 16, 24], color: '#ec4445' },
     { id: 'sparkline10', data: [12, 16, 10, 22, 18, 26, 14, 20, 24, 30], color: '#00c292' },
+    { id: 'sparkline22', data: [4200, 4960, 4550, 5130, 4880, 5300, 5600], color: '#00a985' },
+    { id: 'sparkline23', data: [31500, 28400, 29100, 33800, 31100, 30900, 34000], color: '#2686d4' },
+    { id: 'sparkline24', data: [91000, 96000, 99000, 126000, 120000, 125000, 133000], color: '#9c7ade' },
+    { id: 'sparkline25', data: [452, 447, 415, 425, 390, 412, 400], color: '#e96575' },
+    { id: 'sparkline53', data: [1500, 1700, 1630, 1900, 2220, 2100, 2345], color: '#2686d4' },
+    { id: 'sparkline54', data: [1630, 1500, 1810, 1720, 1910, 1530, 1780], color: '#e96575' },
     { id: 'sparkline51', data: [30, 40, 20, 50, 60, 40, 70], color: '#ab8ce4' },
     { id: 'sparkline52', data: [60, 50, 70, 40, 80, 60, 90], color: '#00c292' },
   ];

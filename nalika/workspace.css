@@ -109,15 +109,15 @@ main.w-root,
 .w-filter > small {
   padding-block: 0.6rem;
 }
-.w-root :is(button, .w-btn, input, textarea, select) {
+.w-root :where(button, .w-btn, input, textarea, select) {
   font: inherit;
   color: inherit;
   border: 1px solid var(--nk-control-line);
   background: var(--nk-inset);
-  min-height: 2.65rem;
+  min-height: var(--nk-control-height);
   max-width: 100%;
-  border-radius: 0.52rem;
-  padding: 0.56rem 0.8rem;
+  border-radius: var(--nk-control-radius);
+  padding: 0.5rem 0.8rem;
   line-height: 1.4;
 }
 .w-root .w-btn {

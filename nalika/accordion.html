@@ -35,15 +35,16 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
 <!-- accordions CSS
          ============================================ -->
 <link href="css/accordions.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -450,6 +451,7 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Accordion</h1>
 <!-- Accordion Showcases Start -->
 <div class="container-fluid py-3">
 <!-- Row 1: Default + Flush -->
@@ -457,7 +459,7 @@
 <!-- Default Accordion — FAQ -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-question-circle me-2"></i>Default Accordion — FAQ</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-question-circle me-2"></i>Default Accordion — FAQ</h2>
 <p class="nk-section-desc">Standard accordion with single-open behavior. Click a header to expand.</p>
 <div class="accordion nk-accordion" id="accDefault">
 <details class="accordion-item" id="defOne" name="nk-1-accDefault" open=""><summary class="accordion-summary">
@@ -486,7 +488,7 @@
 <!-- Flush Accordion — Settings -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-sliders me-2"></i>Flush Accordion — Settings</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-sliders me-2"></i>Flush Accordion — Settings</h2>
 <p class="nk-section-desc">Borderless flush variant. Blends into the card background.</p>
 <div class="accordion accordion-flush nk-accordion nk-accordion-flush" id="accFlush">
 <details class="accordion-item" id="flushOne" name="nk-2-accFlush" open=""><summary class="accordion-summary">
@@ -494,16 +496,16 @@
                                     </summary><div class="accordion-body">
 <div class="row g-3">
 <div class="md:col-6">
-<label class="form-label">Display Name</label>
-<input class="form-control" type="text" value="Aigars Silkalns"/>
+<label class="form-label" for="profile-name">Display Name</label>
+<input id="profile-name" class="form-control" type="text" value="Aigars Silkalns"/>
 </div>
 <div class="md:col-6">
-<label class="form-label">Email</label>
-<input class="form-control" type="email" value="aigars@example.com"/>
+<label class="form-label" for="profile-email">Email</label>
+<input id="profile-email" class="form-control" type="email" value="aigars@example.com"/>
 </div>
 <div class="col-12">
-<label class="form-label">Bio</label>
-<textarea class="form-control" rows="2">Full-stack developer and UI designer.</textarea>
+<label class="form-label" for="profile-bio">Bio</label>
+<textarea id="profile-bio" class="form-control" rows="2">Full-stack developer and UI designer.</textarea>
 </div>
 </div>
 </div></details>
@@ -511,20 +513,20 @@
 <i aria-hidden="true" class="bi bi-bell me-2"></i> Notification Preferences
                                     </summary><div class="accordion-body">
 <div class="d-flex justify-content-between align-items-center mb-3">
-<span>Email notifications</span>
-<div class="nk-check-field switch mb-0"><input checked="" class="" type="checkbox"/></div>
+<label for="email-notifications">Email notifications</label>
+<div class="nk-check-field switch mb-0"><input id="email-notifications" checked="" class="" type="checkbox"/></div>
 </div>
 <div class="d-flex justify-content-between align-items-center mb-3">
-<span>Push notifications</span>
-<div class="nk-check-field switch mb-0"><input checked="" class="" type="checkbox"/></div>
+<label for="push-notifications">Push notifications</label>
+<div class="nk-check-field switch mb-0"><input id="push-notifications" checked="" class="" type="checkbox"/></div>
 </div>
 <div class="d-flex justify-content-between align-items-center mb-3">
-<span>Weekly digest</span>
-<div class="nk-check-field switch mb-0"><input class="" type="checkbox"/></div>
+<label for="weekly-digest">Weekly digest</label>
+<div class="nk-check-field switch mb-0"><input id="weekly-digest" class="" type="checkbox"/></div>
 </div>
 <div class="d-flex justify-content-between align-items-center">
-<span>Marketing emails</span>
-<div class="nk-check-field switch mb-0"><input class="" type="checkbox"/></div>
+<label for="marketing-emails">Marketing emails</label>
+<div class="nk-check-field switch mb-0"><input id="marketing-emails" class="" type="checkbox"/></div>
 </div>
 </div></details>
 <details class="accordion-item" id="flushThree" name="nk-2-accFlush"><summary class="accordion-summary">
@@ -555,8 +557,8 @@
 <a href="appearance.html">Choose a theme</a>
 </div>
 <div class="d-flex justify-content-between align-items-center mb-3">
-<span>Sidebar compact</span>
-<div class="nk-check-field switch mb-0"><input class="" type="checkbox"/></div>
+<label for="sidebar-compact">Sidebar compact</label>
+<div class="nk-check-field switch mb-0"><input id="sidebar-compact" class="" type="checkbox"/></div>
 </div>
 <div class="d-flex justify-content-between align-items-center">
 <span>Accent color</span>
@@ -577,7 +579,7 @@
 <!-- Always Open — Features -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-arrows-expand me-2"></i>Always Open — Features</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-arrows-expand me-2"></i>Always Open — Features</h2>
 <p class="nk-section-desc">Multiple panels can stay open simultaneously. No <code>data-bs-parent</code>.</p>
 <div class="accordion nk-accordion" id="accAlways">
 <details class="accordion-item" id="aoOne" open=""><summary class="accordion-summary">
@@ -611,7 +613,7 @@
 <!-- Icon Accordion — Order Status -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-box-seam me-2"></i>Icon Accordion — Order Tracking</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-box-seam me-2"></i>Icon Accordion — Order Tracking</h2>
 <p class="nk-section-desc">Accordion headers with status icons and badges.</p>
 <div class="accordion nk-accordion nk-icon-accordion" id="accIcon">
 <details class="accordion-item" id="iconOne" name="nk-4-accIcon" open=""><summary class="accordion-summary">
@@ -675,7 +677,7 @@
 <!-- Bordered Accordion — Activity Log -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-clock-history me-2"></i>Bordered Accordion — Activity</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-clock-history me-2"></i>Bordered Accordion — Activity</h2>
 <p class="nk-section-desc">Left-bordered items with color-coded severity levels.</p>
 <div class="accordion nk-accordion nk-bordered-accordion" id="accBordered">
 <details class="accordion-item" id="bordOne" name="nk-5-accBordered" open=""><summary class="accordion-summary">
@@ -712,7 +714,7 @@
 <!-- Nested Accordion — Documentation -->
 <div class="lg:col-6">
 <div class="white-box">
-<h6 class="nk-section-title"><i aria-hidden="true" class="bi bi-folder2-open me-2"></i>Nested Accordion — Documentation</h6>
+<h2 class="nk-section-title mb-3"><i aria-hidden="true" class="bi bi-folder2-open me-2"></i>Nested Accordion — Documentation</h2>
 <p class="nk-section-desc">Accordion within accordion for hierarchical content.</p>
 <div class="accordion nk-accordion" id="accNested">
 <details class="accordion-item" id="nestOne" name="nk-6-accNested" open=""><summary class="accordion-summary">
@@ -791,6 +793,6 @@
 <script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>

@@ -43,12 +43,13 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -455,6 +456,7 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Product Edit</h1>
 <!-- Single pro tab start-->
 <div class="single-product-tab-area mg-b-30">
 <!-- Single pro tab review Start-->
@@ -464,9 +466,9 @@
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="review-tab-pro-inner">
 <ul class="tab-review-design nav nav-tabs" id="myTab3" role="tablist">
-<li class="nav-item"><a class="nav-link active" data-bs-target="#description" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-edit bi bi-pencil-square"></i> Product Edit</a></li>
-<li class="nav-item"><a class="nav-link" data-bs-target="#reviews" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-picture bi bi-image"></i> Pictures</a></li>
-<li class="nav-item"><a class="nav-link" data-bs-target="#INFORMATION" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-chat bi bi-chat-dots"></i> Review</a></li>
+<li class="nav-item"><button class="nav-link active" type="button" data-bs-target="#description" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-edit bi bi-pencil-square"></i> Product Edit</button></li>
+<li class="nav-item"><button class="nav-link" type="button" data-bs-target="#reviews" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-picture bi bi-image"></i> Pictures</button></li>
+<li class="nav-item"><button class="nav-link" type="button" data-bs-target="#INFORMATION" data-bs-toggle="tab" role="tab"><i aria-hidden="true" class="nalika-chat bi bi-chat-dots"></i> Review</button></li>
 </ul>
 <div class="tab-content custom-product-edit" id="myTabContent">
 <div class="product-tab-list tab-pane fade show active" id="description">
@@ -513,13 +515,11 @@
 <span class="input-group-text"><i aria-hidden="true" class="nalika-like bi bi-heart"></i></span>
 <input class="form-control" placeholder="Category" type="text"/>
 </div>
-<select class="form-control pro-edt-select form-control-primary" name="select">
-<option value="opt1">Select One Value Only</option>
-<option value="opt2">2</option>
-<option value="opt3">3</option>
-<option value="opt4">4</option>
-<option value="opt5">5</option>
-<option value="opt6">6</option>
+<label class="form-label" for="availability">Availability</label>
+<select class="form-control pro-edt-select form-control-primary" id="availability" name="availability">
+<option value="available">In stock</option>
+<option value="preorder">Preorder</option>
+<option value="unavailable">Out of stock</option>
 </select>
 </div>
 </div>
@@ -789,6 +789,6 @@
 <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>

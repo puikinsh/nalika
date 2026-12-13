@@ -276,7 +276,7 @@ function board(kind, rows, key, lanes) {
   return `<div class="w-board" style="--lanes:${lanes.length}">${lanes
     .map((lane) => {
       const group = rows.filter((r) => r[key] === lane);
-      return `<section data-lane="${lane}" data-kind="${kind}"><div class="w-between"><h3>${lane}</h3><small>${group.length}${kind === 'deals' ? ' · ' + money(sum(group, 'amount')) : ''}</small></div>${
+      return `<section data-lane="${lane}" data-kind="${kind}"><div class="w-between"><h2>${lane}</h2><small>${group.length}${kind === 'deals' ? ' · ' + money(sum(group, 'amount')) : ''}</small></div>${
         group
           .map(
             (r) => `<article draggable="true" data-record="${esc(r.id)}">

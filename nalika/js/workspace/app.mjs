@@ -3,8 +3,8 @@ import { db, relevant } from './store.mjs';
 import { periods } from './reports.mjs';
 import { page, data, main, modal, refresh, params, show, form, flash, record, esc } from './ui.mjs';
 import * as insight from './insights.mjs';
-import * as accounts from './relationships.mjs';
-import * as home from './home.mjs?v=4.0.0-alpha.14';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.15';
+import * as home from './home.mjs?v=4.0.0-alpha.15';
 import { components, markup } from './components.mjs';
 import { restoreView, saveView, exportRows, tableAction, removeView, hideFields } from './tables.mjs';
 

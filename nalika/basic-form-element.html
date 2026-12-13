@@ -35,7 +35,7 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
@@ -45,8 +45,9 @@
 <!-- forms CSS
 		============================================ -->
 <link href="css/form/all-type-forms.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -453,6 +454,7 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Basic Elements</h1>
 <!-- Basic Form Start -->
 <div class="basic-form-area mg-tb-15">
 <div class="container-fluid">
@@ -462,7 +464,7 @@
 <div class="sparkline8-list mt-b-30 responsive-mg-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Basic Form</h1>
+<h2 class="nk-section-title">Basic Form</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
@@ -497,33 +499,33 @@
 <div class="sparkline8-list mt-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Horizontal Form</h1>
+<h2 class="nk-section-title">Horizontal Form</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
 <form>
 <div class="row mb-3">
-<label class="sm:col-3 col-form-label" for="hzFullName">Full Name</label>
-<div class="sm:col-9">
+<label class="sm:col-4 col-form-label" for="hzFullName">Full Name</label>
+<div class="sm:col-8">
 <input class="form-control" id="hzFullName" placeholder="Full name" type="text"/>
 </div>
 </div>
 <div class="row mb-3">
-<label class="sm:col-3 col-form-label" for="hzEmail">Email</label>
-<div class="sm:col-9">
+<label class="sm:col-4 col-form-label" for="hzEmail">Email</label>
+<div class="sm:col-8">
 <input class="form-control" id="hzEmail" placeholder="Email" type="email"/>
 </div>
 </div>
 <div class="row mb-3">
-<label class="sm:col-3 col-form-label" for="hzPassword">Password</label>
-<div class="sm:col-9">
+<label class="sm:col-4 col-form-label" for="hzPassword">Password</label>
+<div class="sm:col-8">
 <input class="form-control" id="hzPassword" placeholder="Password" type="password"/>
 </div>
 </div>
 <div class="row mb-3">
-<label class="sm:col-3 col-form-label" for="hzSelect">Select</label>
-<div class="sm:col-9">
+<label class="sm:col-4 col-form-label" for="hzSelect">Select</label>
+<div class="sm:col-8">
 <select class="form-control" id="hzSelect">
 <option selected="">Choose One...</option>
 <option value="1">Option 1</option>
@@ -533,7 +535,7 @@
 </div>
 </div>
 <div class="row mb-3">
-<div class="sm:col-9 sm:offset-3">
+<div class="sm:col-8 sm:offset-4">
 <button class="btn btn-solid theme-primary me-2" type="submit">Submit</button>
 <button class="btn btn-solid theme-secondary" type="reset">Cancel</button>
 </div>
@@ -550,13 +552,13 @@
 <div class="sparkline8-list mt-b-30 responsive-mg-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Inline Form</h1>
+<h2 class="nk-section-title">Inline Form</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
 <form>
-<div class="row lg:row-cols-auto g-3 align-items-center">
+<div class="row nk-inline-form align-items-center">
 <div class="col-12">
 <label class="visually-hidden" for="inlineUsername">Username</label>
 <input class="form-control" id="inlineUsername" placeholder="Username" type="text"/>
@@ -589,7 +591,7 @@
 <div class="sparkline8-list mt-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Form Validation</h1>
+<h2 class="nk-section-title">Form Validation</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
@@ -649,7 +651,7 @@
 <div class="sparkline8-list mt-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>All Form Elements</h1>
+<h2 class="nk-section-title">All Form Elements</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
@@ -734,13 +736,13 @@
 <div class="sparkline8-list mt-b-30 responsive-mg-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Checkboxes &amp; Radios</h1>
+<h2 class="nk-section-title">Checkboxes &amp; Radios</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
 <!-- Default Checkboxes -->
-<h6 class="mb-3">Default Checkboxes</h6>
+<h3 class="h6 mb-3">Default Checkboxes</h3>
 <div class="nk-check-field mb-2">
 <input checked="" class="check" id="chkDefault1" type="checkbox"/>
 <label class="nk-check-label" for="chkDefault1">Checked checkbox</label>
@@ -754,7 +756,7 @@
 <label class="nk-check-label" for="chkDefault3">Disabled checkbox</label>
 </div>
 <!-- Inline Checkboxes -->
-<h6 class="mb-3">Inline Checkboxes</h6>
+<h3 class="h6 mb-3">Inline Checkboxes</h3>
 <div class="mb-3">
 <div class="nk-check-field nk-check-inline">
 <input class="check" id="inlineChk1" type="checkbox" value="1"/>
@@ -770,7 +772,7 @@
 </div>
 </div>
 <!-- Default Radios -->
-<h6 class="mb-3">Default Radios</h6>
+<h3 class="h6 mb-3">Default Radios</h3>
 <div class="nk-check-field mb-2">
 <input checked="" class="radio" id="radioDefault1" name="radioDefault" type="radio"/>
 <label class="nk-check-label" for="radioDefault1">First radio</label>
@@ -784,7 +786,7 @@
 <label class="nk-check-label" for="radioDefault3">Disabled radio</label>
 </div>
 <!-- Inline Radios -->
-<h6 class="mb-3">Inline Radios</h6>
+<h3 class="h6 mb-3">Inline Radios</h3>
 <div class="mb-3">
 <div class="nk-check-field nk-check-inline">
 <input class="radio" id="inlineRadio1" name="radioInline" type="radio" value="1"/>
@@ -800,7 +802,7 @@
 </div>
 </div>
 <!-- Switches -->
-<h6 class="mb-3">Switches</h6>
+<h3 class="h6 mb-3">Switches</h3>
 <div class="nk-check-field switch mb-2">
 <input checked="" class="" id="switch1" role="switch" type="checkbox"/>
 <label class="nk-check-label" for="switch1">Checked switch</label>
@@ -814,7 +816,7 @@
 <label class="nk-check-label" for="switch3">Disabled switch</label>
 </div>
 <!-- Toggle Buttons -->
-<h6 class="mb-3">Toggle Buttons</h6>
+<h3 class="h6 mb-3">Toggle Buttons</h3>
 <div class="mb-3">
 <input autocomplete="off" checked="" class="btn-check" id="btnCheck1" type="checkbox"/>
 <label class="btn btn-outline theme-primary me-1" for="btnCheck1">Checked</label>
@@ -831,7 +833,7 @@
 <div class="sparkline8-list mt-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Input Groups</h1>
+<h2 class="nk-section-title">Input Groups</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
@@ -887,7 +889,7 @@
 <div class="sparkline8-list mt-b-30">
 <div class="sparkline8-hd">
 <div class="main-sparkline8-hd">
-<h1>Floating Labels</h1>
+<h2 class="nk-section-title">Floating Labels</h2>
 </div>
 </div>
 <div class="sparkline8-graph">
@@ -950,7 +952,7 @@
 <script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
 <!-- Form Validation
 		============================================ -->
 <script>
@@ -967,5 +969,5 @@
         });
     })();
     </script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>

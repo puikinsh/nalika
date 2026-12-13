@@ -37,13 +37,14 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"/>
 
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -450,6 +451,7 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Compose Mail</h1>
 <div class="mailbox-compose-area mg-tb-15">
 <div class="container-fluid">
 <div class="row">
@@ -518,21 +520,21 @@
 <div class="p-xs">
 <form class="" method="get">
 <div class="mb-3">
-<label class="sm:col-1 form-label text-start">To:</label>
-<div class="sm:col-11">
-<input class="form-control form-control-sm" placeholder="example@email.com" type="text"/>
+<label class="sm:col-2 form-label text-start" for="mail-to">To:</label>
+<div class="sm:col-10">
+<input id="mail-to" class="form-control form-control-sm" placeholder="example@email.com" type="text"/>
 </div>
 </div>
 <div class="mb-3">
-<label class="sm:col-1 form-label text-start">Cc:</label>
-<div class="sm:col-11">
-<input class="form-control form-control-sm" type="text"/>
+<label class="sm:col-2 form-label text-start" for="mail-cc">Cc:</label>
+<div class="sm:col-10">
+<input id="mail-cc" class="form-control form-control-sm" type="text"/>
 </div>
 </div>
 <div class="mb-3">
-<label class="sm:col-1 form-label text-start">Subject:</label>
-<div class="sm:col-11">
-<input class="form-control form-control-sm" placeholder="Enter Email subject" type="text"/>
+<label class="sm:col-2 form-label text-start" for="mail-subject">Subject:</label>
+<div class="sm:col-10">
+<input id="mail-subject" class="form-control form-control-sm" placeholder="Enter Email subject" type="text"/>
 </div>
 </div>
 </form>
@@ -540,7 +542,7 @@
 </div>
 <div class="card-body no-padding">
 <div aria-label="Message body" aria-multiline="true" contenteditable="true" id="nk-message-editor" role="textbox">
-<h5>Hello Jonathan! </h5>
+<h2 class="h5">Hello Jonathan! </h2>
 <p>Dummy text of the printing and typesetting industry. <strong>Lorem Ipsum has been the dustrys</strong> standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make
                                         a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets
                                         containing Lorem Ipsum passages, and more
@@ -595,6 +597,6 @@
 <!-- main JS
 		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>

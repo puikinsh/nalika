@@ -33,12 +33,13 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.14" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.14" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -445,6 +446,7 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
+<h1 class="nk-page-title">Activity Timeline</h1>
 <!-- Activity Timeline Start -->
 <div class="timeline-area mg-tb-15">
 <div class="container-fluid">
@@ -453,7 +455,7 @@
 <div class="lg:col-8 md:col-12 col-12">
 <div class="timeline-wrapper">
 <div class="timeline-header mb-4">
-<h4 style="color: var(--nk-text-primary);">Activity Feed</h4>
+<h2 style="color: var(--nk-text-primary);" class="h4">Activity Feed</h2>
 <p style="color: var(--nk-text-muted);">Recent events across all projects and team activity</p>
 </div>
 <!-- Today -->
@@ -467,7 +469,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Production deployment completed</h6>
+<h3 class="h6">Production deployment completed</h3>
 <span class="timeline-time">2 hours ago</span>
 </div>
 <p>Version <strong>2.4.0</strong> deployed to production. All health checks passed. 3 new features and 7 bug fixes included.</p>
@@ -483,7 +485,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>New team member joined</h6>
+<h3 class="h6">New team member joined</h3>
 <span class="timeline-time">4 hours ago</span>
 </div>
 <p><strong>Elena Rodriguez</strong> joined as Senior Frontend Developer. Assigned to the Dashboard Redesign project.</p>
@@ -504,7 +506,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Server CPU alert triggered</h6>
+<h3 class="h6">Server CPU alert triggered</h3>
 <span class="timeline-time">5 hours ago</span>
 </div>
 <p>CPU usage on <strong>web-prod-03</strong> exceeded 90% for 15 minutes. Auto-scaling added 2 additional instances. Resolved automatically.</p>
@@ -520,7 +522,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Large order received</h6>
+<h3 class="h6">Large order received</h3>
 <span class="timeline-time">6 hours ago</span>
 </div>
 <p>Order <strong>#38291</strong> placed for $12,450.00 by Enterprise customer Acme Corp. 47 items across 3 product categories.</p>
@@ -552,7 +554,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Critical bug reported</h6>
+<h3 class="h6">Critical bug reported</h3>
 <span class="timeline-time">Yesterday at 3:22 PM</span>
 </div>
 <p>Payment gateway returning 500 errors for Stripe webhook callbacks. Affecting ~12% of checkout completions. Hotfix branch created.</p>
@@ -568,7 +570,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Feature branch merged</h6>
+<h3 class="h6">Feature branch merged</h3>
 <span class="timeline-time">Yesterday at 11:05 AM</span>
 </div>
 <p><strong>feature/multi-currency</strong> merged into main by Mike T. PR #284 with 23 commits, +1,847 / -342 lines changed.</p>
@@ -584,7 +586,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Sprint review completed</h6>
+<h3 class="h6">Sprint review completed</h3>
 <span class="timeline-time">Yesterday at 10:00 AM</span>
 </div>
 <p>Sprint 13 review: 18 of 21 stories completed (86% velocity). 3 stories carried over to Sprint 14. Team velocity trending up 12% from last sprint.</p>
@@ -611,7 +613,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Weekly analytics report generated</h6>
+<h3 class="h6">Weekly analytics report generated</h3>
 <span class="timeline-time">Feb 9 at 8:00 AM</span>
 </div>
 <p>Platform metrics for Feb 3–9: 24,891 active users (+8.2%), 1,247 new signups, $89,340 in revenue (+15.4% WoW).</p>
@@ -637,7 +639,7 @@
 </div>
 <div class="timeline-content">
 <div class="timeline-content-header">
-<h6>Security audit passed</h6>
+<h3 class="h6">Security audit passed</h3>
 <span class="timeline-time">Feb 9 at 2:30 PM</span>
 </div>
 <p>Quarterly security scan completed. 0 critical, 0 high, 2 medium findings (both related to outdated dependencies). Remediation scheduled for Sprint 14.</p>
@@ -654,7 +656,7 @@
 <div class="lg:col-4 md:col-12 col-12">
 <!-- Quick Stats -->
 <div class="timeline-sidebar-card mb-3">
-<h6 class="timeline-sidebar-title">This Week</h6>
+<h3 class="h6 timeline-sidebar-title">This Week</h3>
 <div class="timeline-quick-stats">
 <div class="timeline-quick-stat">
 <div class="timeline-quick-stat-icon" style="background: rgba(3, 169, 244, 0.15); color: var(--nk-accent-blue);">
@@ -696,7 +698,7 @@
 </div>
 <!-- Recent Team Activity -->
 <div class="timeline-sidebar-card mb-3">
-<h6 class="timeline-sidebar-title">Team Activity</h6>
+<h3 class="h6 timeline-sidebar-title">Team Activity</h3>
 <div class="timeline-team-list">
 <div class="timeline-team-item">
 <div class="timeline-avatar" style="background: var(--nk-accent-blue);">SM</div>
@@ -742,7 +744,7 @@
 </div>
 <!-- Upcoming Deadlines -->
 <div class="timeline-sidebar-card">
-<h6 class="timeline-sidebar-title">Upcoming Deadlines</h6>
+<h3 class="h6 timeline-sidebar-title">Upcoming Deadlines</h3>
 <div class="timeline-deadline-list">
 <div class="timeline-deadline-item">
 <div class="timeline-deadline-date">
@@ -814,6 +816,6 @@
 <script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.14" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.14" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
 </html>
