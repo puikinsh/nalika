@@ -52,6 +52,24 @@ body.nalika-refresh:not(.has-nk-shell) {
   .nk-topbar .nk-icon-button { min-width: 38px; padding-inline: .15rem; }
 }
 
+/* Fit a full duration and the trend chart in narrow analytics tiles. */
+.nk-analytics-metrics .nk-metric-tile {
+  container-type: inline-size;
+  height: 100%;
+  position: relative;
+}
+.nk-metric-tile .nk-metric-value { font-size: clamp(1.25rem, 15cqi, 2rem); }
+.nk-metric-tile [id^="analyticsSpark"] { width: 36%; max-width: 6rem; }
+@container (width < 146px) {
+  .nk-metric-tile [id^="analyticsSpark"] {
+    position: absolute;
+    right: .65rem;
+    bottom: .55rem;
+    width: min(38%, calc(100% - 110px));
+  }
+  .nk-metric-tile > .badge { margin-top: 1.15rem !important; }
+}
+
 html[data-bs-theme="light"] {
   --nk-light-accent: var(--nk-accent);
   --nk-light-blue: var(--nk-blue);
@@ -115,7 +133,7 @@ html[data-bs-theme="light"] {
   & :is(.nk-dashboard,.w-root) .card.border-0 { box-shadow: 0 0 0 1px var(--nk-line), var(--nk-card-shadow); }
   & :is(.nk-overview,.nk-auth-card) { box-shadow: var(--nk-shadow-md); }
   & .nk-fg-white { color: var(--nk-text) !important; }
-  & .nk-table-dark { color-scheme: light; }
+  & :is(.nk-table-dark, .form-control) { color-scheme: light; }
   & .nk-example :is(article,details,label,legend) { color: var(--nk-text); }
   & .nk-auth-logo, & .nk-error-title, & .nk-auth-card .form-control:focus { color: var(--nk-text); }
   & :is(.nk-auth-logo span,.nk-auth-footer a,.nk-error-code,.nk-auth-card .btn-nk-outline:hover) { color: var(--nk-blue); }
@@ -147,7 +165,6 @@ html[data-bs-theme="light"] {
   & .fc .fc-button-primary:hover { background: var(--nk-raised); }
   & .fc .fc-button-primary:not(:disabled).fc-button-active { background: var(--nk-blue); color: white; }
   & :is(.blog-date,.blog-date p,.blog-date .blog-day) { color: white; }
-  & .CodeMirror:is(.cm-s-dracula,.cm-s-material-darker) :is(.CodeMirror-linenumber,.cm-comment) { color: #bdcbe2; }
 }
 
 
@@ -182,6 +199,13 @@ html[data-bs-theme="light"] {
   & .nk-tab-content, & .nk-tab-content :is(p,small) { color: var(--nk-muted); }
   & .nalika-refresh .last-month-sc.cl-two { color: var(--nk-info) !important; }
   & .nalika-refresh .last-month-sc.cl-three { color: var(--nk-violet) !important; }
+  /* The editor page intentionally demonstrates two dark syntax highlighting themes. */
+  & .CodeMirror:is(.cm-s-dracula,.cm-s-material-darker) {
+    --nk-muted: #bdcbe2;
+    --nk-text-secondary: #e8edf5;
+    --nk-text-primary: #f1f5fd;
+  }
+  & .CodeMirror .CodeMirror-line > span[role="presentation"] { color: #e8edf5; }
   & .nalika-refresh .CodeMirror :is(.CodeMirror-linenumber,.cm-comment) { color: #c1cde0 !important; }
   & .apexcharts-legend-text { color: var(--nk-muted) !important; }
   & .apexcharts-gridline { stroke: var(--nk-chart-line); }

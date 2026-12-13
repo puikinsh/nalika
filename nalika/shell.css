@@ -1,4 +1,5 @@
-html[data-bs-theme="dark"] {
+html[data-bs-theme="dark"],
+.w-sample[data-bs-theme="dark"] {
   color-scheme: dark;
   --nk-page: #101827;
   --nk-rail: #131f30;
@@ -17,7 +18,8 @@ html[data-bs-theme="dark"] {
   --nk-on-accent: #101827;
 }
 
-html[data-bs-theme="light"] {
+html[data-bs-theme="light"],
+.w-sample[data-bs-theme="light"] {
   color-scheme: light;
   --nk-page: #f4f6fa;
   --nk-rail: #fff;

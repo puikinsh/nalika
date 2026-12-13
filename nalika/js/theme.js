@@ -17,7 +17,20 @@
   let preference = choose(read().theme);
   let picker;
 
-  function syncControls() {
+  const resolve = mode => mode === 'Light' || (mode === 'System' && system.matches) ? 'light' : 'dark';
+
+  function preview() {
+    const sample = document.querySelector('.w-appearance .w-sample');
+    if (!sample) return;
+    const field = document.querySelector('[data-form="appearance"] select[name="theme"]');
+    sample.dataset.bsTheme = resolve(field?.value || preference);
+  }
+  document.addEventListener('workspace-change', preview);
+  document.addEventListener('change', event => {
+    if (event.target.matches('[data-form="appearance"] select[name="theme"]')) preview();
+  });
+
+  function syncControls(syncField = true) {
     if (!picker) return;
     const trigger = picker.querySelector('.nk-theme-trigger');
     trigger.title = 'Theme · ' + preference;
@@ -27,16 +40,16 @@
       item.setAttribute('aria-pressed', String(preference === item.dataset.themeOption));
     });
     const themeField = document.querySelector('[data-form="appearance"] select[name="theme"]');
-    if (themeField) themeField.value = preference;
+    if (themeField && syncField) themeField.value = preference;
+    preview();
   }
 
-  function apply(mode) {
+  function apply(mode, syncField = true) {
     const previous = root.dataset.bsTheme;
     preference = choose(mode);
-    const light = preference === 'Light' || (preference === 'System' && system.matches);
-    root.dataset.bsTheme = light ? 'light' : 'dark';
+    root.dataset.bsTheme = resolve(preference);
     root.dataset.nkPreference = preference.toLowerCase();
-    syncControls();
+    syncControls(syncField);
     if (previous !== root.dataset.bsTheme) {
       document.dispatchEvent(new CustomEvent('nalika:theme', { detail: root.dataset.bsTheme }));
     }
@@ -64,7 +77,8 @@
   } else apply(preference);
 
   system.addEventListener('change', () => {
-    if (preference === 'System') apply(preference);
+    if (preference === 'System') apply(preference, false);
+    else preview();
   });
   addEventListener('storage', event => {
     if (!event.key || event.key === key) apply(read().theme);

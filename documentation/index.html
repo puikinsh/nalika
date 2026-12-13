@@ -754,7 +754,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. This is Nalika 4.0.0-alpha.13.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. This light theme preview builds on Nalika 4.0.0-alpha.13.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
 <div class="info-card">
 <div class="card-label">Template Info</div>
@@ -808,7 +808,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>Extract the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">alpha.13 ZIP</a> or check out <code>v4.0.0-alpha.13</code> from GitHub.</li>
+<li>Extract the <a href="https://github.com/puikinsh/nalika/archive/refs/heads/light-theme.zip">light preview ZIP</a> or check out <code>light-theme</code> from GitHub.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -847,44 +847,18 @@
 <div style="font-size:0.8125rem;color:var(--text-muted)">Auth &amp; error pages</div>
 </div>
 </div>
-<h2>Theme Colors</h2>
-<p>Nalika uses a dark color scheme throughout:</p>
-<div class="d-flex gap-3 flex-wrap mt-3">
-<div class="d-flex align-items-center gap-2">
-<div style="width:32px;height:32px;border-radius:6px;background:#152036;border:1px solid var(--border-color)"></div>
-<div>
-<div style="font-weight:600;font-size:0.8125rem">#152036</div>
-<div style="font-size:0.75rem;color:var(--text-muted)">Main background</div>
-</div>
-</div>
-<div class="d-flex align-items-center gap-2">
-<div style="width:32px;height:32px;border-radius:6px;background:#1b2a47;border:1px solid var(--border-color)"></div>
-<div>
-<div style="font-weight:600;font-size:0.8125rem">#1b2a47</div>
-<div style="font-size:0.75rem;color:var(--text-muted)">Sidebar</div>
-</div>
-</div>
-<div class="d-flex align-items-center gap-2">
-<div style="width:32px;height:32px;border-radius:6px;background:#ec4445;border:1px solid var(--border-color)"></div>
-<div>
-<div style="font-weight:600;font-size:0.8125rem">#ec4445</div>
-<div style="font-size:0.75rem;color:var(--text-muted)">Accent / hover</div>
-</div>
-</div>
-<div class="d-flex align-items-center gap-2">
-<div style="width:32px;height:32px;border-radius:6px;background:#00c292;border:1px solid var(--border-color)"></div>
-<div>
-<div style="font-weight:600;font-size:0.8125rem">#00c292</div>
-<div style="font-size:0.75rem;color:var(--text-muted)">Success / chart</div>
-</div>
-</div>
-<div class="d-flex align-items-center gap-2">
-<div style="width:32px;height:32px;border-radius:6px;background:#ab8ce4;border:1px solid var(--border-color)"></div>
-<div>
-<div style="font-weight:600;font-size:0.8125rem">#ab8ce4</div>
-<div style="font-size:0.75rem;color:var(--text-muted)">Purple / chart</div>
-</div>
-</div>
+<h2>Light, Dark and System</h2>
+<p>Choose a theme from the header or <a href="../nalika/appearance.html">Appearance</a>. The same preference applies to all dashboards, workspaces, forms and examples. Dark is the default. System follows your device as it changes.</p>
+<p>Open the dashboard in <a href="../nalika/index.html?theme=light">Light</a>, <a href="../nalika/index.html?theme=dark">Dark</a> or <a href="../nalika/index.html?theme=system">System</a>. Each link saves your choice for this site in your browser.</p>
+<div class="info-card">
+<table class="table table-borderless mb-0">
+<thead><tr><th scope="col">Element</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+<tbody>
+<tr><th scope="row">Background</th><td>#f4f6fa</td><td>#101827</td></tr>
+<tr><th scope="row">Panel</th><td>#ffffff</td><td>#19273b</td></tr>
+<tr><th scope="row">Text</th><td>#15243b</td><td>#f1f5fd</td></tr>
+<tr><th scope="row">Primary action</th><td>#ffce75</td><td>#ffd48e</td></tr>
+</tbody></table>
 </div>
 </section>
 <!-- ============================================================ -->
@@ -1050,7 +1024,7 @@
 <li class="folder">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> nalika/</span>
 <ul>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-css fg-primary"></i> style.css <span class="count">— main theme stylesheet (dark theme + BS5 overrides)</span></li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-css fg-primary"></i> style.css <span class="count">— classic component styles</span></li>
 <li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(84 routes)</span></li>
 <li class="folder">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> css/ <span class="count">— component styles</span></span>
@@ -1097,7 +1071,7 @@
 <tbody>
 <tr>
 <td style="width:35%;font-weight:600;color:var(--heading-color)"><code>style.css</code></td>
-<td>Main theme stylesheet — dark color scheme, sidebar, header, cards, layout, theme overrides</td>
+<td>Classic component styles. Shared light and dark colors live in <code>shell.css</code>. See <code>theme.css</code> for the theme menu and component overrides.</td>
 </tr>
 <tr>
 <td style="font-weight:600;color:var(--heading-color)"><code>js/main.js</code></td>
@@ -1122,21 +1096,8 @@
 </tbody>
 </table>
 </div>
-<h2>CDN vs. Local Assets</h2>
-<p>All major libraries load from <strong>jsDelivr CDN</strong>. Local files are limited to the theme and component styles. The active dependency chain for any page is:</p>
-<pre><code class="language-text">CDN (cached by browser)
- ├── Bootstrap 6 Alpha 2 CSS + JS
- ├── Bootstrap Icons 1.13.1
- ├── AOS 2.3.4
- ├── SimpleBar 6.2.7
- └── Page-specific: ApexCharts, Swiper, FullCalendar, Simple-DataTables, etc.
-
-Local files
- ├── style.css          (theme + BS5 dark overrides)
- ├── css/main.css       (base)
- ├── css/responsive.css (breakpoints)
- ├── css/nalika-icon.css (custom icons)
- └── js/main.js         (initialization)</code></pre>
+<h2>CDN and local assets</h2>
+<p>The <code>vendor</code> folder includes Bootstrap 6 Alpha 2 and Bootstrap Icons. The theme menu, workspace modules and data are local. Classic examples load additional libraries such as ApexCharts, Swiper and FullCalendar from a CDN.</p>
 </section>
 <!-- ============================================================ -->
 <!-- HTML STRUCTURE -->
@@ -1328,7 +1289,7 @@ document.addEventListener('DOMContentLoaded', function () {
 &lt;script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"&gt;&lt;/script&gt;
 
 &lt;!-- 4. Main init script (always last) --&gt;
-&lt;script src="js/main.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt;
 
 &lt;!-- 5. Page-specific inline scripts (optional) --&gt;</code></pre>
 </section>
@@ -1524,31 +1485,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <section class="doc-section" id="customization">
 <h1>Customization</h1>
 <p class="lead">How to modify the template's appearance and behavior to match your project.</p>
-<h2>Changing Theme Colors</h2>
-<p>Open <code>style.css</code> and find the color definitions near the top. The main colors to change are:</p>
-<pre><code class="language-css">/* style.css — Main background */
-html, body {
-    background: #152036;  /* Change this for overall background */
-}
-
-/* Sidebar background */
-.left-sidebar-pro {
-    background: #1b2a47;  /* Change this for sidebar */
-}
-
-/* Accent color (used for hover, active states, links) */
-/* Search for #ec4445 and replace globally */</code></pre>
-<p>For chart colors, edit the color arrays inside the <code>initDashboardCharts()</code> function in <code>js/main.js</code>:</p>
-<pre><code class="language-javascript">// In js/main.js — initDashboardCharts()
-colors: ['#00c292', '#ab8ce4'],  // Change chart series colors
-// ...
-grid: { borderColor: '#1e3154' }, // Change chart grid lines</code></pre>
-<h2>Dark Theme for Native Inputs</h2>
-<p>Native HTML5 date/time inputs use <code>color-scheme: dark</code> on <code>.form-control</code> in <code>style.css</code> to match the dark theme automatically:</p>
-<pre><code class="language-css">/* style.css — control styling */
-.form-control {
-    color-scheme: dark;
+<h2>Changing theme colors</h2>
+<p>Set the palette in <code>nalika/shell.css</code>. Use the shared properties on new components so they adapt to both modes. Keep <code>theme.css</code> after component styles for light overrides.</p>
+<pre><code class="language-css">.example-card {
+    background: var(--nk-surface);
+    color: var(--nk-text);
+    border: 1px solid var(--nk-line);
 }</code></pre>
+<p>Load <code>js/theme.js</code> before the first stylesheet. It sets <code>data-bs-theme</code> on the root element before the browser paints the page. The browser applies the matching color scheme to native date and time inputs.</p>
+<p>The theme menu updates open tabs using the saved appearance preference. The optional URL parameter <code>?theme=light</code>, <code>?theme=dark</code> or <code>?theme=system</code> is applied once, leaving filters and record IDs intact.</p>
+<p>For canvas or SVG widgets, read <code>document.documentElement.dataset.bsTheme</code> at startup. Listen for <code>nalika:theme</code> on <code>document</code> to update the palette without losing the current selection. The chart helper below handles this for ApexCharts.</p>
 <h2>Adding a New Page</h2>
 <ol>
 <li>Copy an existing page (e.g. <code>static-table.html</code>) as your starting point</li>
@@ -1559,7 +1505,7 @@ grid: { borderColor: '#1e3154' }, // Change chart grid lines</code></pre>
 </ol>
 <pre><code class="language-html">&lt;!-- Adding a page-specific library --&gt;
 &lt;script src="https://cdn.jsdelivr.net/npm/some-library/dist/library.min.js"&gt;&lt;/script&gt;
-&lt;script src="js/main.js"&gt;&lt;/script&gt; &lt;!-- Always load last --&gt;</code></pre>
+&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt; &lt;!-- Always load last --&gt;</code></pre>
 <h2>Working with Icons</h2>
 <p>The template uses two icon sets:</p>
 <pre><code class="language-html">&lt;!-- Bootstrap Icons (primary) --&gt;
@@ -1572,26 +1518,16 @@ grid: { borderColor: '#1e3154' }, // Change chart grid lines</code></pre>
 &lt;i class="icon nalika-facebook"&gt;&lt;/i&gt;</code></pre>
 <p>Browse all 2,000+ Bootstrap Icons at <a href="https://icons.getbootstrap.com/" style="color:var(--accent)">icons.getbootstrap.com</a>.</p>
 <h2>Sidebar Navigation</h2>
-<p>The sidebar menu is a nested <code>&lt;ul&gt;</code> with class <code>.submenu-angle</code> for sub-items. To add a new menu section:</p>
-<pre><code class="language-html">&lt;li&gt;
-    &lt;a class="has-arrow" href="#"&gt;
-        &lt;i class="icon nalika-bar-chart"&gt;&lt;/i&gt;
-        &lt;span class="mini-click-non"&gt;Reports&lt;/span&gt;
-    &lt;/a&gt;
-    &lt;ul class="submenu-angle"&gt;
-        &lt;li&gt;&lt;a href="monthly-report.html"&gt;Monthly Report&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="annual-report.html"&gt;Annual Report&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/li&gt;</code></pre>
-<p>The <code>initSidebarNav()</code> function in <code>js/main.js</code> automatically handles submenu toggling and active-page highlighting. Remember to add the link to <strong>all sidebar-bearing pages</strong> (42 files).</p>
+<p>Edit <code>tools/navigation.json</code> and run <code>python3 tools/sync-shell.py</code> to update desktop and mobile navigation together. Use <code>python3 tools/sync-shell.py --check</code> to verify the generated pages.</p>
 <h2>Adding Charts</h2>
 <p>ApexCharts makes it easy to add new charts. Include the library and add a container:</p>
 <pre><code class="language-html">&lt;!-- 1. Add a container with a unique ID --&gt;
 &lt;div id="myChart"&gt;&lt;/div&gt;
 
 &lt;!-- 2. Initialize in a script block --&gt;
-&lt;script&gt;
-var chart = new ApexCharts(document.getElementById('myChart'), {
+&lt;script type="module"&gt;
+import { dashboardChart } from './js/chart-theme.js';
+const chart = dashboardChart(document.getElementById('myChart'), {
     chart: { type: 'bar', height: 350, background: 'transparent' },
     series: [{ name: 'Sales', data: [30, 40, 35, 50, 49, 60, 70] }],
     xaxis: { categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] },

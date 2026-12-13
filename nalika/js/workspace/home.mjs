@@ -185,13 +185,28 @@ export function appearance() {
     ) +
     panel(
       'Preferences',
-      form(
+      `<div class="w-appearance">${form(
         'appearance',
         select('Theme', 'theme', ['Dark', 'Light', 'System'], pref.theme) +
           select('Table density', 'density', ['Comfortable', 'Compact'], pref.density) +
           select('Desktop sidebar', 'sidebar', ['Expanded', 'Collapsed'], pref.sidebar),
         'Save preferences',
-      ),
+      )}
+      <figure class="w-pref-preview">
+        <figcaption>Layout preview</figcaption>
+        <div class="w-sample" aria-hidden="true">
+          <div class="w-sample-rail">${icon('grid')}${icon('bag')}${icon('people')}${icon('gear')}</div>
+          <div class="w-sample-main">
+            <div class="w-sample-head">Sales <span>+12.5%</span></div>
+            <div class="w-sample-bars">${[35, 44, 37, 59, 52, 73, 51, 61, 75, 58, 80, 95]
+              .map(height => `<i style="height:${height}%"></i>`).join('')}</div>
+            <div class="w-sample-row">Orders <b>148</b></div>
+            <div class="w-sample-row">Revenue <b>$8,720</b></div>
+            <div class="w-sample-row">Customers <b>92</b></div>
+          </div>
+        </div>
+        <small>System follows the light or dark setting on your device.</small>
+      </figure></div>`,
     )
   );
 }

@@ -583,3 +583,61 @@ body[data-workspace] :is(.nk-brand, .nk-navigation-links a, .nk-topbar-brand, .n
     display: none;
   }
 }
+
+/* Preview unsaved appearance preferences without changing this page. */
+.w-appearance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.5vw, 4.5rem);
+}
+.w-appearance .w-form { max-width: none; }
+.w-pref-preview { margin: 0; min-width: 0; }
+.w-pref-preview figcaption { font-size: .88rem; font-weight: 600; color: var(--nk-muted); }
+.w-sample {
+  display: flex;
+  background: var(--nk-page);
+  color: var(--nk-text);
+  border: 1px solid var(--nk-line);
+  border-radius: .75rem;
+  overflow: hidden;
+  margin: .45rem 0 .65rem;
+  font-size: .82rem;
+}
+.w-sample[data-bs-theme="dark"] { --nk-gold: var(--nk-accent); }
+.w-sample-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem .75rem;
+  gap: 1.15rem;
+  background: var(--nk-rail);
+  border-right: 1px solid var(--nk-line);
+  color: var(--nk-muted);
+}
+.w-sample-rail .bi:first-child { color: var(--nk-accent); }
+.w-sample-main {
+  background: var(--nk-surface);
+  margin: .85rem;
+  padding: 1rem;
+  border: 1px solid var(--nk-line);
+  border-radius: .55rem;
+  flex: 1;
+}
+.w-sample-row, .w-sample-head { display: flex; justify-content: space-between; gap: .5rem; }
+.w-sample-head { font-size: .95rem; font-weight: 650; }
+.w-sample-head span { color: var(--nk-teal); font-size: .85rem; }
+.w-sample-bars { display: flex; align-items: end; gap: 2%; height: 3.6rem; margin: .5rem 0 .85rem; }
+.w-sample-bars i { flex: 1; background: var(--nk-blue); border-radius: 3px 3px 0 0; }
+.w-sample-bars i:last-child { background: var(--nk-gold, var(--nk-accent)); }
+.w-sample-row { border-top: 1px solid var(--nk-line); padding-top: .39rem; color: var(--nk-muted); }
+.w-sample-row + .w-sample-row { margin-top: .39rem; }
+.w-sample-row b { color: var(--nk-text); }
+.w-appearance:has([name="sidebar"] [value="Collapsed"]:checked) .w-sample-rail { display: none; }
+.w-appearance:has([name="density"] [value="Compact"]:checked) .w-sample-row { padding-top: .17rem; margin-top: .12rem; }
+@media (max-width: 850px) {
+  .w-appearance { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .w-sample-rail { padding-inline: .5rem; }
+  .w-sample-main { margin: .4rem; padding: .65rem; }
+}

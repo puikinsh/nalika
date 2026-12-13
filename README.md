@@ -1,14 +1,22 @@
 # Nalika - Free Bootstrap Admin Dashboard Template
 
-**Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
+**Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.13
+## Light theme preview
+
+The `light-theme` branch adds Light, Dark and System across all 84 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
+
+Run `python3 tools/preview.py` from this checkout, then try the [light dashboard](http://127.0.0.1:54110/nalika/?theme=light), [light workspaces](http://127.0.0.1:54110/nalika/workspace-home.html?theme=light) or [dark dashboard](http://127.0.0.1:54110/nalika/?theme=dark). Each link saves its theme choice. The published alpha.13 demo and ZIP below predate this preview.
+
+![Nalika store overview in light mode with revenue, orders and product sales](screenshots/nalika-light.png)
+
+## Published Nalika 4.0.0-alpha.13
 
 [Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.13](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
 This prerelease includes 31 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
-Run `python3 tools/preview.py`, then open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
+No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 
 ## Published demos
 
@@ -114,7 +122,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 - **Zero jQuery**: Page controls use vanilla JavaScript modules
 - **Local Bootstrap**: CSS and JavaScript are in `vendor/bootstrap/6.0.0-alpha.2/`. Widget libraries load from a CDN.
 - **No Build Step**: Serve the repository with any static web server.
-- **Dark Theme**: Sleek dark UI with `#152036` background and CSS custom properties (`--nk-*`)
+- **Light, Dark and System** share a saved preference across dashboards, forms, charts and workspaces.
 - **Fully Responsive**: Mobile-first design with breakpoints at 768px, 992px, and 1169px
 - **Workspace navigation**: A desktop sidebar, mobile Drawer, and searchable page finder
 
@@ -155,7 +163,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 ## Quick start
 
 ```bash
-git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
+git clone --branch light-theme https://github.com/puikinsh/nalika.git
 cd nalika
 python3 tools/preview.py
 ```
@@ -212,7 +220,10 @@ nalika/
   *.html              84 HTML routes, including three alternate URLs
   workspace.css       Workspace layout and controls
   js/workspace/       Business data, views and actions
-  style.css           Main Nalika dark theme
+  style.css           Classic components
+  theme.css           Theme picker and light component styles
+  js/theme.js         Saved preference and system setting
+  js/chart-theme.js   Live chart palette updates
   shell.css           Shared toolbar, sidebar, and mobile drawer
   refresh.css         Dashboard styles
   css/main.css        Base/utility styles
