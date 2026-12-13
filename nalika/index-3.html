@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Project Management | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -37,7 +38,9 @@
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
@@ -514,7 +517,7 @@
 <!-- In Progress Column -->
 <div class="kanban-column">
 <div class="kanban-column-header d-flex align-items-center mb-2">
-<span class="rounded-circle d-inline-block me-2" style="width:8px; height:8px; background:#008ffb;"></span>
+<span class="rounded-circle d-inline-block me-2" style="width:8px; height:8px; background:var(--nk-light-blue,#008ffb);"></span>
 <strong class="nk-fg-white" style="font-size:13px;">In Progress</strong>
 <span class="badge bg-primary ms-auto" id="pmCountProgress">2</span>
 </div>
@@ -534,7 +537,7 @@
 <!-- Done Column -->
 <div class="kanban-column">
 <div class="kanban-column-header d-flex align-items-center mb-2">
-<span class="rounded-circle d-inline-block me-2" style="width:8px; height:8px; background:#00e396;"></span>
+<span class="rounded-circle d-inline-block me-2" style="width:8px; height:8px; background:var(--nk-light-teal,#00e396);"></span>
 <strong class="nk-fg-white" style="font-size:13px;">Done</strong>
 <span class="badge bg-success ms-auto" id="pmCountDone">3</span>
 </div>
@@ -564,7 +567,7 @@
 <h3 class="box-title">Recent Activity</h3>
 <div data-simplebar="" style="max-height:350px;">
 <div class="d-flex align-items-start mb-3">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#00e396; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-teal,#00e396); font-size:14px;">
 <i aria-hidden="true" class="bi bi-check-lg"></i>
 </div>
 <div class="ms-3">
@@ -573,7 +576,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#008ffb; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-blue,#008ffb); font-size:14px;">
 <i aria-hidden="true" class="bi bi-chat-dots"></i>
 </div>
 <div class="ms-3">
@@ -582,7 +585,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#feb019; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-accent,#feb019); font-size:14px;">
 <i aria-hidden="true" class="bi bi-arrow-left-right"></i>
 </div>
 <div class="ms-3">
@@ -591,7 +594,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#ff4560; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-danger,#ff4560); font-size:14px;">
 <i aria-hidden="true" class="bi bi-flag"></i>
 </div>
 <div class="ms-3">
@@ -600,7 +603,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#775dd0; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-violet,#775dd0); font-size:14px;">
 <i aria-hidden="true" class="bi bi-person-plus"></i>
 </div>
 <div class="ms-3">
@@ -609,7 +612,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start">
-<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:#253a5c; color:#00e396; font-size:14px;">
+<div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width:36px; height:36px; background:var(--nk-light-line,#253a5c); color:var(--nk-light-teal,#00e396); font-size:14px;">
 <i aria-hidden="true" class="bi bi-rocket-takeoff"></i>
 </div>
 <div class="ms-3">
@@ -629,7 +632,7 @@
 <div class="white-box">
 <h3 class="box-title">Task Breakdown by Sprint</h3>
 <div id="pmTaskStatusChart" style="height:300px;"></div>
-<div class="d-flex justify-content-around text-center mt-2 pt-2" style="border-top:1px solid #1e3154;">
+<div class="d-flex justify-content-around text-center mt-2 pt-2" style="border-top:1px solid var(--nk-light-line,#1e3154);">
 <div>
 <div class="nk-fg-white fw-bold">142</div>
 <small>Total Tasks</small>
@@ -650,7 +653,7 @@
 <h3 class="box-title">Upcoming Deadlines</h3>
 <div class="mb-3">
 <div class="d-flex align-items-start mb-3">
-<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:#1e3154;">
+<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:var(--nk-light-raised,#1e3154);">
 <div class="fg-info fw-bold" style="font-size:18px; line-height:1;">14</div>
 <small class="fg-2" style="font-size:10px;">FEB</small>
 </div>
@@ -660,7 +663,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:#1e3154;">
+<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:var(--nk-light-raised,#1e3154);">
 <div class="fg-warning fw-bold" style="font-size:18px; line-height:1;">17</div>
 <small class="fg-2" style="font-size:10px;">FEB</small>
 </div>
@@ -670,7 +673,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:#1e3154;">
+<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:var(--nk-light-raised,#1e3154);">
 <div class="fg-success fw-bold" style="font-size:18px; line-height:1;">21</div>
 <small class="fg-2" style="font-size:10px;">FEB</small>
 </div>
@@ -680,7 +683,7 @@
 </div>
 </div>
 <div class="d-flex align-items-start mb-3">
-<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:#1e3154;">
+<div class="text-center flex-shrink-0 rounded" style="width:48px; padding:4px 8px; background:var(--nk-light-raised,#1e3154);">
 <div class="fg-danger fw-bold" style="font-size:18px; line-height:1;">24</div>
 <small class="fg-2" style="font-size:10px;">FEB</small>
 </div>
@@ -709,31 +712,31 @@
 <h3 class="box-title">Quick Actions</h3>
 <div class="row g-2">
 <div class="col-6">
-<a class="nk-pm-quick-action" href="#" style="background:rgba(0,227,150,0.1); color:#00e396;">
+<a class="nk-pm-quick-action" href="#" style="background:rgba(0,227,150,0.1); color:var(--nk-light-teal,#00e396);">
 <i aria-hidden="true" class="bi bi-plus-circle" style="font-size:24px;"></i>
 <span>New Task</span>
 </a>
 </div>
 <div class="col-6">
-<a class="nk-pm-quick-action" href="#" style="background:rgba(0,143,251,0.1); color:#008ffb;">
+<a class="nk-pm-quick-action" href="#" style="background:rgba(0,143,251,0.1); color:var(--nk-light-blue,#008ffb);">
 <i aria-hidden="true" class="bi bi-lightning" style="font-size:24px;"></i>
 <span>New Sprint</span>
 </a>
 </div>
 <div class="col-6">
-<a class="nk-pm-quick-action" href="#" style="background:rgba(254,176,25,0.1); color:#feb019;">
+<a class="nk-pm-quick-action" href="#" style="background:rgba(254,176,25,0.1); color:var(--nk-light-accent,#feb019);">
 <i aria-hidden="true" class="bi bi-calendar-event" style="font-size:24px;"></i>
 <span>Schedule Meeting</span>
 </a>
 </div>
 <div class="col-6">
-<a class="nk-pm-quick-action" href="#" style="background:rgba(119,93,208,0.1); color:#775dd0;">
+<a class="nk-pm-quick-action" href="#" style="background:rgba(119,93,208,0.1); color:var(--nk-light-violet,#775dd0);">
 <i aria-hidden="true" class="bi bi-file-earmark-bar-graph" style="font-size:24px;"></i>
 <span>Generate Report</span>
 </a>
 </div>
 <div class="col-6">
-<a class="nk-pm-quick-action" href="#" style="background:rgba(255,69,96,0.1); color:#ff4560;">
+<a class="nk-pm-quick-action" href="#" style="background:rgba(255,69,96,0.1); color:var(--nk-light-danger,#ff4560);">
 <i aria-hidden="true" class="bi bi-person-plus" style="font-size:24px;"></i>
 <span>Invite Member</span>
 </a>
@@ -781,6 +784,6 @@
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=light-1" type="module"></script>
 <script src="js/shell.js?v=4.0.0-alpha.13" type="module"></script></body>
 </html>

@@ -175,7 +175,7 @@ async function test(engine, width) {
     await select('theme', 'Light');
     await submit('appearance');
     await go('components.html');
-    await get('html.w-light').waitFor();
+    await get('html[data-bs-theme="light"]').waitFor();
     assert.equal(await p.locator('[data-action="markup"]').count(), 25);
     await action('markup');
     await get('#workspace-dialog textarea').waitFor();

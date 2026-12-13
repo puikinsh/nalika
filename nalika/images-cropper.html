@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Image Cropper | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
@@ -39,7 +40,9 @@
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
@@ -487,7 +490,7 @@
 <div class="md:col-6 sm:col-6 col-12">
 <div class="preview-img-pro-ad">
 <h4>Preview image</h4>
-<cropper-viewer selection="#cropperSelection" style="height: 160px; border: 1px solid #253a5c; display: block;"></cropper-viewer>
+<cropper-viewer selection="#cropperSelection" style="height: 160px; border: 1px solid var(--nk-light-line,#253a5c); display: block;"></cropper-viewer>
 <h4 class="comon-method">Common Method</h4>
 <p>
                                                                 You can upload new image to crop.
@@ -597,6 +600,6 @@
     </script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=light-1" type="module"></script>
 <script src="js/shell.js?v=4.0.0-alpha.13" type="module"></script></body>
 </html>

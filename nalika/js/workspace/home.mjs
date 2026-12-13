@@ -180,7 +180,7 @@ export function appearance() {
   return (
     heading(
       'Appearance & layout',
-      'Personalize the new workspace screens in this browser.',
+      'Choose a theme for all Nalika pages and customize the workspace layout.',
       go('workspace-settings.html', 'Settings', 'gear'),
     ) +
     panel(
@@ -195,11 +195,8 @@ export function appearance() {
     )
   );
 }
-export function applyTheme() {
-  const { theme, density, sidebar } = db.read('appearance', {});
-  const light =
-    theme === 'Light' || (theme === 'System' && matchMedia('(prefers-color-scheme: light)').matches);
-  document.documentElement.classList.toggle('w-light', light);
+export function applyLayout() {
+  const { density, sidebar } = db.read('appearance', {});
   document.documentElement.classList.toggle('w-compact', density === 'Compact');
   document.documentElement.classList.toggle('nk-sidebar-hidden', sidebar === 'Collapsed');
   document.querySelector('.nk-desktop-toggle').setAttribute('aria-expanded', String(sidebar !== 'Collapsed'));

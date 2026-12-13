@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Tinymc | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -41,80 +42,80 @@
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<!-- Quill dark theme overrides
+<!-- Quill theme overrides
 		============================================ -->
 <style>
     .ql-toolbar.ql-snow {
-        background: #0f1829;
-        border-color: #1e3154;
+        background: var(--nk-inset);
+        border-color: var(--nk-line);
     }
     .ql-container.ql-snow {
-        border-color: #1e3154;
-        background: #1b2a47;
-        color: #ccc;
+        border-color: var(--nk-line);
+        background: var(--nk-surface);
+        color: var(--nk-text);
         min-height: 200px;
     }
     .ql-editor {
         min-height: 200px;
     }
     .ql-editor.ql-blank::before {
-        color: #555;
+        color: var(--nk-muted);
         font-style: italic;
     }
     .ql-snow .ql-stroke {
-        stroke: #8e8e8e;
+        stroke: var(--nk-muted);
     }
     .ql-snow .ql-fill,
     .ql-snow .ql-stroke.ql-fill {
-        fill: #8e8e8e;
+        fill: var(--nk-muted);
     }
     .ql-snow .ql-picker {
-        color: #8e8e8e;
+        color: var(--nk-muted);
     }
     .ql-snow .ql-picker-options {
-        background: #0f1829;
-        border-color: #1e3154;
+        background: var(--nk-inset);
+        border-color: var(--nk-line);
     }
     .ql-snow .ql-picker-label:hover,
     .ql-snow .ql-picker-item:hover,
     .ql-snow button:hover {
-        color: #fff;
+        color: var(--nk-text);
     }
     .ql-snow button:hover .ql-stroke {
-        stroke: #fff;
+        stroke: var(--nk-text);
     }
     .ql-snow button:hover .ql-fill {
-        fill: #fff;
+        fill: var(--nk-text);
     }
     .ql-snow .ql-active .ql-stroke {
-        stroke: #5bc0de;
+        stroke: var(--nk-blue);
     }
     .ql-snow .ql-active .ql-fill,
     .ql-snow .ql-active.ql-stroke.ql-fill {
-        fill: #5bc0de;
+        fill: var(--nk-blue);
     }
     .ql-snow .ql-active {
-        color: #5bc0de;
+        color: var(--nk-blue);
     }
     .ql-snow .ql-picker-label {
         border-color: transparent;
     }
     .ql-snow .ql-tooltip {
-        background-color: #0f1829;
-        border-color: #1e3154;
-        color: #ccc;
+        background-color: var(--nk-inset);
+        border-color: var(--nk-line);
+        color: var(--nk-text);
         box-shadow: 0 2px 8px rgba(0,0,0,.3);
     }
     .ql-snow .ql-tooltip input[type=text] {
-        background: #1b2a47;
-        border-color: #1e3154;
-        color: #ccc;
+        background: var(--nk-surface);
+        border-color: var(--nk-line);
+        color: var(--nk-text);
     }
     .ql-snow .ql-tooltip a {
-        color: #5bc0de;
+        color: var(--nk-blue);
     }
     .ql-editor a {
-        color: #5bc0de;
+        color: var(--nk-blue);
     }
     #editor-full .ql-container.ql-snow {
         min-height: 250px;
@@ -123,7 +124,9 @@
         min-height: 250px;
     }
     </style>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
@@ -542,7 +545,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">A lightweight WYSIWYG editor powered by Quill. Supports text formatting, lists, links, and images.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">A lightweight WYSIWYG editor powered by Quill. Supports text formatting, lists, links, and images.</p>
 <div id="editor-basic"></div>
 </div>
 </div>
@@ -557,7 +560,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Pre-populated editor with formatted text content. Supports bold, italic, underline, headings, and paragraph styling.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Pre-populated editor with formatted text content. Supports bold, italic, underline, headings, and paragraph styling.</p>
 <div id="editor-content">
 <h4>Welcome to the Editor</h4>
 <p>This is a <b>rich text editor</b> built with <a href="#">Quill</a>. It supports:</p>
@@ -584,7 +587,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Stripped-down toolbar for simple text editing — bold, italic, underline, and lists only.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Stripped-down toolbar for simple text editing — bold, italic, underline, and lists only.</p>
 <div id="editor-minimal"></div>
 </div>
 </div>
@@ -599,7 +602,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Complete toolbar with all available options including font family, font size, color, alignment, and code blocks.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Complete toolbar with all available options including font family, font size, color, alignment, and code blocks.</p>
 <div id="editor-full"></div>
 </div>
 </div>
@@ -700,6 +703,6 @@
     </script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=light-1" type="module"></script>
 <script src="js/shell.js?v=4.0.0-alpha.13" type="module"></script></body>
 </html>

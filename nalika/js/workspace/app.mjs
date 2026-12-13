@@ -4,7 +4,7 @@ import { periods } from './reports.mjs';
 import { page, data, main, modal, refresh, params, show, form, flash, record, esc } from './ui.mjs';
 import * as insight from './insights.mjs';
 import * as accounts from './relationships.mjs';
-import * as home from './home.mjs';
+import * as home from './home.mjs?v=light-1';
 import { components, markup } from './components.mjs';
 import { restoreView, saveView, exportRows, tableAction, removeView, hideFields } from './tables.mjs';
 
@@ -175,7 +175,8 @@ function submit(f) {
       return done('View removed');
     case 'appearance':
       db.save('appearance', v);
-      home.applyTheme();
+      document.dispatchEvent(new Event('nalika:preferences'));
+      home.applyLayout();
       break;
     case 'reset':
       db.reset();
@@ -289,7 +290,6 @@ addEventListener('popstate', () => {
   modal.close();
   render();
 });
-matchMedia('(prefers-color-scheme: light)').addEventListener('change', home.applyTheme);
 let dirty = false;
 document.addEventListener('input', (e) => {
   if (e.target.closest('[data-form]')) dirty = true;
@@ -302,7 +302,10 @@ modal.addEventListener('close', () => {
 });
 addEventListener('storage', (e) => {
   if (!relevant(e)) return;
-  if (e.key?.endsWith('appearance')) home.applyTheme();
+  if (e.key?.endsWith('appearance') || !e.key) {
+    home.applyLayout();
+    if (e.newValue) return;
+  }
   if (e.key?.endsWith('recent')) return;
   if (page === 'reports') {
     const draft = values(main.querySelector('form'));
@@ -315,5 +318,5 @@ if (['action-inbox', 'workspace-home'].includes(page))
   setInterval(() => {
     if (!modal.open) render();
   }, 30000);
-home.applyTheme();
+home.applyLayout();
 render();

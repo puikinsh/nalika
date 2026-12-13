@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Analytics &amp; Monitoring | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -38,7 +39,9 @@
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
@@ -532,23 +535,23 @@
 <div id="analyticsTrafficDonut" style="height:220px;"></div>
 <ul class="list-unstyled mt-3 px-2">
 <li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:#00e396; font-size:8px;"></i>Organic Search</span>
+<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-teal,#00e396); font-size:8px;"></i>Organic Search</span>
 <strong class="nk-fg-white">42%</strong>
 </li>
 <li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:#008ffb; font-size:8px;"></i>Direct</span>
+<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-blue,#008ffb); font-size:8px;"></i>Direct</span>
 <strong class="nk-fg-white">28%</strong>
 </li>
 <li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:#feb019; font-size:8px;"></i>Referral</span>
+<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-accent,#feb019); font-size:8px;"></i>Referral</span>
 <strong class="nk-fg-white">15%</strong>
 </li>
 <li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:#ff4560; font-size:8px;"></i>Social</span>
+<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-danger,#ff4560); font-size:8px;"></i>Social</span>
 <strong class="nk-fg-white">10%</strong>
 </li>
 <li class="d-flex justify-content-between align-items-center">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:#775dd0; font-size:8px;"></i>Paid</span>
+<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-violet,#775dd0); font-size:8px;"></i>Paid</span>
 <strong class="nk-fg-white">5%</strong>
 </li>
 </ul>
@@ -565,19 +568,19 @@
 <div id="serverHealthRadial" style="height:180px;"></div>
 <div class="mt-3">
 <div class="nk-server-item">
-<span class="nk-server-dot" style="background:#00e396;"></span>
+<span class="nk-server-dot" style="background:var(--nk-light-teal,#00e396);"></span>
 <span class="flex-grow-1">web-prod-01</span>
 <span class="nk-fg-white me-3">CPU 45%</span>
 <span class="nk-fg-white">Mem 62%</span>
 </div>
 <div class="nk-server-item">
-<span class="nk-server-dot" style="background:#00e396;"></span>
+<span class="nk-server-dot" style="background:var(--nk-light-teal,#00e396);"></span>
 <span class="flex-grow-1">web-prod-02</span>
 <span class="nk-fg-white me-3">CPU 38%</span>
 <span class="nk-fg-white">Mem 55%</span>
 </div>
 <div class="nk-server-item">
-<span class="nk-server-dot" style="background:#feb019;"></span>
+<span class="nk-server-dot" style="background:var(--nk-light-accent,#feb019);"></span>
 <span class="flex-grow-1">api-prod-01</span>
 <span class="nk-fg-white me-3">CPU 72%</span>
 <span class="nk-fg-white">Mem 81%</span>
@@ -589,7 +592,7 @@
 <div class="white-box">
 <h3 class="box-title">Response Time</h3>
 <div id="responseTimeChart" style="height:200px;"></div>
-<div class="d-flex justify-content-around text-center mt-3 pt-2" style="border-top:1px solid #1e3154;">
+<div class="d-flex justify-content-around text-center mt-3 pt-2" style="border-top:1px solid var(--nk-light-line,#1e3154);">
 <div>
 <div class="nk-fg-white fw-bold">124ms</div>
 <small>Avg</small>
@@ -700,7 +703,7 @@
 <div class="table-responsive">
 <table class="table nk-table-dark table-hover mb-0" style="background:transparent;">
 <thead>
-<tr style="border-bottom:2px solid #1e3154;">
+<tr style="border-bottom:2px solid var(--nk-light-line,#1e3154);">
 <th>Page URL</th>
 <th class="text-end">Views</th>
 <th class="text-end">Unique</th>
@@ -784,6 +787,6 @@
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=light-1" type="module"></script>
 <script src="js/shell.js?v=4.0.0-alpha.13" type="module"></script></body>
 </html>

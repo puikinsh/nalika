@@ -1,20 +1,3 @@
-html[data-bs-theme='dark'].w-light {
-  color-scheme: light;
-  --nk-page: #f1f5fb;
-  --nk-rail: #fff;
-  --nk-inset: #f1f5fb;
-  --nk-surface: #fff;
-  --nk-raised: #e5effb;
-  --nk-line: #c7d2e0;
-  --nk-control-line: #8598b1;
-  --nk-text: #17263d;
-  --nk-muted: #495f79;
-  --nk-accent: #885400;
-  --nk-blue: #14599f;
-  --nk-teal: #126b52;
-  --nk-danger: #a22f44;
-  --nk-on-accent: #fff;
-}
 .w-root {
   --gap: clamp(0.85rem, 1.4vw, 1.375rem);
   color: var(--nk-text);

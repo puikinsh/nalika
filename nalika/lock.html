@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Lock Screen | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
@@ -64,7 +65,9 @@
         .nk-auth-footer a { color: #03a9f4; text-decoration: none; }
         .nk-auth-footer a:hover { text-decoration: underline; }
     </style>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh">
 <div class="text-center px-3">
 <div class="nk-auth-card mx-auto mb-4">
@@ -73,7 +76,7 @@
 </div>
 <h5 class="nk-fg-white mb-1">Screen Locked</h5>
 <p class="fg-2 mb-1" style="font-size:14px;">Enter your password to unlock</p>
-<p class="mb-4" id="lockTime" style="color:#03a9f4; font-size:13px;"></p>
+<p class="mb-4" id="lockTime" style="color:var(--nk-light-blue,#03a9f4); font-size:13px;"></p>
 <form action="#">
 <div class="mb-4">
 <input class="form-control text-center" placeholder="Enter password" required="" type="password"/>

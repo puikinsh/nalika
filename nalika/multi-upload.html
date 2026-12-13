@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Multi Upload | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -50,7 +51,9 @@
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
 <a class="nk-skip-link" href="#main-content">Skip to content</a>
@@ -469,7 +472,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Drag and drop files onto the area below, or click to browse. Multiple files supported with thumbnail previews.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Drag and drop files onto the area below, or click to browse. Multiple files supported with thumbnail previews.</p>
 <section aria-label="File selection 1" class="nk-overview"><label for="upload-1">Choose files</label><input aria-describedby="upload-status-1" class="form-control my-2" id="upload-1" multiple="" type="file"/>
 <p id="upload-status-1" role="status">No files selected.</p></section>
 </div>
@@ -485,7 +488,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Upload with file size limit (2MB), max 5 files, and accepted file types restricted to images and PDFs only.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Upload with file size limit (2MB), max 5 files, and accepted file types restricted to images and PDFs only.</p>
 <section aria-label="File selection 2" class="nk-overview"><label for="upload-2">Choose files</label><input aria-describedby="upload-status-2" class="form-control my-2" id="upload-2" multiple="" type="file"/>
 <p id="upload-status-2" role="status">No files selected.</p></section>
 </div>
@@ -503,7 +506,7 @@
 </div>
 <div class="sparkline8-graph">
 <div class="basic-login-form-ad">
-<p class="mb-3" style="color:#8e8e8e;font-size:14px;">Bootstrap 5 native file input for simple single or multiple file selection without drag-and-drop.</p>
+<p class="mb-3" style="color:var(--nk-light-muted,#8e8e8e);font-size:14px;">Bootstrap 5 native file input for simple single or multiple file selection without drag-and-drop.</p>
 <form>
 <div class="mb-3">
 <label class="form-label" for="singleFile">Single file input</label>
@@ -559,7 +562,7 @@
 		============================================ -->
 <!-- main JS
 		============================================ -->
-<script src="js/main.js" type="module"></script>
+<script src="js/main.js?v=light-1" type="module"></script>
 <script>
 for (const input of document.querySelectorAll('input[type="file"]')) {
     input.addEventListener('change', () => {

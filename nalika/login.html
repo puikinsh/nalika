@@ -3,6 +3,7 @@
 <html data-bs-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
+<script src="js/theme.js"></script>
 <title>Login | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
@@ -100,7 +101,9 @@
         }
         .nk-divider span { padding: 0 12px; }
     </style>
-<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.13" rel="stylesheet"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/><link href="refresh.css?v=3.0.0" rel="stylesheet"/><link href="shell.css?v=light-1" rel="stylesheet"/>
+<link href="theme.css" rel="stylesheet">
+</head>
 <body class="nalika-refresh">
 <div class="text-center px-3 w-100">
 <div class="nk-auth-card mx-auto mb-4">
@@ -116,7 +119,7 @@
 <div class="mb-3 text-start">
 <label class="form-label d-flex justify-content-between" for="password">
                         Password
-                        <a class="text-decoration-none" href="password-recovery.html" style="color:#03a9f4; font-size:12px;">Forgot password?</a>
+                        <a class="text-decoration-none" href="password-recovery.html" style="color:var(--nk-light-blue,#03a9f4); font-size:12px;">Forgot password?</a>
 </label>
 <input class="form-control" id="password" placeholder="Enter your password" required="" autocomplete="new-password" type="password"/>
 </div>

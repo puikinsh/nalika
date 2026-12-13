@@ -1,3 +1,4 @@
+import { dashboardChart } from './chart-theme.js';
 import { Popover, Tooltip } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 'use strict';
 
@@ -237,7 +238,7 @@ function initSalesReport() {
   const initial = groupSales();
   let chart;
   if (typeof ApexCharts !== 'undefined') {
-    chart = new ApexCharts(curvedEl, {
+    chart = dashboardChart(curvedEl, {
       chart: { type: 'area', height: 330, toolbar: { show: false },
         foreColor: '#b5c3d7', background: 'transparent' },
       series: initial.series,
@@ -299,7 +300,7 @@ function initDashboardCharts() {
   // Line chart (replaces Flot line-chart)
   var lineEl = document.getElementById('line-chart');
   if (lineEl) {
-    new ApexCharts(lineEl, {
+    dashboardChart(lineEl, {
       chart: { type: 'line', height: 350, toolbar: { show: false },
         foreColor: '#b5c3d7', background: 'transparent' },
       series: [
@@ -318,7 +319,7 @@ function initDashboardCharts() {
   var salesHomeEl = document.getElementById('sparklinehome');
   if (salesHomeEl) {
     salesHomeEl.textContent = '';
-    new ApexCharts(salesHomeEl, {
+    dashboardChart(salesHomeEl, {
       chart: { type: 'bar', height: 350, toolbar: { show: false },
         foreColor: '#b5c3d7', background: 'transparent' },
       series: [
@@ -350,7 +351,7 @@ function initDashboardCharts() {
   sparkConfigs.forEach(function (cfg) {
     var el = document.getElementById(cfg.id);
     if (el) {
-      new ApexCharts(el, {
+      dashboardChart(el, {
         chart: { type: 'area', height: 60, sparkline: { enabled: true }, background: 'transparent' },
         series: [{ data: cfg.data }],
         colors: [cfg.color],
@@ -383,7 +384,7 @@ function initAnalyticsDashboard() {
   sparkTiles.forEach(function (cfg) {
     var el = document.getElementById(cfg.id);
     if (!el) return;
-    new ApexCharts(el, {
+    dashboardChart(el, {
       chart: { type: 'area', height: 40, sparkline: { enabled: true }, background: 'transparent' },
       series: [{ data: cfg.data }],
       colors: [cfg.color],
@@ -396,7 +397,7 @@ function initAnalyticsDashboard() {
   // Audience overview area chart
   var audienceEl = document.getElementById('analyticsAudienceChart');
   if (audienceEl) {
-    new ApexCharts(audienceEl, {
+    dashboardChart(audienceEl, {
       chart: Object.assign({ type: 'area', height: 320, toolbar: { show: false } }, darkChart),
       series: [
         { name: 'Users', data: [4200, 4800, 5100, 4900, 5600, 6200, 5800, 6400, 7100, 6800, 7400, 7900] },
@@ -414,7 +415,7 @@ function initAnalyticsDashboard() {
   // Traffic sources donut
   var donutEl = document.getElementById('analyticsTrafficDonut');
   if (donutEl) {
-    new ApexCharts(donutEl, {
+    dashboardChart(donutEl, {
       chart: Object.assign({ type: 'donut', height: 280 }, darkChart),
       series: [45, 25, 15, 10, 5],
       labels: ['Organic Search', 'Direct', 'Referral', 'Social', 'Paid'],
@@ -429,7 +430,7 @@ function initAnalyticsDashboard() {
   // Server health radial
   var healthEl = document.getElementById('serverHealthRadial');
   if (healthEl) {
-    new ApexCharts(healthEl, {
+    dashboardChart(healthEl, {
       chart: Object.assign({ type: 'radialBar', height: 180 }, darkChart),
       series: [78],
       labels: ['Health'],
@@ -452,7 +453,7 @@ function initAnalyticsDashboard() {
   if (respEl) {
     var respData = [];
     for (var h = 0; h < 24; h++) respData.push(Math.floor(80 + Math.random() * 120));
-    new ApexCharts(respEl, {
+    dashboardChart(respEl, {
       chart: Object.assign({ type: 'area', height: 180, toolbar: { show: false } }, darkChart),
       series: [{ name: 'Response (ms)', data: respData }],
       colors: ['#03a9f4'],
@@ -468,7 +469,7 @@ function initAnalyticsDashboard() {
   // Error rate bar
   var errorEl = document.getElementById('errorRateChart');
   if (errorEl) {
-    new ApexCharts(errorEl, {
+    dashboardChart(errorEl, {
       chart: Object.assign({ type: 'bar', height: 180, toolbar: { show: false } }, darkChart),
       series: [{ name: 'Errors', data: [142, 28, 12, 8, 5] }],
       colors: ['#ec4445'],
@@ -490,7 +491,7 @@ function initAnalyticsDashboard() {
       }
       return { name: day, data: row };
     });
-    new ApexCharts(heatEl, {
+    dashboardChart(heatEl, {
       chart: Object.assign({ type: 'heatmap', height: 260, toolbar: { show: false } }, darkChart),
       series: heatSeries,
       colors: ['#24caa1'],
@@ -535,7 +536,7 @@ function initProjectDashboard() {
   radials.forEach(function (cfg) {
     var el = document.getElementById(cfg.id);
     if (!el) return;
-    new ApexCharts(el, {
+    dashboardChart(el, {
       chart: Object.assign({ type: 'radialBar', height: 120 }, darkChart),
       series: [cfg.value],
       colors: [cfg.color],
@@ -555,7 +556,7 @@ function initProjectDashboard() {
   // Task status stacked bar
   var taskEl = document.getElementById('pmTaskStatusChart');
   if (taskEl) {
-    new ApexCharts(taskEl, {
+    dashboardChart(taskEl, {
       chart: Object.assign({ type: 'bar', height: 280, stacked: true, toolbar: { show: false } }, darkChart),
       series: [
         { name: 'Completed', data: [14, 18, 16, 20, 15, 18] },
@@ -577,7 +578,7 @@ function initProjectDashboard() {
   if (burnEl) {
     var ideal = [42, 39, 36, 33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3, 0];
     var actual = [42, 40, 38, 35, 34, 30, 28, 26, 22, 20, 18, null, null, null, null];
-    new ApexCharts(burnEl, {
+    dashboardChart(burnEl, {
       chart: Object.assign({ type: 'line', height: 280, toolbar: { show: false } }, darkChart),
       series: [
         { name: 'Ideal', data: ideal },

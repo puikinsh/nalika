@@ -15,6 +15,42 @@ html[data-bs-theme="dark"] {
   --nk-danger: #ffabb3;
   --nk-info: #a0d9f1;
   --nk-on-accent: #101827;
+}
+
+html[data-bs-theme="light"] {
+  color-scheme: light;
+  --nk-page: #f4f6fa;
+  --nk-rail: #fff;
+  --nk-inset: #f6f8fc;
+  --nk-surface: #fff;
+  --nk-raised: #e9eff8;
+  --nk-line: #dce3ee;
+  --nk-control-line: #99a9c0;
+  --nk-text: #15243b;
+  --nk-muted: #506079;
+  --nk-accent: #855000;
+  --nk-on-accent: #fff;
+  --nk-gold: #ffce75;
+  --nk-blue: #1b55ac;
+  --nk-teal: #006952;
+  --nk-info: #07597b;
+  --nk-danger: #ad2741;
+  --nk-violet: #6a43b2;
+  --nk-accent-red: var(--nk-danger);
+  --nk-accent-blue: var(--nk-blue);
+  --nk-accent-teal: var(--nk-teal);
+  --nk-accent-purple: var(--nk-violet);
+  --nk-accent-orange: var(--nk-accent);
+  --nk-border-subtle: var(--nk-line);
+  --nk-edge: var(--nk-line);
+  --nk-card: var(--nk-surface);
+  --nk-shadow-sm: 0 1px 3px #1c36530a;
+  --nk-shadow-md: 0 3px 12px #1c365310;
+  --nk-shadow-lg: 0 8px 26px #1c365317;
+  --nk-shadow-xl: 0 15px 44px #1c365321;
+}
+
+html[data-bs-theme] {
   --nk-sidebar-width: 228px;
   --nk-topbar-height: 64px;
   --nk-content-gutter: clamp(.875rem, 2vw, 2rem);
@@ -446,7 +482,7 @@ body.nalika-refresh {
 .nk-dialog-example .dialog-footer .btn { margin: 0; }
 
 @media (max-width: 575.98px) {
-  html[data-bs-theme="dark"] { --nk-topbar-height: 56px; }
+  html[data-bs-theme] { --nk-topbar-height: 56px; }
 }
 
 .nalika-refresh .nk-section-desc { color: var(--nk-muted); }
