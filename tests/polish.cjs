@@ -92,6 +92,22 @@ async function run(engine) {
         await find(panel + ' form').evaluate(form => { form.noValidate = true; form.requestSubmit(); });
         assert.match(await find(panel + ' [data-result]').textContent(), /Demo complete/);
       }
+      await visit('product-list');
+      await find('#catalog-search').fill('Studio Headphones');
+      const items = page.locator('#catalog-items tr');
+      assert.equal(await items.count(), 1);
+      await find('#catalog-items [data-remove]').click();
+      assert.equal(await items.count(), 0);
+      await find('#catalog-undo').click();
+      await find('#catalog-items a').click();
+      await page.waitForFunction(() => document.getElementById('item-name')?.value === 'Studio Headphones');
+      await find('#item-price').fill('23');
+      await find('#editor-pictures').click();
+      await find('[name=picture][value="6"]').check();
+      await find('#editor-details').click();
+      await find('#catalog-form button[type=submit]').click();
+      await find('#catalog-search').fill('Studio Headphones');
+      assert.match(await items.first().innerText(), /23\.00/);
       await visit('product-detail');
       await page.evaluate(() => sessionStorage.removeItem('nalika.demo-cart.v1'));
       await find('[value="sand"]').check();

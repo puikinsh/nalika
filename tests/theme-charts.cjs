@@ -3,7 +3,7 @@ const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const base = 'http://127.0.0.1:54110/nalika/';
 const pages = [
-  'index', 'index-1', 'index-3', 'c3', 'sparkline', 'rounded-chart',
+  'index', 'index-1', 'index-3', 'analytics', 'c3', 'sparkline', 'rounded-chart',
   'area-charts', 'bar-charts', 'line-charts',
 ];
 
@@ -20,7 +20,7 @@ async function verify(engine) {
     });
     for (const slug of pages) {
       await page.goto(base + slug + '.html?theme=dark', { waitUntil: 'domcontentloaded', timeout: 30000 });
-      const svg = slug.startsWith('index');
+      const svg = slug.startsWith('index') || slug === 'analytics';
       if (svg) await page.locator('.apexcharts-svg').first().waitFor();
       else await page.waitForFunction(() => window.Chart && Object.keys(Chart.instances).length);
       if (slug === 'index') await page.locator('#nk-chart-period').selectOption('quarter');
@@ -35,6 +35,8 @@ async function verify(engine) {
           await page.locator('#curved-line-chart path[stroke="' + stroke + '" i]').first().waitFor({ state: 'attached' });
           assert.equal(await page.locator('#nk-chart-period').inputValue(), 'quarter');
           assert.match(await page.locator('#curved-line-chart .apexcharts-xaxis-texts-g').first().textContent(), /Q4/);
+        } else if (slug === 'analytics') {
+          await page.waitForFunction(() => document.querySelectorAll('.nk-statistics .apexcharts-svg').length === 8);
         } else if (svg) {
           await page.locator('.apexcharts-svg').first().waitFor();
         } else {

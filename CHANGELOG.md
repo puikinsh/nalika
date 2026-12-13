@@ -2,6 +2,16 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## 4.0.0-alpha.15 · Unreleased
+
+- Align inputs, dropdowns, action buttons and field groups in both themes. Respect textarea rows, draw clear field boundaries and improve focus and close controls.
+- Give every page a single primary heading. Connect visible labels to controls and adapt settings tabs to narrow cards.
+- Share panel shapes and metric layouts across Statistics, Widgets and Overview. Restore missing trend charts.
+- Keep payment tab indicators within their labels and reserve room beside the footer for Back to top.
+- Add an editable sample catalog and a separate product and cart demo with finishes, totals, undo and empty states. Payment, comment and review forms stay local.
+- Show a fictional store report with a responsive preview and working PDF links, including in browsers without inline PDF support.
+- Add browser regression coverage for Chromium and WebKit and unit tests for the sample cart.
+
 ## [4.0.0-alpha.14] - 2026-12-13
 
 - Switch between Light, Dark and System on all 84 pages. Dark remains the default. The preference follows navigation and syncs across tabs.

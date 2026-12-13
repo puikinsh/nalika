@@ -1,0 +1,76 @@
+/* The on-screen paper and exported page share markup and styling. */
+.nk-document {
+  --ink: #172941;
+  --quiet: #465e78;
+  --line: #d7e0ec;
+  color-scheme: light;
+  max-width: 780px;
+  margin: 1.25rem auto;
+  padding: clamp(1rem, 5vw, 3.5rem);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--nk-panel-radius);
+  color: var(--ink);
+  font: 15px/1.55 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  print-color-adjust: exact;
+}
+.nk-document * { box-sizing: border-box; }
+.nk-document .sheet-brand, .nk-document .sheet-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  color: var(--quiet);
+}
+.nk-document .sheet-brand strong { color: var(--ink); font-size: 1.35em; }
+.nk-document .sheet-brand strong span {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffd48e;
+  padding: 2px 10px;
+  margin-right: .25em;
+  border-radius: 8px;
+}
+.nk-document h2 { font: bold clamp(1.7rem, 4vw, 2.5rem)/1.12 Arial,sans-serif; margin: 1em 0 .25em; color: var(--ink); letter-spacing: -.04em; }
+.nk-document h3 { font: bold 1.2em/1.25 Arial,sans-serif; margin: 1.75em 0 .55em; color: var(--ink); }
+.nk-document p { font: inherit; margin: 0; color: var(--quiet); }
+.nk-document dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr));
+  gap: 1em;
+  color: #fff;
+  background: var(--ink);
+  padding: 1.4em;
+  margin: 1.75em 0;
+  border-radius: 12px;
+}
+.nk-document dt { font-weight: normal; color: #d2e0f5; }
+.nk-document dd { font-weight: bold; color: white; font-size: 1.9em; margin: 0; }
+.nk-document dl small { color: #ffda92; font-size: .86em; }
+.nk-document .sheet-key { display: flex; gap: 1.2em; font-size: .9em; }
+.sheet-key span::before { content: ''; display: inline-block; margin-right: .4em; width: .75em; height: .75em; border-radius: 2px; background: #146f64; }
+.sheet-key span + span::before { background: #b6c5dc; }
+.sheet-bars { margin-block: 1em; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1em; }
+.sheet-bars i { display: block; height: .8em; margin-block: .2em; background: #146f64; border-radius: 0 3px 3px 0; }
+.sheet-bars i + i { background: #b6c5dc; }
+.nk-document table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: .96em; }
+.nk-document :is(td,th) { padding: .67em .22em; border-bottom: 1px solid var(--line); text-align: right; color: var(--ink); }
+.nk-document th:first-child { text-align: left; }
+.nk-document thead th { color: var(--quiet); background: #f0f4f9; }
+.nk-document tbody tr:last-child { font-weight: bold; }
+.nk-document .sheet-end { font-size: .85em; border-top: 1px solid var(--line); padding-top: 1em; margin-top: 3em; }
+@media screen and (max-width: 450px) {
+  .nk-document { font-size: 13px; }
+  .nk-document table { font-size: .85em; }
+}
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { padding: 0; margin: 0; }
+  .nk-document { box-sizing: border-box; max-width: none; margin: 0; padding: 64px; border: 0; }
+  .nk-document h2 { font-size: 40px; }
+}
+/* Keep the paper palette independent from the surrounding shell in dark mode. */
+.nalika-refresh .nk-document { --nk-muted: var(--quiet); --nk-text: var(--ink); }
+.nalika-refresh .nk-document :is(.sheet-key,.sheet-end) > span { color: inherit; }

@@ -2,7 +2,15 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.14
+## Nalika 4.0.0-alpha.15 development preview
+
+[Download the development source](https://github.com/puikinsh/nalika/archive/refs/heads/polish-alpha-15.zip) or follow the [quick start](#quick-start). The public demo and packaged download below still show alpha.14.
+
+Check the alignment of fields and actions on [Basic Elements](nalika/basic-form-element.html), compare the [Statistics](nalika/analytics.html) and [Widgets](nalika/widgets.html) cards, or try the [product demo](nalika/product-detail.html). Serve the project locally to load interactive modules.
+
+The [component guide](WORKSPACES.md#shared-controls-and-classic-commerce) covers shared sizes, responsive behavior and browser checks.
+
+## Published alpha.14
 
 Choose from Light, Dark and System across all 84 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
 
@@ -163,7 +171,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 ## Quick start
 
 ```bash
-git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
+git clone --branch polish-alpha-15 https://github.com/puikinsh/nalika.git
 cd nalika
 python3 tools/preview.py
 ```

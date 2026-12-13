@@ -42,6 +42,7 @@
 <meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link rel="stylesheet" href="report.css?v=4.0.0-alpha.15">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -448,26 +449,42 @@
 </nav>
 <!-- /nk:breadcrumb -->
 <main id="main-content" tabindex="-1">
-<h1 class="nk-page-title">PDF Viewer</h1>
-<div class="pdf-viewer-area mg-tb-15">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-2 md:col-2 sm:col-2 col-12">
-</div>
-<div class="lg:col-8 md:col-12 sm:col-12 col-12">
-<div class="pdf-single-pro">
-<object data="pdf/mamunur.pdf" height="700" style="border: 1px solid var(--nk-border-default, var(--nk-light-line,#1e3154)); border-radius: 8px;" type="application/pdf" width="100%">
-<p style="padding: 40px; text-align: center; color: var(--nk-light-muted,#8e8e8e);">
-                                    Your browser does not support PDF viewing.
-                                    <a href="pdf/mamunur.pdf" style="color: var(--nk-light-blue,#03a9f4);">Download the PDF</a> instead.
-                                </p>
-</object>
-</div>
-</div>
-<div class="lg:col-2 md:col-2 sm:col-2 col-12">
-</div>
-</div>
-</div>
+<div class="nk-catalog">
+  <header>
+    <h1 class="nk-page-title">PDF Viewer</h1>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="nk-action" href="pdf/store-performance.pdf" target="_blank" rel="noopener">Open in new tab <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      <a class="nk-action nk-action-primary" href="pdf/store-performance.pdf" download>Download PDF <i class="bi bi-download" aria-hidden="true"></i></a>
+    </div>
+  </header>
+  <p class="small">Store performance · 1 page · Sample data</p>
+  <article class="nk-document" aria-label="Store performance report preview">
+    <div class="sheet-brand"><strong><span>N</span> Nalika</strong><small>Store operations &nbsp; / &nbsp; June</small></div>
+    <h2>Store performance</h2>
+    <p>Online and retail sales for June, compared with May.</p>
+    <dl>
+      <div><dt>Net sales</dt><dd>$84,000</dd><small>Up 12% from May</small></div>
+      <div><dt>Orders</dt><dd>1,200</dd><small>Up 20% from May</small></div>
+      <div><dt>Average order</dt><dd>$70</dd><small>Down $5 from May</small></div>
+    </dl>
+    <h3>Sales by channel</h3>
+    <div class="sheet-key"><span>June</span><span>May</span></div>
+    <div class="sheet-bars">
+      <strong>Online</strong><div><i style="width: 90%"></i><i style="width: 75%"></i></div><b>$54,000</b>
+      <strong>Retail</strong><div><i style="width: 50%"></i><i style="width: 50%"></i></div><b>$30,000</b>
+    </div>
+    <table>
+      <thead><tr><th>Channel</th><th>May</th><th>June</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><th>Online</th><td>$45,000</td><td>$54,000</td><td>+20%</td></tr>
+        <tr><th>Retail</th><td>$30,000</td><td>$30,000</td><td>0%</td></tr>
+        <tr><th>Total</th><td>$75,000</td><td>$84,000</td><td>+12%</td></tr>
+      </tbody>
+    </table>
+    <h3>What changed</h3>
+    <p>Online orders drove all $9,000 of the increase in sales. Customers placed 200 more orders across both channels, while average order value fell from $75 to $70.</p>
+    <div class="sheet-end"><span>Fictional data for demonstration</span><span>1 / 1</span></div>
+  </article>
 </div>
 <div class="footer-copyright-area">
 <div class="container-fluid">

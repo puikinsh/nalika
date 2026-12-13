@@ -1,10 +1,20 @@
-# Nalika 4.0.0-alpha.14 workspaces
+# Nalika 4.0.0-alpha.15 workspaces · development preview
 
 Alpha.14 adds Light, Dark and System to the published alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
-Extract the [alpha.14 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.14). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+Extract the [development ZIP](https://github.com/puikinsh/nalika/archive/refs/heads/polish-alpha-15.zip) or clone the [development branch](https://github.com/puikinsh/nalika/tree/polish-alpha-15). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+
+## Shared controls and classic commerce
+
+`shell.css` defines the geometry and theme tokens. Load `components.css` after `theme.css`. At the default root font size, use 42 px for regular inputs, selects and actions, 8 px corners for controls, 10 px for inset surfaces and 14 px for panels. Input groups share a border and keep only their outer corners rounded. Textareas use their declared rows. Status pills, avatars and deliberate button examples have their own shapes.
+
+When adding a form, connect each label to the active field and check the rendered plugin controls too. Check 320, 390, 768, 1024 and 1440 px in both themes. Resize the containing panel as well as the window. Verify dropdown height in WebKit, keyboard access, visible focus, button alignment, internal corners and the last line of the footer.
+
+- [Products](http://127.0.0.1:54110/nalika/product-list.html) has a searchable, editable sample catalog. Add a product, select a picture, save and try removing and restoring a row. Its session key is `nalika.catalog.v1`.
+- [Product detail](http://127.0.0.1:54110/nalika/product-detail.html) and [Cart](http://127.0.0.1:54110/nalika/product-cart.html) use a separate fixed price list. The session key `nalika.demo-cart.v1` contains only item IDs and quantities. A new session starts with nine sample units totaling $140. Add a finish, edit an amount, remove and undo. Empty the cart to restore the seed items.
+- Use only fictional information. The classic demos do not process payments or create orders. Closing the tab ends the session. These examples are independent of the connected workspace records.
 
 ## Try a workflow
 
@@ -60,7 +70,13 @@ npm run test:browser
 
 The layout sweep covers the 31 workspace routes at 320, 390, 768, 1024, 1280 and 1440 pixels. Regression checks cover 10 classic pages at eight widths, plus login and payment form submission. The journey suite exercises connected records, saved views, exports and cross-tab refresh at 390 and 1440 pixels in each engine. The theme tests check first paint setup, mobile menu fit, cross-tab changes, draft preservation, system changes and reset in both browsers.
 
-With the optional CDN libraries available, run `npm run test:charts` to check the nine chart pages in both browsers. It checks the live sales chart palette and quarter selection, Chart.js colors and analytics tile sizing.
+Run `npm run test:polish` with the preview and demo CDNs reachable for the form, dropdown, dismissal, tab, product editor and cart journeys.
+
+With the optional CDN libraries available, run `npm run test:charts` to check the ten chart pages in both browsers. It checks the live sales chart palette and quarter selection, Chart.js colors and analytics tile sizing.
+
+## PDF sample
+
+The PDF viewer includes an accessible HTML preview and a one-page download. Run `node tools/build-sample.cjs` after editing the report markup in `nalika/pdf-viewer.html` or its layout in `nalika/report.css`. The script prints just the report using Chromium and the installed Playwright dependency.
 
 ## Recovery
 

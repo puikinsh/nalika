@@ -463,20 +463,15 @@
 </div>
 <div class="blog-details blog-sig-details">
 <div class="details-blog-dt blog-sig-details-dt d-flex flex-wrap gap-3 mb-3">
-<span><a href="#"><i aria-hidden="true" class="bi bi-person"></i> By A Mollik</a></span>
-<span><a href="#"><i aria-hidden="true" class="bi bi-heart-fill"></i> 20 Likes</a></span>
-<span><a href="#"><i aria-hidden="true" class="bi bi-chat"></i> 02 Comments</a></span>
+<span><i aria-hidden="true" class="bi bi-person"></i> By A Mollik</span>
+<span><i aria-hidden="true" class="bi bi-heart-fill"></i> 20 Likes</span>
+<span><i aria-hidden="true" class="bi bi-chat"></i> 3 comments</span>
 </div>
 <h1>Building a Modern Dashboard with Bootstrap 6</h1>
-<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                                                ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                                                ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-                                                mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto
-                                                beatae vitae dicta sunt explicabo.</p>
-<p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor
-                                                sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
-<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad im veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip</p>
+<p>A store manager opens the dashboard to answer a short list of questions. How many orders need attention? Is there enough stock? Which customers are still waiting for a reply?</p>
+<p>Start with the decisions that happen most often. Give each metric a clear time period. Add a link from the number to the matching records so the person reviewing the report can act on it.</p>
+<p>On smaller screens, keep a record’s name, status and next action together. Use the same height for fields and buttons. A short label should stay visible after someone starts typing.</p>
+<p>Open <a href="reports.html">Reports</a> and choose a date range. Follow an order count through to the underlying list, then compare the same view in both themes.</p>
 </div>
 </div>
 </div>
@@ -493,8 +488,8 @@
 <div class="user-comment d-flex">
 <img alt="Jonathan Doe" src="img/contact/1.svg"/>
 <div class="comment-details">
-<h3 class="h4">Jonathan Doe <small class="fg-2">15 July 2026</small> <span class="comment-replay">Reply</span></h3>
-<p>Shabby chic selfies pickled Tumblr letterpress iPhone. Wolf vegan retro selvage literally Wes Anderson ethical four loko. Meggings blog chambray tofu pour-over. Pour-over Tumblr keffiyeh, cornhole whatever cardigan Tonx lomo.</p>
+<h3 class="h4">Jonathan Doe <small class="fg-2">15 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
+<p>Keeping the filter when opening an order saves a lot of backtracking on a busy morning.</p>
 </div>
 </div>
 </div>
@@ -504,8 +499,8 @@
 <div class="user-comment admin-comment d-flex">
 <img alt="Jane Smith" src="img/contact/2.svg"/>
 <div class="comment-details">
-<h3 class="h4">Jane Smith <small class="fg-2">16 July 2026</small> <span class="comment-replay">Reply</span></h3>
-<p>Shabby chic selfies pickled Tumblr letterpress iPhone. Wolf vegan retro selvage literally Wes Anderson ethical four loko. Meggings blog chambray tofu pour-over. Pour-over Tumblr keffiyeh, cornhole whatever cardigan Tonx lomo.</p>
+<h3 class="h4">Jane Smith <small class="fg-2">16 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
+<p>The date comparison makes it much easier to tell whether a spike is unusual.</p>
 </div>
 </div>
 </div>
@@ -515,8 +510,8 @@
 <div class="user-comment user-coment2 d-flex">
 <img alt="Alex Morgan" src="img/contact/3.svg"/>
 <div class="comment-details">
-<h3 class="h4">Alex Morgan <small class="fg-2">18 July 2026</small> <span class="comment-replay">Reply</span></h3>
-<p>Shabby chic selfies pickled Tumblr letterpress iPhone. Wolf vegan retro selvage literally Wes Anderson ethical four loko. Meggings blog chambray tofu pour-over. Pour-over Tumblr keffiyeh, cornhole whatever cardigan Tonx lomo.</p>
+<h3 class="h4">Alex Morgan <small class="fg-2">18 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
+<p>I tried the smaller layout on a phone. Seeing the status beside each order is particularly useful.</p>
 </div>
 </div>
 </div>
@@ -531,7 +526,7 @@
 <div class="row">
 <div class="lg:col-12 md:col-12 sm:col-12 col-12">
 <div class="coment-area">
-<form action="#">
+<form data-demo-form method="post" autocomplete="off">
 <div class="row g-3">
 <div class="sm:col-6">
 <label class="form-label" for="comment-name">Name</label>
@@ -546,7 +541,8 @@
 <textarea id="comment-body" class="form-control" placeholder="Your message..." required="" rows="6"></textarea>
 </div>
 <div class="col-12">
-<button class="btn btn-nk-submit" type="submit">Send Comment</button>
+<button class="btn btn-nk-submit" type="submit" disabled>Send comment</button>
+<p role="status" data-result="Demo complete. Your comment was not posted."></p>
 </div>
 </div>
 </form>
@@ -582,5 +578,6 @@
 <!-- main JS
 		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/demo-form.js" defer></script></body>
 </html>

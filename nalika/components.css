@@ -394,3 +394,67 @@ html[data-bs-theme] .nalika-refresh :is(.btn.btn-solid.theme-primary, .btn-nk-pr
 .nalika-refresh main .nk-vertical-tabs > .nav { background: transparent; }
 .nalika-refresh main .nk-vertical-tabs .nav-link.active { background: var(--nk-raised); color: var(--nk-text); }
 .nalika-refresh .nk-inline-form select { padding-inline-start: .625rem; }
+
+.nalika-refresh .nk-divider::after { background: var(--nk-line); }
+.nalika-refresh .nk-widgets { margin-bottom: 1rem; }
+.nalika-refresh .nk-widgets .nk-shortcut { display: flex; flex-direction: column; gap: .75rem; }
+.nalika-refresh .nk-shortcut > p { font-size: .935rem; color: var(--nk-muted); margin: 0; line-height: 1.55; }
+.nalika-refresh .nk-shortcut a { margin-top: auto; justify-content: space-between; }
+.nalika-refresh .nk-widgets .nk-tone-tile {
+  background: color-mix(in srgb, var(--nk-metric-ink) 8%, var(--nk-surface));
+  border-color: color-mix(in srgb, var(--nk-metric-ink) 30%, var(--nk-line));
+}
+.nalika-refresh .nk-tone-tile .nk-metric-value { color: var(--nk-metric-ink); }
+.nalika-refresh .nk-widgets table { width: 100%; margin-top: .75rem; font-size: .855rem; }
+.nalika-refresh .nk-widgets :is(th,td) { padding: .5rem .125rem; border-top: 1px solid var(--nk-line); }
+.nalika-refresh .nk-widgets :is(th,td):last-child { text-align: end; color: var(--nk-muted); }
+.nalika-refresh .nk-widgets .nk-metric-title h2 { font-weight: 650; }
+.nalika-refresh .nk-widgets .nk-shortcut h2 { color: var(--nk-text); font-size: 1.08rem; }
+.nalika-refresh .nk-widgets .nk-metric-title h2 { margin: 0; }
+.nalika-refresh .nk-metrics .nk-metric-title > i { border-radius: var(--nk-inset-radius); }
+.nalika-refresh .nk-metrics .nk-metric-value { overflow-wrap: anywhere; }
+.nalika-refresh .nk-item-panel > * { min-width: 0; }
+
+.nk-catalog { margin: .5rem var(--nk-content-gutter) 1.5rem; }
+.nk-catalog header,.nk-catalog-tools,.nk-catalog-product { display: flex; align-items: center; gap: .75rem; }
+.nk-catalog header { justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.nalika-refresh .nk-catalog .nk-page-title { margin: 0; }
+.nk-catalog-body {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--nk-surface);
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-panel-radius);
+}
+.nk-catalog-tools { flex-wrap: wrap; color: var(--nk-muted); font-size: .9rem; }
+.nk-catalog-tools .form-control { flex: 1 1 13rem; min-width: 0; max-width: 23rem; }
+.nk-catalog-tools [hidden] { display: none; }
+.nk-catalog-tools:has(#catalog-message:not(:empty)) { margin-top: .75rem; }
+.nk-catalog table { width: 100%; margin-top: 1rem; font-size: .9rem; }
+.nk-catalog :is(th,td) { text-align: start; padding: .8rem .625rem; border-bottom: 1px solid var(--nk-line); white-space: nowrap; }
+.nk-catalog thead th { color: var(--nk-muted); font-size: .825rem; }
+.nk-catalog-product { min-width: 13rem; max-width: 21rem; white-space: normal; overflow-wrap: anywhere; }
+.nk-catalog-product small { display: block; color: var(--nk-muted); font-weight: 450; }
+.nk-catalog img { flex: none; display: block; border-radius: var(--nk-inset-radius); object-fit: cover; }
+.nk-catalog-tools label img { margin-bottom: .5rem; }
+.nk-catalog .pd-setting-ed { text-decoration: none; }
+.nk-stock { padding: .25rem .5rem; font-weight: 600; color: var(--nk-teal); background: color-mix(in srgb, currentColor 10%, transparent); border-radius: 2rem; }
+.nk-stock[data-status=Paused] { color: var(--nk-blue); }
+.nk-stock[data-status=Disabled] { color: var(--nk-muted); }
+@media (max-width: 767px) {
+  .nk-catalog .nk-catalog-tools > input { flex-basis: 100%; }
+  .nk-catalog table, .nk-catalog tbody { display: block; margin: 0; }
+  .nk-catalog thead { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nk-catalog tbody tr { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .75rem; padding-block: 1rem; border-bottom: 1px solid var(--nk-line); }
+  .nk-catalog :is(th,td) { padding: 0; border: 0; }
+  .nk-catalog tbody th { grid-column: 1 / -1; }
+  .nk-catalog tbody td:nth-child(2) { grid-row: 3; }
+  .nk-catalog tbody td:nth-child(3) { grid-row: 2; }
+  .nk-catalog tbody td:nth-child(4) { grid-area: 2 / 2; }
+  .nk-catalog tbody td:nth-child(3)::after { content: ' sold'; color: var(--nk-muted); }
+  .nk-catalog tbody td:nth-child(4)::before { content: 'Sales '; color: var(--nk-muted); }
+  .nk-catalog tbody td:nth-child(6)::before { content: 'Price '; color: var(--nk-muted); }
+  .nk-catalog tbody :is(td:nth-child(4),td:nth-child(5)) { text-align: end; }
+  .nk-catalog .nk-item-actions { justify-content: end; }
+}
+
+.nk-catalog fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }

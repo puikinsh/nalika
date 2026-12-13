@@ -36,3 +36,4 @@ form.addEventListener('submit', (event) => {
 });
 window.addEventListener('pageshow', update);
 update();
+form.querySelector('button[type=submit]').disabled = false;
