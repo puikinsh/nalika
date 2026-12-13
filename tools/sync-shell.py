@@ -13,13 +13,15 @@ HEADER = (ROOT / "shell-header.html").read_text().strip()
 PAGES = ROOT.parent / "nalika"
 
 def navigation(page):
+    if page == "projects.html":
+        page = "index-2.html"
     groups = []
     for group in GROUPS:
         links = []
         for title, target in group["pages"]:
             if not (PAGES / target).is_file():
                 raise ValueError(f"Unknown navigation route: {target}")
-            active = ' aria-current="page"' if target == ("index-2.html" if page == "projects.html" else page) else ""
+            active = ' aria-current="page"' if target == page else ""
             links.append(f'        <a href="{escape(target)}"{active}>{escape(title)}</a>')
         opened = " open" if any(target == page for _, target in group["pages"]) else ""
         groups.append(

@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.1.1" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.13" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.1.1</span>
+<span class="brand-version">Documentation v4.0.0-alpha.13</span>
 </div>
 </a>
 </div>
@@ -754,7 +754,8 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">A dark-design Bootstrap 6 Alpha 2 admin dashboard with 48 pages — dashboards, e-commerce, charts, forms, tables, mailbox, editors, calendar, kanban board, and more. Fully modernized with zero jQuery.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. This is the alpha.13 reconstruction.</p>
+<p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
 <div class="info-card">
 <div class="card-label">Template Info</div>
 <div class="meta-grid">
@@ -768,7 +769,7 @@
 </div>
 <div class="meta-item">
 <span class="label">HTML Pages</span>
-<span class="value">48</span>
+<span class="value">84</span>
 </div>
 <div class="meta-item">
 <span class="label">Build System</span>
@@ -807,11 +808,15 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li><a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip" download>Download Nalika 4.0.0-alpha.1.1</a> and extract the ZIP.</li>
-<li>From the extracted folder containing <code>index.html</code>, run <code>python3 -m http.server 8000 --bind 127.0.0.1</code> or use your usual static web server.</li>
-<li>Open <a href="../nalika/index.html">the dashboard</a> over HTTP. The local URL with the command above is <code>http://127.0.0.1:8000/nalika/</code>.</li>
+<li>Extract the <a href="https://github.com/puikinsh/nalika/archive/refs/heads/workspaces-alpha-13.zip">workspace branch ZIP</a> or check out <code>workspaces-alpha-13</code> from GitHub.</li>
+<li>In the source folder run <code>python3 tools/preview.py</code>.</li>
+<li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
-<p>The ZIP includes Bootstrap 6 Alpha 2, Bootstrap Icons and the HTML, CSS and JavaScript sources. Optional libraries for charts and editors load from a CDN. Serve the whole extracted folder so both the <code>nalika/</code> and <code>vendor/</code> paths resolve.</p>
+<p>Serve the whole project over HTTP with a JavaScript MIME type for <code>.mjs</code>. Bootstrap and the icon font are bundled. Some classic examples use CDN libraries.</p>
+<h2>Working with connected records</h2>
+<p>Use the header search to find a page or a record by ID. On Orders, Customers and Support, choose columns, filters and a sort order, then save the view. A customer profile brings invoices, support assignments and CRM follow-ups together.</p>
+<p>Reports use inclusive UTC dates. The previous period has the same length and ends one day before the selected period. Select a metric and then a period to inspect or export its records. Retention counts paid accounts active just before the start that remained active through the end. Order and ticket status reflect their current state.</p>
+<p>Changes are stored under <code>nalika.workspaces.v13.</code> in local storage. Clearing activity hides the log and preserves changes. <a href="../nalika/workspace-settings.html">Reset demo data</a> clears all workspace edits, views and preferences for this origin.</p>
 <p>Use Chrome or Edge 138+, Firefox 147+, or Safari 26+. See the <a href="https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/">Bootstrap 6 browser requirements</a>.</p>
 <p>The sign-in, checkout and mailbox show sample front-end workflows. Connect those screens to your own backend for real accounts, payments or messages.</p>
 <p>For theme colors, edit <code>nalika/shell.css</code>. For the shared navigation and toolbar, edit the files in <code>tools/</code> and run <code>python3 tools/sync-shell.py</code> to regenerate the affected pages.</p>
@@ -887,13 +892,48 @@
 <!-- ============================================================ -->
 <section class="doc-section" id="pages">
 <h1>Page Catalog</h1>
-<p class="lead">The 48 main pages are organized by category. The release also includes ten additional compatibility routes. Each page uses the shared sidebar layout except auth and error pages, which use a minimal full-screen layout.</p>
+<p class="lead">81 pages are listed in navigation. Three alternate URLs bring the total to 84 HTML routes. Authentication and error pages use a minimal layout.</p>
+<div class="page-category">
+<h3>Workspace pages and events</h3>
+<div class="page-grid">
+<a href="../nalika/workspace-home.html"><i aria-hidden="true" class="bi bi-speedometer2"></i> Workspace home</a>
+<a href="../nalika/action-inbox.html"><i aria-hidden="true" class="bi bi-speedometer2"></i> Action inbox</a>
+<a href="../nalika/activity-center.html"><i aria-hidden="true" class="bi bi-speedometer2"></i> Activity center</a>
+<a href="../nalika/reports.html"><i aria-hidden="true" class="bi bi-speedometer2"></i> Reports</a>
+<a href="../nalika/commerce.html"><i aria-hidden="true" class="bi bi-bag"></i> Commerce overview</a>
+<a href="../nalika/orders.html"><i aria-hidden="true" class="bi bi-bag"></i> Orders</a>
+<a href="../nalika/order-detail.html"><i aria-hidden="true" class="bi bi-bag"></i> Order details</a>
+<a href="../nalika/inventory.html"><i aria-hidden="true" class="bi bi-bag"></i> Inventory</a>
+<a href="../nalika/saas.html"><i aria-hidden="true" class="bi bi-wallet2"></i> SaaS overview</a>
+<a href="../nalika/customers.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Customers</a>
+<a href="../nalika/customer-profile.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Customer profile</a>
+<a href="../nalika/subscriptions.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Subscriptions</a>
+<a href="../nalika/invoices.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Invoices</a>
+<a href="../nalika/invoice.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Invoice details</a>
+<a href="../nalika/team.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Team</a>
+<a href="../nalika/workspace-settings.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Workspace settings</a>
+<a href="../nalika/crm.html"><i aria-hidden="true" class="bi bi-funnel"></i> CRM pipeline</a>
+<a href="../nalika/deals.html"><i aria-hidden="true" class="bi bi-funnel"></i> Deal details</a>
+<a href="../nalika/contacts.html"><i aria-hidden="true" class="bi bi-funnel"></i> Contacts</a>
+<a href="../nalika/follow-ups.html"><i aria-hidden="true" class="bi bi-funnel"></i> Follow-ups</a>
+<a href="../nalika/index-2.html"><i aria-hidden="true" class="bi bi-kanban"></i> Project workspace</a>
+<a href="../nalika/project-details.html"><i aria-hidden="true" class="bi bi-kanban"></i> Project details</a>
+<a href="../nalika/kanban-board.html"><i aria-hidden="true" class="bi bi-kanban"></i> Task board</a>
+<a href="../nalika/calendar.html"><i aria-hidden="true" class="bi bi-kanban"></i> Calendar</a>
+<a href="../nalika/task.html"><i aria-hidden="true" class="bi bi-kanban"></i> Task details</a>
+<a href="../nalika/support.html"><i aria-hidden="true" class="bi bi-headset"></i> Support desk</a>
+<a href="../nalika/ticket.html"><i aria-hidden="true" class="bi bi-headset"></i> Ticket details</a>
+<a href="../nalika/appearance.html"><i aria-hidden="true" class="bi bi-palette"></i> Appearance</a>
+<a href="../nalika/components.html"><i aria-hidden="true" class="bi bi-palette"></i> Component library</a>
+<a href="../nalika/starter.html"><i aria-hidden="true" class="bi bi-palette"></i> Starter page</a>
+<a href="../nalika/events.html"><i aria-hidden="true" class="bi bi-grid-3x3"></i> Events calendar</a>
+</div></div>
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-speedometer2"></i> Dashboards <span class="badge">3</span></h3>
 <div class="page-grid">
 <a href="../nalika/index.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Dashboard V.1</a>
 <a href="../nalika/index-1.html"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i> Dashboard V.2</a>
-<a href="../nalika/index-2.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> Dashboard V.3</a>
+<a href="../nalika/index-2.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> Project workspace</a>
 </div>
 <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Feature ApexCharts, Swiper carousel, counter animations, and sparkline mini-charts.</p>
 </div>
@@ -984,7 +1024,7 @@
 <a href="../nalika/pdf-viewer.html"><i aria-hidden="true" class="bi bi-filetype-pdf"></i> PDF Viewer</a>
 <a href="../nalika/widgets.html"><i aria-hidden="true" class="bi bi-grid-3x3-gap"></i> Widgets</a>
 </div>
-<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Calendar uses FullCalendar 6 with event modals, category filtering, and drag-and-drop. Kanban Board uses SortableJS for drag-and-drop task management.</p>
+<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">The project calendar shares due dates with the task board. The separate Events calendar showcases FullCalendar.</p>
 </div>
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-shield-lock"></i> Auth &amp; Error <span class="badge">6</span></h3>
@@ -1011,7 +1051,7 @@
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> nalika/</span>
 <ul>
 <li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-css fg-primary"></i> style.css <span class="count">— main theme stylesheet (dark theme + BS5 overrides)</span></li>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(48 pages)</span></li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(84 routes)</span></li>
 <li class="folder">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> css/ <span class="count">— component styles</span></span>
 <ul>
@@ -1267,8 +1307,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2>Page-Specific Scripts</h2>
 <p>Some pages include additional inline JavaScript for page-specific functionality:</p>
 <ul>
-<li><strong>calendar.html</strong> — enhanced FullCalendar with event modals, category filtering, event creation/deletion (~240 lines)</li>
-<li><strong>kanban-board.html</strong> — SortableJS initialization for drag-and-drop task columns</li>
+<li><strong>events.html</strong> — enhanced FullCalendar with event modals, category filtering, event creation/deletion (~240 lines)</li>
+
 <li><strong>advance-form-element.html</strong> — Tom Select, noUiSlider, Pickr initialization</li>
 <li><strong>data-table.html</strong> — Simple-DataTables initialization</li>
 <li><strong>code-editor.html</strong> — CodeMirror initialization</li>
@@ -1467,7 +1507,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr>
 <td class="plugin-name"><a href="https://sortablejs.github.io/Sortable/">SortableJS</a></td>
 <td>1.15.6</td>
-<td>Drag-and-drop for Kanban Board and Dual List Box</td>
+<td>Drag and drop for the dual list box</td>
 </tr>
 <tr>
 <td class="plugin-name"><a href="https://sweetalert2.github.io/">SweetAlert2</a></td>

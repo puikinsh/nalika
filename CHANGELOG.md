@@ -2,6 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.13] - Workspace rebuild, unreleased
+
+- Reconstruct 31 workspace routes with connected sample accounts, subscriptions, invoices, orders, stock, deals, projects and support.
+- Add saved table views, record search, action inbox, activity history, customer profile and comparison reports with filtered CSV files.
+- Keep the standalone events example at `events.html`. The project calendar and task board share tasks.
+- Add 25 component examples, appearance controls, starter page, local preview server and regression tests.
+- See [WORKSPACES.md](WORKSPACES.md) for reproduction steps and differences from the historical alpha.
+
 ## [4.0.0-alpha.1.1] - 2026-12-13
 
 - Keep demo login and credit card values out of URLs and requests. Clear sample fields after local confirmation.

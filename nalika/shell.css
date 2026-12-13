@@ -603,3 +603,6 @@ body.nalika-refresh {
 @media (max-width: 374px) {
   .nk-topbar-brand { display:none; }
 }
+
+/* A desktop margin transition must not push mobile controls outside the viewport. */
+.nalika-refresh.has-nk-shell .all-content-wrapper { transition: none; }

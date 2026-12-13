@@ -2,5 +2,13 @@
   "name": "nalika",
   "private": true,
   "version": "4.0.0-alpha.13",
-  "bootstrap": "6.0.0-alpha.2"
+  "bootstrap": "6.0.0-alpha.2",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "preview": "python3 tools/preview.py",
+    "test:browser": "node tests/layout.cjs && node tests/regression.cjs && node tests/journeys.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
 }

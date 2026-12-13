@@ -14,7 +14,7 @@ if (sidebar) {
     desktopToggle.setAttribute('aria-expanded', String(!isHidden));
   });
 
-  desktop.addEventListener('change', event => {
+  desktop.addEventListener('change', (event) => {
     if (event.matches && mobileNavigation.open) {
       Drawer.getOrCreateInstance(mobileNavigation).hide();
     }
@@ -24,7 +24,7 @@ if (sidebar) {
   const input = document.querySelector('#nk-page-query');
   const results = document.querySelector('#nk-search-results');
   const status = document.querySelector('#nk-search-status');
-  const pages = [...sidebar.querySelectorAll('.nk-navigation-links a')].map(link => ({
+  const pages = [...sidebar.querySelectorAll('.nk-navigation-links a')].map((link) => ({
     name: link.textContent,
     path: link.getAttribute('href'),
     group: link.closest('details').querySelector('summary span').textContent,
@@ -33,40 +33,56 @@ if (sidebar) {
   let records = [];
   function updateWorkspace() {
     const { data } = db.load();
-    const count = queue(data, db.read('flags', {})).filter(t => !t.later && !t.read).length;
+    const count = queue(data, db.read('flags', {})).filter((t) => !t.later && !t.read).length;
     const badge = document.querySelector('.nk-inbox-badge');
     badge.textContent = String(count);
     badge.hidden = !count;
     badge.parentElement.setAttribute('aria-label', 'Action inbox, ' + count + ' unread');
-    records = Object.keys(routes).filter(kind => kind !== 'team').flatMap(kind =>
-      data[kind].map(row => ({
-        name: [row.id, row.subject || row.name || data.customers.find(c => c.id === row.customer)?.name].filter(Boolean).join(' · '),
-        path: href(kind,row.id),
-        group: kind,
-      })));
+    records = Object.keys(routes)
+      .filter((kind) => kind !== 'team')
+      .flatMap((kind) =>
+        data[kind].map((row) => ({
+          name: [row.id, row.subject || row.name || data.customers.find((c) => c.id === row.customer)?.name]
+            .filter(Boolean)
+            .join(' · '),
+          path: href(kind, row.id),
+          group: kind,
+        })),
+      );
   }
   updateWorkspace();
-  document.addEventListener('workspace-change',updateWorkspace);
-  window.addEventListener('storage',e=>{ if(relevant(e)) updateWorkspace(); });
-  setInterval(updateWorkspace,60000);
-  const current = location.pathname.split('/').pop() + location.search;
-  const recent = () => db.read('recent',[]);
-  function remember(path) {
-    try { db.save('recent',[path,...recent().filter(p=>p!==path)].slice(0,5)); } catch {}
-  }
-  if(records.some(r=>r.path===current)) remember(current);
-  results.addEventListener('click',e=>{
-    const a=e.target.closest('a');
-    if(a) remember(a.getAttribute('href'));
+  document.addEventListener('workspace-change', updateWorkspace);
+  window.addEventListener('storage', (e) => {
+    if (relevant(e)) updateWorkspace();
   });
-  search.addEventListener('beforetoggle',e=>{if(e.newState==='open'){input.value='';renderResults();}});
+  setInterval(updateWorkspace, 60000);
+  const current = location.pathname.split('/').pop() + location.search;
+  const recent = () => db.read('recent', []);
+  function remember(path) {
+    try {
+      db.save('recent', [path, ...recent().filter((p) => p !== path)].slice(0, 5));
+    } catch {}
+  }
+  if (records.some((r) => r.path === current)) remember(current);
+  results.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a) remember(a.getAttribute('href'));
+  });
+  search.addEventListener('beforetoggle', (e) => {
+    if (e.newState === 'open') {
+      input.value = '';
+      renderResults();
+    }
+  });
   function renderResults() {
     const query = input.value.toLocaleLowerCase().trim();
-    const all = [...pages,...records];
-    const recents = recent().map(path=>all.find(p=>p.path===path)).filter(Boolean);
+    const all = [...pages, ...records];
+    const recents = recent()
+      .map((path) => all.find((p) => p.path === path))
+      .filter(Boolean);
     const matches = query
-      ? all.filter(page => `${page.name} ${page.group} ${page.path}`.toLocaleLowerCase().includes(query))
-      : [...new Set([...recents,...pages])].slice(0, 6);
+      ? all.filter((page) => `${page.name} ${page.group} ${page.path}`.toLocaleLowerCase().includes(query))
+      : [...new Set([...recents, ...pages])].slice(0, 6);
 
     results.replaceChildren();
     status.textContent = `${matches.length} matching ${matches.length === 1 ? 'result' : 'results'}`;
@@ -90,21 +106,26 @@ if (sidebar) {
     }
   }
 
-  search.addEventListener('keydown', event => {
+  search.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     event.preventDefault();
     Dialog.getOrCreateInstance(search).hide();
   });
   input.addEventListener('input', renderResults);
-  input.addEventListener('keydown', event => {
+  input.addEventListener('keydown', (event) => {
     const first = results.querySelector('a');
     if (!first || event.key !== 'ArrowDown') return;
     event.preventDefault();
     first.focus();
   });
 
-  document.addEventListener('keydown', event => {
-    if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' || document.querySelector('dialog[open]')) return;
+  document.addEventListener('keydown', (event) => {
+    if (
+      !(event.metaKey || event.ctrlKey) ||
+      event.key.toLowerCase() !== 'k' ||
+      document.querySelector('dialog[open]')
+    )
+      return;
     event.preventDefault();
     Dialog.getOrCreateInstance(search).show(document.querySelector('.nk-search-trigger'));
   });

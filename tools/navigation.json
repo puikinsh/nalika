@@ -220,6 +220,10 @@
     "icon": "bi-grid-3x3",
     "pages": [
       [
+        "Events calendar",
+        "events.html"
+      ],
+      [
         "Activity Timeline",
         "activity-timeline.html"
       ],

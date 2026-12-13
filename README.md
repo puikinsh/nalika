@@ -2,9 +2,13 @@
 
 **Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-Nalika includes 48 ready-to-use pages covering dashboards, e-commerce, charts, forms, tables, mailbox, UI components, and authentication screens. The release includes ten additional compatibility routes and bundles Bootstrap locally. Optional widget libraries load from a CDN. A static file server is enough to run the template.
+## Workspace rebuild · 4.0.0-alpha.13
 
-## Live Preview
+This development branch reconstructs the interactive workspaces on top of the published 4.0.0-alpha.1.1 maintenance release. It includes 31 workspace routes and the original template examples. The earlier alpha.13 source was unavailable. The screens and sample records were rebuilt from saved previews and workflow descriptions.
+
+Run `python3 tools/preview.py`, then open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
+
+## Published demos · earlier versions
 
 [Open the alpha demo](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/) · [Download the alpha ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Read the alpha setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
@@ -114,7 +118,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 ### Dashboard & Data Visualization
 
-- **3 Dashboard Variants**: Main dashboard, analytics, and projects overview
+- **Connected dashboards** for commerce, subscriptions, sales, support, projects and reports
 - **ApexCharts**: Modern, interactive charts for dashboards
 - **Chart.js 4.5**: Additional chart types (bar, line, area, rounded, sparkline, mixed)
 - **FullCalendar 6**: Full-featured event calendar
@@ -143,24 +147,22 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 - **Simple-DataTables**: Sortable, searchable data tables (no jQuery)
 - **Cropper.js**: Image cropping and manipulation
-- **SortableJS**: Drag-and-drop for Kanban boards
+- **Task board** with drag and drop and keyboard-accessible status controls
 - **Dual List Box**: Transfer items between lists
 
-## Quick Start
-
-[Download the release ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) and extract it, or clone the branch for the latest source. Open a terminal in the folder containing `index.html` and start a static server.
+## Quick start
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+git clone --branch workspaces-alpha-13 https://github.com/puikinsh/nalika.git
+cd nalika
+python3 tools/preview.py
 ```
 
-Open [the dashboard](http://127.0.0.1:8000/nalika/) or [the guide](http://127.0.0.1:8000/documentation/) in your browser. Bootstrap and the icon font come with the download. Optional libraries for charts and editors load from a CDN.
+Open [the workspace](http://127.0.0.1:54110/nalika/workspace-home.html) or [the guide](http://127.0.0.1:54110/documentation/). Use fictional data only. This is a front-end demonstration. The new workspaces use the local modules, Bootstrap and Bootstrap Icons. Some classic examples use CDN libraries.
 
-The dashboards, sign-in, mailbox and checkout are front-end examples with sample data. Wire them to your own backend before using them with real accounts, messages or payments.
+## Published alpha.1.1 examples
 
-## Pages (48 main pages)
-
-All pages are available in the alpha demo. Click any page name to preview.
+The public links below open the earlier release. For the reconstructed screens use the [workspace guide](WORKSPACES.md).
 
 | Category | Pages |
 | --- | --- |
@@ -198,14 +200,16 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 | Cropper.js | 2.1.0 | Image cropping |
 | noUiSlider | 15.8.1 | Range sliders |
 | Pickr | 1.9.1 | Color picker |
-| SortableJS | 1.15.6 | Drag & drop (Kanban) |
+| SortableJS | 1.15.6 | Dual list box |
 | SweetAlert2 | 11.x | Notifications |
 
 ## Project Structure
 
 ```text
 nalika/
-  *.html              48 main pages and 10 compatibility routes
+  *.html              84 HTML routes, including three alternate URLs
+  workspace.css       Workspace layout and controls
+  js/workspace/       Business data, views and actions
   style.css           Main Nalika dark theme
   shell.css           Shared toolbar, sidebar, and mobile drawer
   refresh.css         Dashboard styles

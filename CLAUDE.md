@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Nalika is a Colorlib dark-design Bootstrap admin dashboard template (MIT license). It contains 48 main HTML pages and ten compatibility routes covering dashboards, e-commerce, forms, charts, tables, mailbox, auth pages, and error pages. Uses bundled Bootstrap 6 Alpha 2 and vanilla JavaScript.
+Nalika is a Colorlib dark-design Bootstrap admin dashboard template (MIT license). It contains 81 navigable pages and three alternate routes covering dashboards, e-commerce, forms, charts, tables, mailbox, auth pages, and error pages. Uses bundled Bootstrap 6 Alpha 2 and vanilla JavaScript.
 
 ## Repository Structure
 
 ```
 nalika/                    # All template files live here (not repo root)
-├── *.html (58 routes)      # Dashboard pages, forms, charts, UI components
+├── *.html (84 routes)      # Dashboard pages, forms, charts, UI components
 ├── css/                   # Theme CSS and feature styles
 ├── js/main.js             # Central vanilla JS init (~440 lines, modular)
 ├── js/                    # Page-specific JavaScript
