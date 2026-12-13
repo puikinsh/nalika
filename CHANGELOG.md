@@ -2,6 +2,12 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.1.1] - 2026-12-13
+
+- Keep demo login and credit card values out of URLs and requests. Clear sample fields after local confirmation.
+- Restore cart step navigation, match CSV exports to chart grouping and provide a sales table when charts are unavailable.
+- Simplify page navigation, fix mobile mailbox and catalog layouts, and correct statistics and accessibility labels.
+
 ## [4.0.0-alpha.1] - 2026-11-30
 
 - Add an experimental Bootstrap 6 Alpha 2 branch with local ES modules.
