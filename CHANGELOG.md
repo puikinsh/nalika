@@ -2,6 +2,10 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [3.0.1] - 2026-12-13
+
+- Keep demo login and credit card values out of URLs and requests. Clear sample fields after local confirmation.
+
 ## [3.0.0] - 2026-11-27
 
 - Bundle Bootstrap 5.3.9 locally and remove the unused Bootstrap 3 and Jasny scripts.
