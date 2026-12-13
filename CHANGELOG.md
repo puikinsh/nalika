@@ -2,6 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.14] - 2026-12-13
+
+- Switch between Light, Dark and System on all 84 pages. Dark remains the default. The preference follows navigation and syncs across tabs.
+- Preview the selected palette, table density and desktop sidebar in Appearance before saving.
+- Change chart colors without losing the selected period. Keep drafts and filters when changing modes.
+- Improve analytics tile sizing and sparkline layout at narrow widths.
+- Add theme and chart regression tests, direct demo links and updated setup instructions.
+
 ## [4.0.0-alpha.13] - 2026-12-13
 
 - Reconstruct 31 workspace routes with connected sample accounts, subscriptions, invoices, orders, stock, deals, projects and support.

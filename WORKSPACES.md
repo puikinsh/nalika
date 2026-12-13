@@ -1,10 +1,10 @@
-# Nalika 4.0.0-alpha.13 workspace rebuild
+# Nalika 4.0.0-alpha.14 workspaces
 
-The light theme branch builds on the published alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
+Alpha.14 adds Light, Dark and System to the published alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
-Extract the [light preview ZIP](https://github.com/puikinsh/nalika/archive/refs/heads/light-theme.zip) or clone the [light-theme branch](https://github.com/puikinsh/nalika/tree/light-theme). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+Extract the [alpha.14 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.14). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
 
 ## Try a workflow
 
@@ -64,4 +64,4 @@ With the optional CDN libraries available, run `npm run test:charts` to check th
 
 ## Recovery
 
-The release source is tagged `v4.0.0-alpha.13` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.13 https://github.com/puikinsh/nalika.git`.
+The release source is tagged `v4.0.0-alpha.14` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.14 https://github.com/puikinsh/nalika.git`.

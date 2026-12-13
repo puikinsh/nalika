@@ -2,17 +2,17 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Light theme preview
+## Nalika 4.0.0-alpha.14
 
-The `light-theme` branch adds Light, Dark and System across all 84 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
+Choose from Light, Dark and System across all 84 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
 
-Run `python3 tools/preview.py` from this checkout, then try the [light dashboard](http://127.0.0.1:54110/nalika/?theme=light), [light workspaces](http://127.0.0.1:54110/nalika/workspace-home.html?theme=light) or [dark dashboard](http://127.0.0.1:54110/nalika/?theme=dark). Each link saves its theme choice. The published alpha.13 demo and ZIP below predate this preview.
+[Light dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=light) · [Dark dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=dark) · [System mode](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=system) · [Appearance and layout](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/appearance.html)
 
 ![Nalika store overview in light mode with revenue, orders and product sales](screenshots/nalika-light.png)
 
-## Published Nalika 4.0.0-alpha.13
+## Connected workspaces
 
-[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.13](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.14](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
 This prerelease includes 31 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
@@ -163,7 +163,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 ## Quick start
 
 ```bash
-git clone --branch light-theme https://github.com/puikinsh/nalika.git
+git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
 cd nalika
 python3 tools/preview.py
 ```
