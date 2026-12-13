@@ -2,21 +2,23 @@
 
 **Nalika** is a dark admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Workspace rebuild · 4.0.0-alpha.13
+## Nalika 4.0.0-alpha.13
 
-This development branch reconstructs the interactive workspaces on top of the published 4.0.0-alpha.1.1 maintenance release. It includes 31 workspace routes and the original template examples. The earlier alpha.13 source was unavailable. The screens and sample records were rebuilt from saved previews and workflow descriptions.
+[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.13](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+
+This prerelease includes 31 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 Run `python3 tools/preview.py`, then open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 
-## Published demos · earlier versions
+## Published demos
 
-[Open the alpha demo](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/) · [Download the alpha ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Read the alpha setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+[Classic dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/) · [Projects](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html) · [Commerce](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/commerce.html) · [CRM](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/crm.html) · [Support](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/support.html) · [SaaS & Billing](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/saas.html) · [Components](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/components.html)
 
 ### Alpha screenshots
 
-![Nalika — Main Dashboard with charts, stats, and sidebar navigation](screenshots/nalika-dark-bootstrap-admin-panel.png)
+![Nalika — Workspace home with connected dashboards and action counts](screenshots/nalika-dark-bootstrap-admin-panel.png)
 
-![Nalika — Project Management dashboard with sprint tasks and activity feed](screenshots/nalika-dark-dashboard-template.png)
+![Nalika — Project workspace with team progress and upcoming tasks](screenshots/nalika-dark-dashboard-template.png)
 
 [Stable 5.3.9 demo](https://colorlib.com/polygon/nalika/) · [Stable ZIP](https://downloads.colorlib.com/theme/nalika.zip) · [Product page](https://nalika.colorlib.com/)
 
@@ -153,16 +155,16 @@ Level up your next project with a premium dashboard. The templates below from [D
 ## Quick start
 
 ```bash
-git clone --branch workspaces-alpha-13 https://github.com/puikinsh/nalika.git
+git clone --branch bootstrap-6-alpha-2 https://github.com/puikinsh/nalika.git
 cd nalika
 python3 tools/preview.py
 ```
 
 Open [the workspace](http://127.0.0.1:54110/nalika/workspace-home.html) or [the guide](http://127.0.0.1:54110/documentation/). Use fictional data only. This is a front-end demonstration. The new workspaces use the local modules, Bootstrap and Bootstrap Icons. Some classic examples use CDN libraries.
 
-## Published alpha.1.1 examples
+## Bootstrap 6 examples
 
-The public links below open the earlier release. For the reconstructed screens use the [workspace guide](WORKSPACES.md).
+These links open the live demo. See the [workspace guide](WORKSPACES.md) for connected workflows and tests.
 
 | Category | Pages |
 | --- | --- |

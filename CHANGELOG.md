@@ -2,7 +2,7 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.13] - Workspace rebuild, unreleased
+## [4.0.0-alpha.13] - 2026-12-13
 
 - Reconstruct 31 workspace routes with connected sample accounts, subscriptions, invoices, orders, stock, deals, projects and support.
 - Add saved table views, record search, action inbox, activity history, customer profile and comparison reports with filtered CSV files.

@@ -4,7 +4,7 @@ This branch reconstructs the missing workspaces using surviving dashboard screen
 
 ## Run locally
 
-Clone the [workspace branch](https://github.com/puikinsh/nalika/tree/workspaces-alpha-13). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+Download the [alpha.13 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) and extract it, or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.13). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
 
 ## Try a workflow
 
@@ -54,4 +54,4 @@ The layout sweep covers the 31 workspace routes at 320, 390, 768, 1024, 1280 and
 
 ## Recovery
 
-The source of record for this rebuild is the GitHub branch `workspaces-alpha-13`. The two published fixes remain on `master` and `bootstrap-6-alpha-2` with release tags `v3.0.1` and `v4.0.0-alpha.1.1`. Restore any of these with `git clone --branch <branch-or-tag> https://github.com/puikinsh/nalika.git` into a persistent project directory. Keep follow-on work in commits on a pushed branch. Check that `git rev-parse HEAD` matches the branch hash shown by `git ls-remote origin refs/heads/workspaces-alpha-13` after pushing.
+The release source is tagged `v4.0.0-alpha.13` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.13 https://github.com/puikinsh/nalika.git`.

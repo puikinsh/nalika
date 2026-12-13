@@ -35,9 +35,12 @@ if (sidebar) {
     const { data } = db.load();
     const count = queue(data, db.read('flags', {})).filter((t) => !t.later && !t.read).length;
     const badge = document.querySelector('.nk-inbox-badge');
-    badge.textContent = String(count);
-    badge.hidden = !count;
-    badge.parentElement.setAttribute('aria-label', 'Action inbox, ' + count + ' unread');
+    // An earlier cached page can load this script before its toolbar refreshes.
+    if (badge) {
+      badge.textContent = String(count);
+      badge.hidden = !count;
+      badge.parentElement.setAttribute('aria-label', 'Action inbox, ' + count + ' unread');
+    }
     records = Object.keys(routes)
       .filter((kind) => kind !== 'team')
       .flatMap((kind) =>
