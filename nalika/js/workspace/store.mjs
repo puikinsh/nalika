@@ -1,4 +1,4 @@
-import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.19';
+import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.20';
 
 import {
   seedAccess,
@@ -8,8 +8,9 @@ import {
   requireAccess,
   switchRole,
   assignees,
-} from './access-model.mjs';
+} from './access-model.mjs?v=4.0.0-alpha.20';
 
+import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.20';
 const prefix = 'nalika.workspaces.v13.';
 const readJSON = (value) => {
   try {
@@ -58,6 +59,17 @@ export function workspace(storage) {
     for (const key of changes()) {
       const evt = readJSON(storage.getItem(key));
       if (!evt || !Object.hasOwn(routes, evt.kind) || !evt.id || !evt.fields) continue;
+      if (evt.kind === 'returns') {
+        // Validate on replay as well. A duplicated receipt cannot restore units twice.
+        try {
+          applyReturn(data, evt.fields, evt.time, evt.actor);
+        } catch {
+          continue;
+        }
+        if (evt.time > read('cleared', 0))
+          activity.unshift({ kind: evt.kind, id: evt.id, title: evt.title, time: evt.time });
+        continue;
+      }
       const rows = data[evt.kind];
       const row = rows.find((r) => r.id === evt.id);
       if (row && evt.kind === 'tickets' && evt.fields.message) row.messages.push(evt.fields.message);
@@ -76,7 +88,7 @@ export function workspace(storage) {
   // Each successful write is a complete mutation. Independent changes in other
   // tabs never replace a serialized snapshot of the entire demo.
   function change(kind, id, fields, title, create = false, details = {}) {
-    if (!Object.hasOwn(routes, kind)) throw Error('Unknown collection');
+    if (kind === 'returns' || !Object.hasOwn(routes, kind)) throw Error('Unknown collection');
     const role = previewRole();
     const checkOwner =
       ['customers', 'tasks', 'deals', 'followups', 'tickets'].includes(kind) &&
@@ -91,12 +103,8 @@ export function workspace(storage) {
     )
       throw Error('This assignee is no longer active. Choose another teammate.');
     const time = Date.now();
-    // Preserve ordering when two team operations share a millisecond.
-    const sequence = details.revision
-      ? keys().filter((k) => k.startsWith(prefix + 'change.' + time + '.')).length
-      : 0;
-    const suffix = details.revision ? String(sequence).padStart(6, '0') + '.' : '';
-    save('change.' + time + '.' + suffix + crypto.randomUUID(), {
+    // Keep dependent changes in replay order even when they share a millisecond.
+    save(eventKey(time), {
       ...details,
       kind,
       id,
@@ -106,12 +114,40 @@ export function workspace(storage) {
       create,
     });
   }
+  function eventKey(time) {
+    const base = 'change.' + time + '.';
+    const sequence = keys().filter((k) => k.startsWith(prefix + base)).length;
+    return base + String(sequence).padStart(6, '0') + '.' + crypto.randomUUID();
+  }
+  function postReturn(command) {
+    const role = previewRole(),
+      { data } = load();
+    if (!allowed(role, command.op, data))
+      throw Error('This return action is unavailable in the ' + role + ' preview.');
+    if (command.op === 'receive' && command.stock !== undefined) {
+      const row = data.returns.find((r) => r.id === command.id);
+      if (row && data.inventory.find((item) => item.id === row.sku)?.stock !== command.stock)
+        throw Error('Stock changed. Close the dialog and check the new available quantity.');
+    }
+    const time = Date.now();
+    const row = applyReturn(data, command, time, role);
+    // One storage write represents the entire transition, including its stock or credit effect.
+    save(eventKey(time), {
+      kind: 'returns',
+      id: row.id,
+      time,
+      actor: role,
+      fields: command,
+      title: row.steps.at(-1).title + ' · ' + row.id,
+    });
+    return row;
+  }
   function reset() {
     requireAccess(previewRole(), 'admin');
     for (const k of keys()) storage.removeItem(k);
     switchRole('Admin');
   }
-  return { load, change, read, save, reset };
+  return { load, change, read, save, reset, postReturn };
 }
 let storage;
 try {

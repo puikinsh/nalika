@@ -2,9 +2,17 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.19 preview
+## Nalika 4.0.0-alpha.20 preview
 
-Run `npm run preview:access` with Node.js 22+ and open [Team & access](http://127.0.0.1:54110/nalika/team.html). Review a member, create a sample invitation and simulate acceptance. Assign a ticket to the new teammate. Use **Preview as** to compare Support and Billing on the same [customer profile](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207).
+Run `npm run preview:returns` with Node.js 22+ and open [ticket TKT-706](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-706). Slate Logistics wants to return one of two desk lights. Choose **Start return**, keep one unit and select **Create return**. Receive the light, restock it and issue a $78 account credit. Follow the links to the order, inventory and customer timeline. All changes stay in this browser. No refund or email is sent.
+
+[Returns & credits](http://127.0.0.1:54110/nalika/returns.html) · [Exceptions](http://127.0.0.1:54110/nalika/returns.html?exceptions=1) · [Returns report](http://127.0.0.1:54110/nalika/reports.html?report=returns&metric=issued) · [Walkthrough and tests](WORKSPACES.md#returns-and-credits)
+
+![Nalika returns with pending receipts, account credits and exceptions](screenshots/nalika-returns.png)
+
+### Team and access
+
+On the same server, open [Team & access](http://127.0.0.1:54110/nalika/team.html). Review a member, create a sample invitation and simulate acceptance. Assign a ticket to the new teammate. Use **Preview as** to compare Support and Billing on the same [customer profile](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207).
 
 [Invitations](http://127.0.0.1:54110/nalika/team.html?tab=invitations) · [Permissions](http://127.0.0.1:54110/nalika/team.html?tab=roles) · [Sessions](http://127.0.0.1:54110/nalika/team.html?tab=sessions) · [Change history](http://127.0.0.1:54110/nalika/team.html?tab=history) · [Guide](WORKSPACES.md#team-and-access)
 
@@ -38,7 +46,7 @@ The [component guide](WORKSPACES.md#shared-controls-and-classic-commerce) covers
 
 ## Light, dark and system themes
 
-Choose from Light, Dark and System across all 85 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
+Choose from Light, Dark and System across all 86 preview pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
 
 [Light dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=light) · [Dark dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=dark) · [System mode](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=system) · [Appearance and layout](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/appearance.html)
 
@@ -48,7 +56,7 @@ Choose from Light, Dark and System across all 85 pages. Dark is the default. Cho
 
 [Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
-This prerelease includes 31 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
+The alpha.20 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 
@@ -247,7 +255,7 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 
 ```text
 nalika/
-  *.html              85 HTML routes, including three alternate URLs
+  *.html              86 HTML routes, including three alternate URLs
   workspace.css       Workspace layout and controls
   js/workspace/       Business data, views and actions
   kit/                Layout builder, ZIP export and standalone recipes

@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.19" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.20" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.19</span>
+<span class="brand-version">Documentation v4.0.0-alpha.20</span>
 </div>
 </a>
 </div>
@@ -702,6 +702,7 @@
                 </a>
 </div>
 <div class="nav-item">
+<a class="nav-link" data-section="returns" href="#returns"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
 <a class="nav-link" data-section="access" href="#access"><i aria-hidden="true" class="bi bi-people"></i> Team &amp; access</a>
 </div>
 <div class="nav-item">
@@ -766,7 +767,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.19 supports Light, Dark and System across all 85 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.20 supports Light, Dark and System across all 86 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -783,7 +784,7 @@
 </div>
 <div class="meta-item">
 <span class="label">HTML Pages</span>
-<span class="value">85</span>
+<span class="value">86</span>
 </div>
 <div class="meta-item">
 <span class="label">Build System</span>
@@ -822,7 +823,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.19 preview, use the <code>team-access-alpha-19</code> source branch.</li>
+<li>For the alpha.20 preview, use the <code>returns-alpha-20</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -878,6 +879,21 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="returns">
+<h1>Returns &amp; credits</h1>
+<p class="lead">Slate Logistics ordered two desk lights and needs only one. Follow one light back to inventory and verify the $78 account credit.</p>
+<h2>Start with a support request</h2>
+<ol>
+<li>Open <a href="../nalika/ticket.html?id=TKT-706">ticket TKT-706</a>. Check the two units on <a href="../nalika/order-detail.html?id=ORD-4183">order ORD-4183</a>. Choose <strong>Start return</strong>, keep one unit and select <strong>Create return</strong>.</li>
+<li>Choose <strong>Receive items</strong>. Restock the unopened light. In a fresh demo, <a href="../nalika/inventory.html?id=SKU-108">SKU-108</a> goes from 38 to 39. Use <strong>Write off</strong> for an unsellable item. This keeps stock unchanged.</li>
+<li>Select <strong>Issue credit</strong> and confirm $78. Check the <a href="../nalika/customer-profile.html?id=CUS-207#customer-credits">customer balance and timeline</a> and the <a href="../nalika/activity-center.html?scope=returns">activity links</a>. Resolve the ticket separately after reviewing the outcome.</li>
+<li>Search <a href="../nalika/returns.html">Returns &amp; credits</a> for <code>RET-4183-1</code> and export the CSV. Look for one restocked unit and $78 in Credited USD. One unit remains eligible on the order.</li>
+</ol>
+<h2>Review exceptions and reconcile totals</h2>
+<p>Start from a fulfilled order or the queue to create a linked ticket or choose an open ticket for that customer. Decline an unreceived request to release its units. Flag a case to pause receiving and crediting. <a href="../nalika/returns.html?exceptions=1">Exceptions</a> also lists requests awaiting receipt for seven days and credits waiting two days.</p>
+<p>The <a href="../nalika/reports.html?report=returns&amp;metric=issued">Returns report</a> uses request dates for cases, receipt dates for inventory and issue dates for credits. Select a metric and period before exporting. Sum the matching column. A case may span several periods.</p>
+<p>In <a href="../nalika/team.html?tab=roles">Permissions</a>, try Support for requests, Member for inventory and Billing for credits. Admin can complete every step. Changes stay in your browser. No payment, email or invoice change occurs. The classic cart and 10,000-order example have separate data.</p>
+</section>
 <section class="doc-section" id="access">
 <h1>Team &amp; access</h1>
 <p class="lead">Try the full journey from a sample invitation to a first ticket assignment. Changes stay in your browser.</p>
@@ -949,7 +965,7 @@
 </section>
 <section class="doc-section" id="pages">
 <h1>Page Catalog</h1>
-<p class="lead">82 pages are listed in navigation. Three alternate URLs bring the total to 85 HTML routes. Authentication and error pages use a minimal layout.</p>
+<p class="lead">83 pages are listed in navigation. Three alternate URLs bring the total to 86 HTML routes. Authentication and error pages use a minimal layout.</p>
 <div class="page-category">
 <h3>Workspace pages and events</h3>
 <div class="page-grid">
@@ -960,6 +976,7 @@
 <a href="../nalika/commerce.html"><i aria-hidden="true" class="bi bi-bag"></i> Commerce overview</a>
 <a href="../nalika/orders.html"><i aria-hidden="true" class="bi bi-bag"></i> Orders</a>
 <a href="../nalika/order-detail.html"><i aria-hidden="true" class="bi bi-bag"></i> Order details</a>
+<a href="../nalika/returns.html"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
 <a href="../nalika/inventory.html"><i aria-hidden="true" class="bi bi-bag"></i> Inventory</a>
 <a href="../nalika/saas.html"><i aria-hidden="true" class="bi bi-wallet2"></i> SaaS overview</a>
 <a href="../nalika/customers.html"><i aria-hidden="true" class="bi bi-wallet2"></i> Customers</a>
@@ -1121,7 +1138,7 @@
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> nalika/</span>
 <ul>
 <li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-css fg-primary"></i> style.css <span class="count">— classic component styles</span></li>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(85 routes)</span></li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(86 routes)</span></li>
 <li class="folder">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> css/ <span class="count">— component styles</span></span>
 <ul>

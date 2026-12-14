@@ -1,13 +1,15 @@
-import { day } from './model.mjs?v=4.0.0-alpha.19';
+import { day } from './model.mjs?v=4.0.0-alpha.20';
 
 export const reports = {
   fulfillment: ['Orders placed', 'Ready to ship', 'Fulfilled', 'Cancelled'],
   revenue: ['Invoiced', 'Paid', 'Retention', 'Churned'],
+  returns: ['Returns requested', 'Units restocked', 'Units written off', 'Credits issued'],
   support: ['Opened', 'Unresolved', 'Urgent', 'Resolved'],
 };
 const ids = {
   fulfillment: ['orders', 'ready', 'fulfilled', 'cancelled'],
   revenue: ['invoiced', 'paid', 'retention', 'churned'],
+  returns: ['requested', 'restocked', 'writtenOff', 'issued'],
   support: ['opened', 'unresolved', 'urgent', 'resolved'],
 };
 export const validDate = (s) =>
@@ -60,6 +62,37 @@ export function analyze(data, report, range) {
         data.customers,
         (c) => !c.trial && within(c.end),
         'Paid accounts with an end date in this period.',
+      ),
+    ];
+  } else if (report === 'returns') {
+    const rows = data.returns || [];
+    const total = (key, date, text) => {
+      const matches = rows.filter((r) => r[key] > 0 && within(r[date]));
+      return metric(
+        'returns',
+        matches,
+        text,
+        key === 'issued' ? 'money' : 'units',
+        matches.reduce((n, r) => n + r[key], 0),
+      );
+    };
+    series = [
+      filtered(
+        'returns',
+        rows,
+        (r) => within(r.opened),
+        'Cases opened in this period, including later declines.',
+      ),
+      total('restocked', 'received', 'Resalable units received and added to stock during this period.'),
+      total(
+        'writtenOff',
+        'received',
+        'Units received without adding to available inventory during this period.',
+      ),
+      total(
+        'issued',
+        'credited',
+        'Account credits dated in this period. These do not change subscription invoices.',
       ),
     ];
   } else if (report === 'support') {

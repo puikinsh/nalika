@@ -5,7 +5,7 @@ import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sampleOrders, sampleSource } from '../nalika/js/workspace/grid-model.mjs';
 
-import { can, roles } from '../nalika/js/workspace/access-model.mjs';
+import { can, roles } from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.20';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.argv[2] || 54110);
@@ -99,5 +99,5 @@ createServer(async (req, res) => {
     send(400, e.message.startsWith('This review expired') ? e.message : 'Invalid demo request.');
   }
 }).listen(port, '127.0.0.1', () =>
-  console.log(origin + '/nalika/team.html', origin + '/nalika/orders.html?source=demo'),
+  console.log(origin + '/nalika/returns.html', origin + '/nalika/team.html', origin + '/nalika/orders.html?source=demo'),
 );

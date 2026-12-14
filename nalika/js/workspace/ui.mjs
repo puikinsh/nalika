@@ -1,5 +1,5 @@
-import { db } from './store.mjs?v=4.0.0-alpha.19';
-import { day, href } from './model.mjs?v=4.0.0-alpha.19';
+import { db } from './store.mjs?v=4.0.0-alpha.20';
+import { day, href } from './model.mjs?v=4.0.0-alpha.20';
 
 export const page = document.body.dataset.workspace;
 export const main = document.querySelector('#main-content');

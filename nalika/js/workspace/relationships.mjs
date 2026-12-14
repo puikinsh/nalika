@@ -1,4 +1,4 @@
-import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.19';
+import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.20';
 import {
   data,
   q,
@@ -31,11 +31,12 @@ import {
   customer,
   options,
   filtered,
-} from './ui.mjs?v=4.0.0-alpha.19';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.19';
-import { table } from './tables.mjs?v=4.0.0-alpha.19';
+} from './ui.mjs?v=4.0.0-alpha.20';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.20';
+import { table } from './tables.mjs?v=4.0.0-alpha.20';
 
-import { assignees } from './access-model.mjs';
+import { assignees } from './access-model.mjs?v=4.0.0-alpha.20';
+import { ticketOrders, customerCredits } from './returns.mjs?v=4.0.0-alpha.20';
 function owners(current, allowUnassigned = false) {
   const active = assignees(data);
   if (allowUnassigned) active.unshift('Unassigned');
@@ -76,6 +77,7 @@ export function profile() {
         'Account owner · ' + c.owner,
       ],
     ]) +
+    customerCredits(c) +
     grid([
       panel(
         'Billing',
@@ -180,6 +182,7 @@ export function support() {
       'Support desk',
       'Triage tickets, manage assignments and follow customer conversations.',
       tools(
+        go('returns.html', 'Returns', 'arrow-return-left'),
         go('reports.html?report=support', 'Reports', 'bar-chart'),
         go('index-2.html', 'Project workspace', 'kanban'),
       ),
@@ -221,11 +224,12 @@ export function ticket() {
       t.id + ' · Opened ' + date(t.date),
       tools(go('support.html', 'Support desk', 'arrow-left'), profileLink(c)),
     ) +
+    ticketOrders(t) +
     grid(
       [
         panel(
           'Conversation',
-          `<article class="w-note"><strong>${esc(c.contact)}</strong><p>${esc(t.subject)}. Could you help us check this for ${esc(c.name)}?</p></article>` +
+          `<article class="w-note"><strong>${esc(c.contact)}</strong><p>${t.request ? esc(t.request) : esc(t.subject) + '. Could you help us check this for ' + esc(c.name) + '?'}</p></article>` +
             t.messages
               .map(
                 (m) =>

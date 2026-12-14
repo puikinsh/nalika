@@ -1,12 +1,39 @@
-# Nalika 4.0.0-alpha.19 preview
+# Nalika 4.0.0-alpha.20 preview
 
-The `team-access-alpha-19` branch includes team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
+The `returns-alpha-20` branch includes product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
 Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Returns and credits
+
+The connected demo uses the workspace order book. The standalone 10,000-order table and classic cart have independent data. Start `npm run preview:returns` or use the static server above. Use a fresh browser profile for the opening numbers below.
+
+### Return a single desk light
+
+1. Open [ticket TKT-706](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-706). The linked [order ORD-4183](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4183) contains two desk lights for $156. Choose **Start return**, keep one unit and select **Create return**. The requested unit is reserved immediately. Available stock stays at 38.
+2. On the case, select **Receive items**. Choose **Restock** and confirm the projected change to 39. The [SKU-108 receipt](http://127.0.0.1:54110/nalika/inventory.html?id=SKU-108) now links back to the case. **Write off** records the quantity without adding units to sellable stock. Use separate cases for different dispositions.
+3. Choose **Issue credit** and confirm $78. The [customer timeline](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207#customer-credits) shows a single credit and the [Activity center](http://127.0.0.1:54110/nalika/activity-center.html?scope=returns) links each step back to the case. Use **Review ticket** to reply or resolve the ticket separately. A credit never sends money or email, changes an invoice or updates subscription revenue.
+4. Reload. The receipt and credit cannot be posted a second time. The order has one eligible unit left. Search for `RET-4183-1` in [Returns & credits](http://127.0.0.1:54110/nalika/returns.html) and export the result. Check that Restocked is 1, Written off is 0 and Credited USD is 78. The full requested value of an open or declined case is separate from the amount credited.
+
+### Cases, exceptions and permissions
+
+Start from an unresolved ticket, a fulfilled order or **New return**. Choose an eligible order and an open ticket for the same customer or let the demo create a linked ticket. An existing order link must match. Declining a request before receipt releases the units. Open, received and credited returns all count against the remaining quantity.
+
+[Exceptions](http://127.0.0.1:54110/nalika/returns.html?exceptions=1) includes flagged cases, requests still awaiting receipt after seven days and unissued credits two days after receipt. A manual flag pauses receiving and crediting. Clearing it restores the next action. An overdue case stays visible until its stage changes. The shortcut on [Store overview](http://127.0.0.1:54110/nalika/index.html) shows the current count.
+
+By default, Support opens or declines requests, Member records inventory decisions and Billing posts account credits. Each can flag or clear issues. The roles follow the configurable ticket, order and billing permissions. Admin can complete every step. Viewer can inspect and export. These are simulated permissions on local example data.
+
+### Implementation and recovery
+
+`return-model.mjs` validates each transition, calculates available units and applies the stock or credit effect. `store.mjs` saves a single event per action. Case IDs are derived from the order and next case number. Each later step checks the expected case revision, including when a second tab submits an old dialog. The browser uses Web Locks where available. Loading the demo replays accepted events and skips duplicates. `returns.mjs` renders the related panels, queue, case, dialogs and CSV. The presentation rules are in `nalika/returns.css`.
+
+The credit balance is the sum of issued demo credits. There is no redemption or payment integration. A deployed store would need a server-side transaction, access checks and persistent idempotency keys. [Reset demo data](http://127.0.0.1:54110/nalika/workspace-settings.html) restores the initial orders, receipts and credits along with the other workspace samples.
+
+Run `npm test` and, with the preview open, `npm run test:returns`. Set `BASE` to the server's `/nalika/` URL for a custom port. The browser suite tests both entry points, stale tabs, storage failure, issue handling, partial quantities, inventory decisions, profile links, permissions and both report periods in Chromium and WebKit.
 
 ## Team and access
 
@@ -25,9 +52,9 @@ Start `npm run preview:access` and open [Team & access](http://127.0.0.1:54110/n
 | Role | Editable workspace records |
 | --- | --- |
 | Admin | All connected records, roles, membership and workspace reset |
-| Support | Ticket details, assignment and replies |
-| Billing | Invoices, plans and seats |
-| Member | Customer ownership, sales, follow-ups, orders, stock and tasks |
+| Support | Ticket details, assignment, replies and return requests |
+| Billing | Invoices, plans, seats and return credits |
+| Member | Customer ownership, sales, follow-ups, orders, stock, return receipts and tasks |
 | Viewer | Read-only records, filters and exports |
 
 All roles except Viewer can end other sample sessions. Personal preferences, saved filters and inbox flags are local UI controls. Try [a customer with support and billing records](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207) in Support, Billing and Viewer modes. The preview affects individual record actions and bulk operations. Standalone examples such as the layout builder use independent data.
@@ -129,13 +156,14 @@ When adding a form, connect each label to the active field and check the rendere
 | [Inbox](http://127.0.0.1:54110/nalika/action-inbox.html) | Review unassigned urgent support, overdue CRM tasks and low stock. Mark an item read or snooze it for one hour. Correcting its underlying record removes the alert. |
 | [Activity](http://127.0.0.1:54110/nalika/activity-center.html) | Filter local changes by scope or follow a record link. Clearing activity hides prior entries while keeping the edits. |
 | [Toolkit](http://127.0.0.1:54110/nalika/components.html) | Try five standalone recipes or copy markup from 25 workspace examples. Use the starter page as the shell. Interactive samples require the associated JavaScript. |
-| [Appearance](http://127.0.0.1:54110/nalika/appearance.html) | Choose Light, Dark or System for all 85 pages. Set table density and desktop sidebar preferences for the workspaces. |
+| [Appearance](http://127.0.0.1:54110/nalika/appearance.html) | Choose Light, Dark or System for all 86 pages. Set table density and desktop sidebar preferences for the workspaces. |
 
 ## Reports
 
-[Reports](http://127.0.0.1:54110/nalika/reports.html) shares inclusive UTC dates across three tabs. Choose a 7, 14, 30, 45 or 90 day preset or enter both dates. The previous window ends the day before the selected start and has the same length. Select a metric, then a period. The export uses that exact selection and has only a header when the selection is empty. Follow a row to its record or share the URL to preserve the selection. Sharing a URL does not transfer local edits.
+[Reports](http://127.0.0.1:54110/nalika/reports.html) shares inclusive UTC dates across four tabs. Choose a 7, 14, 30, 45 or 90 day preset or enter both dates. The previous window ends the day before the selected start and has the same length. Select a metric, then a period. The export uses that exact selection and has only a header when the selection is empty. Follow a row to its record or share the URL to preserve the selection. Sharing a URL does not transfer local edits.
 
-- Fulfillment uses order placement dates and present fulfillment status. Cancelled orders are included in placed counts and excluded from Commerce net sales.
+- [Returns](http://127.0.0.1:54110/nalika/reports.html?report=returns) counts cases by request date, units restocked or written off by receipt date and credits by issue date. The CSV includes all dates and amounts for each matching case. Sum the column for the selected metric. Commerce shows credits against orders placed in its selected period and channel, so later issues on older orders can appear in different periods.
+- Fulfillment uses order placement dates and present fulfillment status. Cancelled orders are included in placed counts and excluded from Commerce order sales.
 - Revenue uses invoice issue dates and current payment status. Paid shows the value of those invoices marked paid, regardless of payment date.
 - Retention divides retained paid accounts by the paid cohort active just before the first day. Start-day cancellations count as churn. Trials and accounts starting during the range are excluded from the cohort. The retention detail lists retained accounts. No cohort produces no percentage.
 - Support uses the opening date and current state. Urgent tickets can also be resolved. These categories overlap.
@@ -164,9 +192,10 @@ npm ci
 npx playwright install chromium webkit
 npm test
 npm run test:browser
+npm run test:returns
 ```
 
-The layout sweep covers the 31 workspace routes at 320, 390, 768, 1024, 1280 and 1440 pixels. Regression checks cover 10 classic pages at eight widths, plus login and payment form submission. The journey suite exercises connected records, saved views, exports and cross-tab refresh at 390 and 1440 pixels in each engine. The theme tests check first paint setup, mobile menu fit, cross-tab changes, draft preservation, system changes and reset in both browsers.
+The layout sweep covers the 32 workspace routes at 320, 390, 768, 1024, 1280 and 1440 pixels. Regression checks cover 10 classic pages at eight widths, plus login and payment form submission. The journey suite exercises connected records, saved views, exports and cross-tab refresh at 390 and 1440 pixels in each engine. The theme tests check first paint setup, mobile menu fit, cross-tab changes, draft preservation, system changes and reset in both browsers.
 
 Run `npm run test:polish` with the preview and demo CDNs reachable for the form, dropdown, dismissal, tab, product editor and cart journeys.
 

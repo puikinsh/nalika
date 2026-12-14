@@ -1,5 +1,5 @@
-import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.19';
-import { compare } from './reports.mjs';
+import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.20';
+import { compare } from './reports.mjs?v=4.0.0-alpha.20';
 import {
   data,
   q,
@@ -18,6 +18,7 @@ import {
   rangeSelect,
   select,
   dateField,
+  download,
   date,
   sum,
   money,
@@ -29,10 +30,11 @@ import {
   field,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.19';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.19';
-import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.19';
+} from './ui.mjs?v=4.0.0-alpha.20';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.20';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.20';
 
+import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.20';
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>
   value == null
@@ -76,8 +78,8 @@ export function reportPage() {
       button('export-report', 'Export CSV', 'download', '', 'w-primary'),
     ) +
     tools(
-      ...['Fulfillment', 'Revenue & retention', 'Support'].map((s, i) => {
-        const id = ['fulfillment', 'revenue', 'support'][i];
+      ...['Fulfillment', 'Revenue & retention', 'Support', 'Returns'].map((s, i) => {
+        const id = ['fulfillment', 'revenue', 'support', 'returns'][i];
         return go(reportUrl({ report: id, metric: '', period: 'current' }), s, '', report === id);
       }),
     ) +
@@ -98,6 +100,11 @@ export function reportPage() {
 }
 export function exportReport() {
   const { selected, period, ranges, report } = compare(data, q);
+  if (report === 'returns')
+    return download(
+      [report, selected.id, period, ranges[period].from, ranges[period].to].join('-'),
+      returnCsv(selected.rows),
+    );
   exportRows(
     selected.kind,
     selected.rows,
@@ -140,6 +147,10 @@ export function commerce() {
     sales = rows.filter((r) => r.status !== 'Cancelled');
   const total = sum(sales, 'total'),
     stock = data.inventory.filter((p) => p.stock < p.min);
+  const credits = sum(
+    data.credits.filter((c) => rows.some((o) => o.id === c.order)),
+    'amount',
+  );
   const points = Array.from({ length: range() }, (_, i) => {
     const d = day(1 - range() + i);
     return {
@@ -156,13 +167,14 @@ export function commerce() {
       'Track sales, fulfill orders and keep inventory moving.',
       tools(
         reportLink('fulfillment'),
+        go('returns.html', 'Returns', 'arrow-return-left'),
         go('inventory.html', 'Inventory', 'boxes'),
         button('export-orders', 'Export orders', 'download', '', 'w-primary'),
       ),
     ) +
     `<div class="w-panel w-filter">${rangeSelect()}${select('Channel', 'channel', [['', 'All channels'], ...channels], q.channel, 'data-query')}<small>${date(day(1 - range()))} – ${date(day())}</small></div>` +
     stats([
-      ['Net sales', currency(total), 'cash-stack', 'Excludes cancellations'],
+      ['Order sales', currency(total), 'cash-stack', 'Before credits · excludes cancellations'],
       ['Orders', rows.length, 'bag', 'All orders', 'orders.html'],
       [
         'Ready to ship',
@@ -191,12 +203,20 @@ export function commerce() {
       ],
       'w-wide',
     ) +
+    panel(
+      'Return credits',
+      `<p>${money(credits)} issued against these orders · ${money(total - credits)} after credits</p>`,
+      reportLink('returns'),
+    ) +
     panel('Recent orders', list(rows.slice(0, 6)), go('orders.html', 'All orders', 'arrow-right'))
   );
 }
 export const orders = () =>
-  heading('Orders', 'Track orders across sales channels.', go('commerce.html', 'Commerce', 'bag')) +
-  dataTable();
+  heading(
+    'Orders',
+    'Track orders across sales channels.',
+    go('returns.html', 'Returns', 'arrow-return-left') + go('commerce.html', 'Commerce', 'bag'),
+  ) + dataTable();
 export function orderPage() {
   const r = q.id ? record('orders', q.id) : data.orders[0];
   if (!r) return missing('orders', 'orders');
@@ -215,6 +235,7 @@ export function orderPage() {
         `<h3>${link(href('customers', c.id), c.name)}</h3><p>${esc(c.contact)} · ${esc(c.email)}</p>`,
       ),
     ]) +
+    orderReturns(r) +
     panel(
       'Fulfillment',
       ['Cancelled', 'Fulfilled'].includes(r.status)
@@ -248,7 +269,8 @@ export function inventory() {
           r.name,
           form(
             'stock',
-            field('Available units', 'stock', r.stock, 'number', 'min="0" max="99999" required') +
+            `<input type="hidden" name="before" value="${r.stock}">` +
+              field('Available units', 'stock', r.stock, 'number', 'min="0" max="99999" required') +
               field('Minimum stock', 'min', r.min, 'number', 'min="1" max="99999" required'),
             'Update stock',
             r.id,
@@ -257,6 +279,7 @@ export function inventory() {
           tag(r.id),
         )
       : '') +
+    (r ? inventoryReturns(r) : '') +
     panel(
       'Stock levels',
       table(
@@ -287,6 +310,7 @@ export function billing() {
       'Track subscriptions, revenue and account health in one workspace.',
       tools(
         reportLink('revenue'),
+        go('returns.html?status=Credit+due', 'Credits due', 'wallet2'),
         go('team.html', 'Workspace', 'gear'),
         go('customers.html', 'View customers', 'people', true),
       ),

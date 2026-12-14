@@ -1,6 +1,6 @@
-import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.19';
-import { db, relevant } from './store.mjs?v=4.0.0-alpha.19';
-import { periods } from './reports.mjs';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.20';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.20';
+import { periods } from './reports.mjs?v=4.0.0-alpha.20';
 import {
   page,
   data,
@@ -13,12 +13,12 @@ import {
   flash,
   record,
   esc,
-} from './ui.mjs?v=4.0.0-alpha.19';
-import * as insight from './insights.mjs?v=4.0.0-alpha.19';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.19';
-import * as home from './home.mjs?v=4.0.0-alpha.19';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.19';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.19';
+} from './ui.mjs?v=4.0.0-alpha.20';
+import * as insight from './insights.mjs?v=4.0.0-alpha.20';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.20';
+import * as home from './home.mjs?v=4.0.0-alpha.20';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.20';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.20';
 import {
   connectTable,
   restoreView,
@@ -26,12 +26,14 @@ import {
   tableAction,
   removeView,
   hideFields,
-} from './data-grid.mjs?v=4.0.0-alpha.19';
+} from './data-grid.mjs?v=4.0.0-alpha.20';
 
-import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.19';
-import { previewRole, switchRole, can, requireAccess } from './access-model.mjs';
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.20';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.20';
 
+import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.20';
 const screens = {
+  returns: returnsPage,
   'workspace-home': home.home,
   'action-inbox': home.actions,
   'activity-center': home.historyPage,
@@ -146,6 +148,7 @@ function action(name, id) {
     render();
     return;
   }
+  if (name.startsWith('rt-')) return returnAction(name.slice(3), id);
   if (name.startsWith('team-')) return teamAction(name.slice(5), id);
   if (writeScopes[name]) requireAccess(previewRole(), writeScopes[name], db.load().data);
   switch (name) {
@@ -236,6 +239,7 @@ function submit(f) {
       if (!v[key].trim()) throw Error('Enter a non-empty value.');
       v[key] = v[key].trim();
     }
+  if (type.startsWith('rt-')) return returnSubmit(type.slice(3), f, v, render);
   if (type.startsWith('team-')) return teamSubmit(type.slice(5), id, v, navigate);
   if (writeScopes[type]) requireAccess(previewRole(), writeScopes[type], db.load().data);
   switch (type) {
@@ -275,6 +279,8 @@ function submit(f) {
       break;
     }
     case 'stock':
+      if (db.load().data.inventory.find((row) => row.id === id)?.stock !== +v.before)
+        throw Error('Stock changed. Reload the item before adjusting it.');
       change('inventory', id, { stock: +v.stock, min: +v.min }, 'Adjusted stock');
       break;
     case 'plan':
@@ -369,17 +375,23 @@ addEventListener('popstate', () => {
   render();
 });
 let dirty = false,
-  teamStale = false;
+  staleDialog = false;
 document.addEventListener('input', (e) => {
   if (e.target.closest('[data-form]')) dirty = true;
+  if (
+    e.target.matches(
+      '[data-return-search],[data-return-lookup],[data-return-order],[data-return-ticket],[data-return-qty],[name=disposition]',
+    )
+  )
+    run(() => returnInput(e.target));
 });
 document.addEventListener('workspace-change', () => {
   dirty = false;
 });
 modal.addEventListener('close', () => {
   dirty = false;
-  if (teamStale && !modal.open) {
-    teamStale = false;
+  if (staleDialog && !modal.open) {
+    staleDialog = false;
     render();
   }
 });
@@ -390,7 +402,7 @@ addEventListener('storage', (e) => {
     if (e.newValue) return;
   }
   if (e.key?.endsWith('recent') || e.key?.endsWith('builder')) return;
-  if (page === 'team' && modal.open) teamStale = true;
+  if ((page === 'team' || modal.querySelector('[data-form^=rt-]')) && modal.open) staleDialog = true;
   if (page === 'reports') {
     const draft = values(main.querySelector('form'));
     render();

@@ -1,5 +1,5 @@
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.19';
-import { queue, href, routes } from './workspace/model.mjs?v=4.0.0-alpha.19';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.20';
+import { queue, href, routes } from './workspace/model.mjs?v=4.0.0-alpha.20';
 import { Dialog, Drawer } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 
 const sidebar = document.querySelector('#nk-desktop-sidebar');

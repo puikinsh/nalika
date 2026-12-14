@@ -1,3 +1,4 @@
+import { seedReturns } from './return-model.mjs?v=4.0.0-alpha.20';
 // All dates represent UTC calendar days. Values are whole US dollars.
 export const day = (offset = 0, date = new Date().toISOString().slice(0, 10)) =>
   new Date(Date.parse(date + 'T00:00:00Z') + offset * 86400000).toISOString().slice(0, 10);
@@ -210,7 +211,7 @@ export function fixtures(anchor) {
       status: steps[[0, 2, 1, 3, 2, 3, 3, 1, 2, 0, 1, 2][i * 4 + k]],
     })),
   );
-  return {
+  const data = {
     customers,
     orders,
     inventory,
@@ -227,10 +228,13 @@ export function fixtures(anchor) {
       status: 'Active',
     })),
   };
+  seedReturns(data, anchor);
+  return data;
 }
 
 export const routes = {
   orders: 'order-detail',
+  returns: 'returns',
   inventory: 'inventory',
   invoices: 'invoice',
   customers: 'customer-profile',

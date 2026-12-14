@@ -4,10 +4,10 @@ export const roles = ['Admin', 'Support', 'Billing', 'Member', 'Viewer'];
 export const editable = roles.slice(1, -1);
 export const capabilities = {
   browse: 'View records and export reports',
-  tickets: 'Assign, reply to and resolve tickets',
-  billing: 'Manage plans and invoice payments',
+  tickets: 'Manage tickets and open or decline returns',
+  billing: 'Manage plans, invoices and return credits',
   sales: 'Edit accounts, deals and follow-ups',
-  orders: 'Process orders and adjust stock',
+  orders: 'Process orders, receive returns and adjust stock',
   projects: 'Create and update tasks',
   sessions: 'Sign out other sample sessions',
   admin: 'Manage team, roles and workspace data',

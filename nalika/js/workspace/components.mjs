@@ -15,9 +15,9 @@ import {
   esc,
   show,
   form,
-} from './ui.mjs?v=4.0.0-alpha.19';
-import { table } from './tables.mjs?v=4.0.0-alpha.19';
-import { data } from './ui.mjs?v=4.0.0-alpha.19';
+} from './ui.mjs?v=4.0.0-alpha.20';
+import { table } from './tables.mjs?v=4.0.0-alpha.20';
+import { data } from './ui.mjs?v=4.0.0-alpha.20';
 
 function examples() {
   return [

@@ -54,6 +54,10 @@
         "order-detail.html"
       ],
       [
+        "Returns & credits",
+        "returns.html"
+      ],
+      [
         "Inventory",
         "inventory.html"
       ],

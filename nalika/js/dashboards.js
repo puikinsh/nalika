@@ -1,7 +1,8 @@
 import { dashboardChart } from './chart-theme.js';
-import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.19';
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.19';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.19';
+import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.20';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.20';
+import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.20';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.20';
 
 const byId = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
@@ -180,7 +181,9 @@ function sales() {
 }
 
 function storeLists() {
-  const { customers, orders } = db.load().data;
+  const { customers, orders, returns } = db.load().data;
+  const count = byId('return-count');
+  if (count) count.textContent = String(returns.filter(r => exception(r)).length);
   const body = byId('store-orders');
   body.replaceChildren();
   for (const order of orders.slice(0, 5)) {
@@ -255,7 +258,7 @@ if (byId('store-totals')) {
 }
 if (byId('analyticsAudienceChart')) monitoring();
 
-import {previewRole,can} from './workspace/access-model.mjs';
+import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.20';
 function projects() {
   let allowMoves=true;
   const tones = ['sky', 'iris', 'gold', 'mint'];

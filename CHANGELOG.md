@@ -2,7 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.19] - Unreleased
+## [4.0.0-alpha.20] - Unreleased
+
+- Added partial returns from support tickets and fulfilled orders with quantity checks, linked tickets, restock or write-off decisions and simulated account credits.
+- Added a searchable queue, case history and a Store overview shortcut for flagged or overdue cases. Ticket, order, inventory, customer and activity views link to the same case.
+- Added a Returns tab to Reports with equal-period comparisons and filtered CSVs. Credits appear separately from subscription invoices.
+- Connected role previews to return actions. Added tests for stale forms, duplicate requests and credits, failed writes, inventory decisions and report totals.
+
+## [4.0.0-alpha.19] - Preview
 
 - Added Team & access with searchable members, role changes, suspension, restoration and member history.
 - Added seven-day sample invitations, renewal, revocation and simulated acceptance. Existing invitations retain their creation dates.

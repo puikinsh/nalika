@@ -1,6 +1,6 @@
-import { gridColumns } from './grid-model.mjs?v=4.0.0-alpha.19';
-import { href, day } from './model.mjs?v=4.0.0-alpha.19';
-import { csv } from './reports.mjs';
+import { gridColumns } from './grid-model.mjs?v=4.0.0-alpha.20';
+import { href, day } from './model.mjs?v=4.0.0-alpha.20';
+import { csv } from './reports.mjs?v=4.0.0-alpha.20';
 import {
   data,
   q,
@@ -15,10 +15,11 @@ import {
   state,
   empty,
   download,
-} from './ui.mjs?v=4.0.0-alpha.19';
+} from './ui.mjs?v=4.0.0-alpha.20';
 
 const schemas = {
   ...gridColumns,
+  returns: ['id', 'order', 'customer', 'status', 'quantity', 'restocked', 'writtenOff', 'issued'],
   invoices: ['id', 'customer', 'date', 'due', 'plan', 'status', 'amount'],
   inventory: ['name', 'stock', 'min', 'price', 'status'],
   deals: ['name', 'customer', 'owner', 'stage', 'date', 'amount'],
@@ -27,6 +28,7 @@ const schemas = {
   team: ['name', 'role', 'status'],
 };
 const titles = {
+  returns: 'Return',
   customers: 'Customer',
   orders: 'Order',
   tickets: 'Ticket',
@@ -52,7 +54,7 @@ const label = (kind, key) =>
       ? dates[kind]
       : key === 'min'
         ? 'Minimum'
-        : key[0].toUpperCase() + key.slice(1);
+        : { writtenOff: 'Written off', issued: 'Credited' }[key] || key[0].toUpperCase() + key.slice(1);
 function value(kind, r, key) {
   if (key === 'customer') return customer(r.customer).name;
   if (key === 'project') return data.projects.find((p) => p.id === r.project).name;
@@ -75,8 +77,9 @@ function cell(kind, r, key) {
     );
   }
   if (key === 'customer') return customerLink(r.customer);
+  if (kind === 'returns' && key === 'order') return link(href('orders', r.order), r.order);
   if (['priority', 'stage', 'status'].includes(key)) return tag(val);
-  if (['price', 'total', 'amount'].includes(key)) return money(val);
+  if (['price', 'total', 'amount', 'issued'].includes(key)) return money(val);
   if (['date', 'start', 'end', 'due'].includes(key)) return date(val);
   return esc(val);
 }
