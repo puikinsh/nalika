@@ -184,6 +184,10 @@
     "icon": "bi-palette",
     "pages": [
       [
+        "Layout builder",
+        "layout-builder.html"
+      ],
+      [
         "Appearance",
         "appearance.html"
       ],

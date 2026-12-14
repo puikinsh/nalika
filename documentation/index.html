@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.16" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.17" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.16</span>
+<span class="brand-version">Documentation v4.0.0-alpha.17</span>
 </div>
 </a>
 </div>
@@ -700,6 +700,9 @@
 <a class="nav-link active" data-section="welcome" href="#welcome">
 <i aria-hidden="true" class="bi bi-house-door"></i> Welcome
                 </a>
+</div>
+<div class="nav-item">
+<a class="nav-link" data-section="builder" href="#builder"><i aria-hidden="true" class="bi bi-columns-gap"></i> Layout builder</a>
 </div>
 <div class="nav-item">
 <a class="nav-link" data-section="classic" href="#classic"><i aria-hidden="true" class="bi bi-speedometer2"></i> Classic dashboards</a>
@@ -757,7 +760,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.16 supports Light, Dark and System across all 84 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.17 supports Light, Dark and System across all 85 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -774,7 +777,7 @@
 </div>
 <div class="meta-item">
 <span class="label">HTML Pages</span>
-<span class="value">84</span>
+<span class="value">85</span>
 </div>
 <div class="meta-item">
 <span class="label">Build System</span>
@@ -813,7 +816,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>Extract the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">alpha.16 ZIP</a> or check out <code>v4.0.0-alpha.16</code> from GitHub.</li>
+<li>For the alpha.17 preview, use the <code>layout-builder-alpha-17</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -869,6 +872,23 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="builder">
+<h1>Layout builder</h1>
+<p class="lead">Design a small store dashboard and download the complete starter project. The builder runs in your browser.</p>
+<h2>Design a project</h2>
+<ol>
+<li>Start the preview with <code>python3 tools/preview.py</code>. Open <a href="../nalika/layout-builder.html">Layout builder</a>. Choose sidebar or horizontal navigation and adjust color mode, accent, corners, width and spacing. On phones use Customize.</li>
+<li>Preview Store overview, Orders and Settings. Try the navigation menu at phone width, filter an order or test the settings form. Edits to those sample records are temporary.</li>
+<li>Save JSON keeps a copy of the six design options. Import JSON restores an exported configuration. Reset restores the defaults. The editor theme in the outer toolbar is separate from the project theme.</li>
+<li>Choose Export project. Extract <code>nalika-starter.zip</code> and open <code>index.html</code>. The pages work offline. To customize them directly, edit <code>theme.css</code> and the HTML files. Manual CSS edits do not change <code>settings.json</code>.</li>
+</ol>
+<h2>Reuse an example</h2>
+<p>Open <a href="../nalika/components.html">Component library</a> and choose a filter bar, table, dialog, date range or chart. View code shows the complete HTML and sample records. For the table and filters, try the loading, empty and error states.</p>
+<p>Copy the HTML into the main element of the exported <code>starter.html</code>. Keep the bundled stylesheets, the <code>kit</code> body class and <code>kit.js</code>. Each example has its own scope. Dynamically inserted blocks can be initialized with <code>NalikaKit.mount(container)</code> on their parent.</p>
+<p>All five fragments are also in the ZIP under <code>recipes/</code>. The included readme covers keyboard interaction and events. The 25 workspace examples underneath the gallery use the full Nalika application.</p>
+<h2>Test changes</h2>
+<p>Install the locked development dependencies with <code>npm ci</code>, then run <code>npx playwright install chromium webkit</code>. With the preview running, use <code>npm run test:builder</code> to exercise the browser export, offline pages, multiple instances and keyboard controls.</p>
+</section>
 <section class="doc-section" id="classic">
 <h1>Classic dashboards</h1>
 <p class="lead">Try the refreshed dashboards with the included sample records. Start the local server with <code>python3 tools/preview.py</code> from the extracted folder.</p>
@@ -891,7 +911,7 @@
 </section>
 <section class="doc-section" id="pages">
 <h1>Page Catalog</h1>
-<p class="lead">81 pages are listed in navigation. Three alternate URLs bring the total to 84 HTML routes. Authentication and error pages use a minimal layout.</p>
+<p class="lead">82 pages are listed in navigation. Three alternate URLs bring the total to 85 HTML routes. Authentication and error pages use a minimal layout.</p>
 <div class="page-category">
 <h3>Workspace pages and events</h3>
 <div class="page-grid">
@@ -922,6 +942,7 @@
 <a href="../nalika/task.html"><i aria-hidden="true" class="bi bi-kanban"></i> Task details</a>
 <a href="../nalika/support.html"><i aria-hidden="true" class="bi bi-headset"></i> Support desk</a>
 <a href="../nalika/ticket.html"><i aria-hidden="true" class="bi bi-headset"></i> Ticket details</a>
+<a href="../nalika/layout-builder.html"><i aria-hidden="true" class="bi bi-columns-gap"></i> Layout builder</a>
 <a href="../nalika/appearance.html"><i aria-hidden="true" class="bi bi-palette"></i> Appearance</a>
 <a href="../nalika/components.html"><i aria-hidden="true" class="bi bi-palette"></i> Component library</a>
 <a href="../nalika/starter.html"><i aria-hidden="true" class="bi bi-palette"></i> Starter page</a>
@@ -1062,7 +1083,7 @@
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> nalika/</span>
 <ul>
 <li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-css fg-primary"></i> style.css <span class="count">— classic component styles</span></li>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(84 routes)</span></li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-html fg-danger"></i> *.html <span class="count">(85 routes)</span></li>
 <li class="folder">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> css/ <span class="count">— component styles</span></span>
 <ul>

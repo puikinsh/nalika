@@ -90,9 +90,10 @@ export function components() {
   return (
     heading(
       'Component library',
-      '25 live examples. Inspect the markup and copy it into the starter page.',
-      go('starter.html', 'Starter page', 'file-code'),
+      'Five standalone recipes and 25 examples for the connected workspace.',
+      tools(go('starter.html', 'Starter page', 'file-code'), go('layout-builder.html', 'Layout builder', 'columns-gap', true)),
     ) +
+    '<div id="recipe-gallery"></div><h2>Workspace components</h2>' +
     grid(examples().map(([name, body], i) => panel(name, body, button('markup', 'HTML', 'code-slash', i))))
   );
 }

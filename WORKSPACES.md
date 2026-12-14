@@ -1,10 +1,32 @@
-# Nalika 4.0.0-alpha.16 workspaces
+# Nalika 4.0.0-alpha.17 preview
+
+Use the `layout-builder-alpha-17` branch for the builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
-Extract the [alpha.16 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.16). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+For this preview, run `python3 tools/preview.py` from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Layout builder
+
+1. Open [Layout builder](http://127.0.0.1:54110/nalika/layout-builder.html) from Toolkit. Switch between sidebar and horizontal navigation. Choose the project’s color mode, accent, corner style, width and spacing. The moon or sun in the outer header changes the editor theme independently.
+2. Use the page selector to preview Store overview, Orders or Settings. The width controls fit the available space or cap the preview at 768 and 390 pixels. On a narrow device, open Customize to edit settings. The expand control hides the surrounding editor.
+3. Save JSON downloads the current choices. Import JSON validates all six settings before applying them. The draft key is `nalika.workspaces.v13.builder`. Reset restores the default layout. Clearing workspace demo data also clears the stored draft. Options still work if storage is blocked.
+4. Choose **Export project**, extract `nalika-starter.zip` and open `index.html` directly. The ZIP includes the three working pages, a blank `starter.html`, five HTML fragments under `recipes/`, Bootstrap CSS, `kit.css`, `theme.css`, `kit.js`, `settings.json`, a readme and licenses. No package install is required. The sample data is local and is independent of the connected workspace. Export captures design settings. Sample edits in the preview are temporary.
+5. Inspect a block in [Component library](http://127.0.0.1:54110/nalika/components.html). Choose View code, copy the HTML and paste it into the main element of the exported starter. For dynamic inserts, call `NalikaKit.mount(container)` on the parent. The 25 workspace examples below the gallery use the full application.
+
+| Standalone example | How to check it |
+| --- | --- |
+| Filter bar | Enter a name, filter by status and clear the filters. Choose Loading, Empty or Error to inspect alternatives. |
+| Responsive table | Sort by amount. Use the keyboard to scroll the table within its frame. Try again restores the rows after a simulated error. |
+| Edit dialog | Change an order’s status and save. Escape cancels the edit and returns focus to the trigger. |
+| Date range | Enter an end date earlier than the start date. Correct it and confirm the inclusive day count. Listen for `kit:range` to receive both dates. |
+| Revenue chart | Choose View data and compare the underlying table with the CSV from Store overview. With JavaScript off the table remains visible. |
+
+The templates and settings schema live in `nalika/kit/project.mjs`. The editor and component catalog render the same templates in isolated frames. The exported runtime is `kit.js`. ZIP creation in `archive.mjs` runs in the browser. Serve all of `nalika/kit` and the bundled Bootstrap CSS when deploying the editor. Keep the two MIT notices in `kit/licenses.txt` synchronized with the upstream licenses.
+
+Run `npm run test:builder` with the local preview running. This extracts the browser downloads into temporary folders, verifies file integrity, opens the pages with networking blocked and tests two copies of every recipe. Set `BASE` to another preview URL ending in `/nalika/` to use a different local port.
 
 ## Shared controls and classic commerce
 
@@ -38,8 +60,8 @@ When adding a form, connect each label to the active field and check the rendere
 | [Orders](http://127.0.0.1:54110/nalika/orders.html) | Sort a column, apply column filters, hide a column and save a named view. Orders, Customers and Support use the same table module. Filters, layout and sorting live in the URL. The saved views dropdown restores them on a later visit. Table exports include the identifying ID and selected columns for all filtered rows across pages. |
 | [Inbox](http://127.0.0.1:54110/nalika/action-inbox.html) | Review unassigned urgent support, overdue CRM tasks and low stock. Mark an item read or snooze it for one hour. Correcting its underlying record removes the alert. |
 | [Activity](http://127.0.0.1:54110/nalika/activity-center.html) | Filter local changes by scope or follow a record link. Clearing activity hides prior entries while keeping the edits. |
-| [Toolkit](http://127.0.0.1:54110/nalika/components.html) | Inspect and copy markup from 25 examples. Use the starter page as the shell. Interactive samples require the associated JavaScript. |
-| [Appearance](http://127.0.0.1:54110/nalika/appearance.html) | Choose Light, Dark or System for all 84 pages. Set table density and desktop sidebar preferences for the workspaces. |
+| [Toolkit](http://127.0.0.1:54110/nalika/components.html) | Try five standalone recipes or copy markup from 25 workspace examples. Use the starter page as the shell. Interactive samples require the associated JavaScript. |
+| [Appearance](http://127.0.0.1:54110/nalika/appearance.html) | Choose Light, Dark or System for all 85 pages. Set table density and desktop sidebar preferences for the workspaces. |
 
 ## Reports
 
@@ -88,4 +110,4 @@ The PDF viewer includes an accessible HTML preview and a one-page download. Run 
 
 ## Recovery
 
-The release source is tagged `v4.0.0-alpha.16` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.16 https://github.com/puikinsh/nalika.git`.
+The previous release source is tagged `v4.0.0-alpha.16` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.16 https://github.com/puikinsh/nalika.git`.

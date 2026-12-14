@@ -2,6 +2,13 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.17] - Unreleased
+
+- Added Layout builder with live Store overview, Orders and Settings pages. Preview sidebar or horizontal navigation, theme, accent, corners, content width and spacing.
+- Added local JSON import and export and an offline starter ZIP with three pages, a blank starter, five recipes, styles, JavaScript and licenses.
+- Added interactive examples for filters, responsive tables, edit dialogs, date ranges and revenue charts in Component library. Existing workspace components remain available.
+- Added browser checks for exported ZIPs, blocked networks, responsive layouts, duplicated components and keyboard behavior. Matched the shared toolbar accessible names to their visible labels.
+
 ## [4.0.0-alpha.16] - 2026-12-14
 
 ### Classic dashboards and examples

@@ -1,7 +1,7 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.16",
+  "version": "4.0.0-alpha.17",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
@@ -9,6 +9,7 @@
     "test:browser": "node tests/layout.cjs && node tests/regression.cjs && node tests/journeys.cjs && node tests/theme.cjs",
     "test:charts": "node tests/theme-charts.cjs",
     "test:polish": "node tests/polish.cjs",
+    "test:builder": "node tests/builder.cjs",
     "test:classic": "node tests/dashboards.cjs && node tests/classic-examples.cjs"
   },
   "devDependencies": {

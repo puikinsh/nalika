@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="Nalika 4.0.0-alpha.17">
+  <title>Layout builder · Nalika</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css">
+  <link rel="stylesheet" href="shell.css?v=4.0.0-alpha.17">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="kit/builder.css">
+</head>
+<body class="nalika-refresh has-nk-shell studio">
+  <a class="nk-skip-link" href="#preview">Skip to preview</a>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <a href="workspace-home.html" aria-label="Nalika workspace home"><img src="img/logo/logosn.png" alt="" width="29" height="29"><span>Nalika</span></a>
+      <h1>Layout builder</h1>
+    </div>
+    <div class="studio-tools">
+      <a class="tool library" href="components.html"><i class="bi bi-grid" aria-hidden="true"></i>Components</a>
+      <span class="nk-settings-trigger" hidden></span>
+      <button class="tool primary" type="button" id="download"><i class="bi bi-download" aria-hidden="true"></i><span>Export<span class="wide"> project</span></span></button>
+    </div>
+  </header>
+  <main>
+    <aside id="controls" aria-label="Project settings">
+      <header><h2>Customize</h2><button class="tool" id="reset"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>Reset</button></header>
+      <form id="options"></form>
+      <div class="studio-file">
+        <h2>Project files</h2>
+        <p>Three pages, five components, Bootstrap 6 CSS and your theme. Runs offline.</p>
+        <div><button class="tool" id="import"><i class="bi bi-upload" aria-hidden="true"></i>Import JSON</button>
+        <button class="tool" id="save"><i class="bi bi-filetype-json" aria-hidden="true"></i>Save JSON</button></div>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+      <a class="tool mobile-library" href="components.html">Browse components <i aria-hidden="true" class="bi bi-arrow-right"></i></a>
+    </aside>
+    <section class="canvas" aria-label="Project preview">
+      <div class="canvas-tools">
+        <button class="tool" id="customize" aria-controls="controls" aria-expanded="false"><i class="bi bi-sliders" aria-hidden="true"></i>Customize</button>
+        <select id="page" aria-label="Preview page">
+          <option value="index">Store overview</option><option value="orders">Orders</option><option value="settings">Settings</option>
+        </select>
+        <div class="devices" role="group" aria-label="Preview width">
+          <button class="tool" aria-label="Fit available space" title="Fit available space" aria-pressed="true" data-size="fit"><i class="bi bi-display" aria-hidden="true"></i></button>
+          <button class="tool" aria-label="Tablet preview" title="Tablet · 768 px" aria-pressed="false" data-size="tablet"><i class="bi bi-tablet" aria-hidden="true"></i></button>
+          <button class="tool" aria-label="Phone preview" title="Phone · 390 px" aria-pressed="false" data-size="phone"><i class="bi bi-phone" aria-hidden="true"></i></button>
+        </div>
+        <output id="dimensions" aria-live="off"></output>
+        <button id="expand" class="tool" aria-label="Expand preview" title="Expand preview" aria-pressed="false"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></button>
+      </div>
+      <div class="stage">
+        <iframe id="preview" title="Interactive project preview" data-size="fit"></iframe>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status"></div>
+  <script type="module" src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="kit/builder.mjs"></script>
+</body>
+</html>

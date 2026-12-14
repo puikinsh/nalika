@@ -1,7 +1,7 @@
 import { dashboardChart } from './chart-theme.js';
 import { day, href, steps } from './workspace/model.mjs';
 import { db, relevant } from './workspace/store.mjs';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.16';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.17';
 
 const byId = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 });

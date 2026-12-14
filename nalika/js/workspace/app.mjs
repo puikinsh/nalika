@@ -3,9 +3,9 @@ import { db, relevant } from './store.mjs';
 import { periods } from './reports.mjs';
 import { page, data, main, modal, refresh, params, show, form, flash, record, esc } from './ui.mjs';
 import * as insight from './insights.mjs';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.16';
-import * as home from './home.mjs?v=4.0.0-alpha.16';
-import { components, markup } from './components.mjs';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.17';
+import * as home from './home.mjs?v=4.0.0-alpha.17';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.17';
 import { restoreView, saveView, exportRows, tableAction, removeView, hideFields } from './tables.mjs';
 
 const screens = {
@@ -306,7 +306,7 @@ addEventListener('storage', (e) => {
     home.applyLayout();
     if (e.newValue) return;
   }
-  if (e.key?.endsWith('recent')) return;
+  if (e.key?.endsWith('recent') || e.key?.endsWith('builder')) return;
   if (page === 'reports') {
     const draft = values(main.querySelector('form'));
     render();

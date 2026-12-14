@@ -2,7 +2,13 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.16
+## Nalika 4.0.0-alpha.17 preview
+
+Run `python3 tools/preview.py` from this branch and open [Layout builder](http://127.0.0.1:54110/nalika/layout-builder.html). Choose a layout, try all three screens, then export an offline project. The [component library](http://127.0.0.1:54110/nalika/components.html) includes five standalone recipes with copyable markup. [Read the builder guide](WORKSPACES.md#layout-builder).
+
+![Nalika layout builder with navigation settings and live store preview](screenshots/nalika-layout-builder.png)
+
+## Published release · 4.0.0-alpha.16
 
 [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.16) · [Quick start](#quick-start)
 
@@ -14,7 +20,7 @@ The [component guide](WORKSPACES.md#shared-controls-and-classic-commerce) covers
 
 ## Light, dark and system themes
 
-Choose from Light, Dark and System across all 84 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
+Choose from Light, Dark and System across all 85 pages. Dark is the default. Choose the theme icon in the header to change the palette without reloading. System follows the device setting. The preference is shared by tabs in the same browser on this site.
 
 [Light dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=light) · [Dark dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=dark) · [System mode](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/?theme=system) · [Appearance and layout](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/appearance.html)
 
@@ -223,9 +229,10 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 
 ```text
 nalika/
-  *.html              84 HTML routes, including three alternate URLs
+  *.html              85 HTML routes, including three alternate URLs
   workspace.css       Workspace layout and controls
   js/workspace/       Business data, views and actions
+  kit/                Layout builder, ZIP export and standalone recipes
   style.css           Classic components
   theme.css           Theme picker and light component styles
   js/theme.js         Saved preference and system setting

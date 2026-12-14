@@ -90,6 +90,7 @@ export function home() {
           go('customer-profile.html?id=CUS-207', 'Slate Logistics', 'person'),
           go('calendar.html', 'Calendar', 'calendar3'),
           go('team.html', 'Team', 'people'),
+          go('layout-builder.html', 'Layout builder', 'columns-gap'),
           go('appearance.html', 'Appearance', 'sliders'),
           go('components.html', 'Components', 'grid'),
           go('starter.html', 'Starter', 'file-earmark-code'),
@@ -181,7 +182,7 @@ export function appearance() {
     heading(
       'Appearance & layout',
       'Choose a theme for all Nalika pages and customize the workspace layout.',
-      go('workspace-settings.html', 'Settings', 'gear'),
+      tools(go('workspace-settings.html', 'Settings', 'gear'), go('layout-builder.html', 'Layout builder', 'columns-gap', true)),
     ) +
     panel(
       'Preferences',
@@ -220,5 +221,8 @@ export const starter = () =>
   heading(
     'Starter page',
     'Use this page as a starting point for your own workspace.',
-    go('components.html', 'Component library', 'grid'),
-  ) + panel('Your content', empty('Add cards, tables and actions from the component library.'));
+    tools(go('components.html', 'Component library', 'grid'), go('layout-builder.html', 'Layout builder', 'columns-gap', true)),
+  ) + grid([
+    panel('Standalone project', '<p>Choose your navigation and theme in Layout builder. Export the ZIP and open index.html for a complete store demo. Use starter.html for a blank canvas and paste in any of the five included recipes.</p>', go('layout-builder.html','Build a layout','arrow-right')),
+    panel('Workspace page', '<p>This page uses the shared sidebar, toolbar and workspace data. Edit the starter function in js/workspace/home.mjs to add your content, then use the component library to inspect examples.</p>', go('components.html','View examples','grid')),
+  ]);
