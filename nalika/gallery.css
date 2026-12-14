@@ -14,6 +14,14 @@ body.nalika-refresh.gallery {
   text-decoration: none;
   color: inherit;
 }
+.gallery a.nk-skip-link {
+  color: #152036;
+  background: var(--nk-gold);
+  transform: none;
+}
+.gallery .nk-skip-link:not(:focus) {
+  inset-block-start: -10rem;
+}
 .gallery a:hover {
   color: var(--nk-text);
 }

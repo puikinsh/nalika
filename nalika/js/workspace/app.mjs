@@ -483,7 +483,7 @@ function exampleGuide(item) {
     ? ''
     : next
       ? go(exampleUrl(next), 'Next example', 'arrow-right', true)
-      : go('../index.html#examples', 'Workflow gallery', 'grid', true);
+      : go('../index.html', 'Workflow gallery', 'grid', true);
   return `<aside class="ex-guide" tabindex="-1" aria-label="Guided example" data-complete="${success}">
     <div><div class="ex-title">${link('../index.html#' + item.key, 'Gallery', 'grid')}${icon('chevron-right')}<b>${esc(item.title)}</b>${success ? tag('Done') : ''}</div>
     <p>${esc(note)}</p>${progressSaved ? '' : '<small>Storage unavailable. Progress lasts until you leave this page.</small>'}</div>

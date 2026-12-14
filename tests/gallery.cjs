@@ -189,9 +189,14 @@ async function run(engine) {
     }
     for (const route of ['index.html', 'workspace-home.html']) {
       await go(base + route);
-      await click('main a[href="../index.html#examples"]');
+      await click('main a[href="../index.html"]');
       await wait('#examples .g-launch');
+      assert.equal(await p.evaluate(() => scrollY), 0);
+      assert.equal(await p.evaluate(() => document.activeElement.tagName), 'BODY');
     }
+    await el('.nk-skip-link').focus();
+    await p.keyboard.press('Enter');
+    await wait('#examples:focus');
     await go(base + 'order-detail.html?id=ORD-4201');
     await wait('.w-preview');
     assert.match(await el('main').innerText(), /Cancelled/);

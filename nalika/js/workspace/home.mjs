@@ -46,7 +46,7 @@ export function home() {
       'Workspace home',
       'Your team’s accounts, tasks and decisions in one place.',
       tools(
-        go('../index.html#examples', 'Workflow gallery', 'grid'),
+        go('../index.html', 'Workflow gallery', 'grid'),
         go('activity-center.html', 'Activity', 'clock-history'),
         go('action-inbox.html', 'Action inbox', 'bell', true),
       ),

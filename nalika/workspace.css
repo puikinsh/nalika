@@ -689,6 +689,8 @@ body[data-workspace] :is(.nk-brand, .nk-navigation-links a, .nk-topbar-brand, .n
   .ex-triage > :last-child {grid-row:1;}
 }
 @media (max-width:500px) {
+  [data-workspace="workspace-home"] .w-head .w-tools {width:100%;}
+  [data-workspace="workspace-home"] .w-head .w-tools a {flex-grow:1;}
   .ex-guide {padding:.9rem;}
   .ex-guide .w-tools {width:100%;}
   .ex-guide .w-tools > *, .ex-form button {flex-grow:1;}
