@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.18" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.19" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.18</span>
+<span class="brand-version">Documentation v4.0.0-alpha.19</span>
 </div>
 </a>
 </div>
@@ -700,6 +700,9 @@
 <a class="nav-link active" data-section="welcome" href="#welcome">
 <i aria-hidden="true" class="bi bi-house-door"></i> Welcome
                 </a>
+</div>
+<div class="nav-item">
+<a class="nav-link" data-section="access" href="#access"><i aria-hidden="true" class="bi bi-people"></i> Team &amp; access</a>
 </div>
 <div class="nav-item">
 <a class="nav-link" data-section="tables" href="#tables"><i aria-hidden="true" class="bi bi-table"></i> Data tables</a>
@@ -763,7 +766,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.18 supports Light, Dark and System across all 85 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.19 supports Light, Dark and System across all 85 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -819,7 +822,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.18 preview, use the <code>data-tables-alpha-18</code> source branch.</li>
+<li>For the alpha.19 preview, use the <code>team-access-alpha-19</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -875,6 +878,22 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="access">
+<h1>Team &amp; access</h1>
+<p class="lead">Try the full journey from a sample invitation to a first ticket assignment. Changes stay in your browser.</p>
+<h2>Invite a teammate</h2>
+<ol>
+<li>Open <a href="../nalika/team.html">Team</a>. Choose <strong>Invite teammate</strong>. Enter a fictional email and pick a role. No email will be sent.</li>
+<li>Open the new row in <a href="../nalika/team.html?tab=invitations">Invitations</a> and choose <strong>Simulate acceptance</strong>. Enter a unique display name. Pending invitations expire after seven days. You can renew expired or revoked invitations.</li>
+<li>Select a ticket in <a href="../nalika/support.html">Support</a> and assign it to the new teammate. Open the member drawer to change their role, suspend access or review their history. Suspension preserves existing assignments.</li>
+</ol>
+<h2>Compare roles</h2>
+<p>In <a href="../nalika/team.html?tab=roles">Permissions</a>, use <strong>Preview as</strong> to compare Support and Billing on the same <a href="../nalika/customer-profile.html?id=CUS-207">customer profile</a>. By default Support can assign tickets and Billing can change plans. Viewer has read-only access to records. Return to Admin to edit the Support, Billing and Member permissions. The preview follows this tab. Changes you make during the preview apply to shared local records.</p>
+<p>Run <code>npm run preview:access</code> from the source branch with Node.js 22 or newer. Choose <strong>Run check</strong> in Permissions. The loopback server returns HTTP 403 for a restricted invitation check and HTTP 200 for Admin. Static hosting shows a browser simulation. The example uses a selected role and provides no real authentication or authorization.</p>
+<h2>Sessions and history</h2>
+<p>Open <a href="../nalika/team.html?tab=sessions">Account sessions</a> from the account menu to sign out a sample device or all other sessions. Your real devices stay connected.</p>
+<p>In <a href="../nalika/team.html?tab=history">Change history</a>, search for the teammate or filter by category. Select a subject to see its timeline. Clearing the Activity center preserves the separate team history. Resetting workspace data restores the original sample records.</p>
+</section>
 <section class="doc-section" id="tables">
 <h1>Data tables</h1>
 <p class="lead">Review and update orders, customer accounts and support tickets across multiple pages.</p>

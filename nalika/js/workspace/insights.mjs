@@ -1,4 +1,4 @@
-import { day, channels, href, plans } from './model.mjs';
+import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.19';
 import { compare } from './reports.mjs';
 import {
   data,
@@ -29,9 +29,9 @@ import {
   field,
   tag,
   empty,
-} from './ui.mjs';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.18';
-import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.18';
+} from './ui.mjs?v=4.0.0-alpha.19';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.19';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.19';
 
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>

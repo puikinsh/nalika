@@ -1,5 +1,5 @@
-import { db, relevant } from './workspace/store.mjs';
-import { queue, href, routes } from './workspace/model.mjs';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.19';
+import { queue, href, routes } from './workspace/model.mjs?v=4.0.0-alpha.19';
 import { Dialog, Drawer } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 
 const sidebar = document.querySelector('#nk-desktop-sidebar');
@@ -42,7 +42,7 @@ if (sidebar) {
       badge.parentElement.setAttribute('aria-label', 'Action inbox, ' + count + ' unread');
     }
     records = Object.keys(routes)
-      .filter((kind) => kind !== 'team')
+      .filter((kind) => kind !== 'team' && kind !== 'access')
       .flatMap((kind) =>
         data[kind].map((row) => ({
           name: [row.id, row.subject || row.name || data.customers.find((c) => c.id === row.customer)?.name]

@@ -2,7 +2,16 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.18] - Unreleased
+## [4.0.0-alpha.19] - Unreleased
+
+- Added Team & access with searchable members, role changes, suspension, restoration and member history.
+- Added seven-day sample invitations, renewal, revocation and simulated acceptance. Existing invitations retain their creation dates.
+- Connected active members to ticket, account, sales and project assignment menus. Suspended members keep prior assignments.
+- Added a permission matrix, editable roles, a read-only Viewer and a tab-specific preview for connected workspace actions.
+- Added sample devices, individual and bulk sign-out, a searchable change history and a shortcut from the shared account menu.
+- Added an optional loopback invitation check with HTTP 200 and 403 examples, and browser and unit tests for role changes, invitation expiry, session controls and conflicting edits.
+
+## [4.0.0-alpha.18] - Preview
 
 - Added selection across pages, exclusions, bulk review, progress, conflict reporting and retryable updates to Orders, Customers and Support.
 - Added responsive record cards, mobile sorting, adjustable page sizes and CSV export for selected or filtered records. Saved views remember the source and page size.

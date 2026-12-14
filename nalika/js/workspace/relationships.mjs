@@ -1,4 +1,4 @@
-import { day, href, people, stages, plans, steps } from './model.mjs';
+import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.19';
 import {
   data,
   q,
@@ -31,11 +31,17 @@ import {
   customer,
   options,
   filtered,
-} from './ui.mjs';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.18';
-import { table } from './tables.mjs?v=4.0.0-alpha.18';
+} from './ui.mjs?v=4.0.0-alpha.19';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.19';
+import { table } from './tables.mjs?v=4.0.0-alpha.19';
 
-const owners = ['Unassigned', ...people];
+import { assignees } from './access-model.mjs';
+function owners(current, allowUnassigned = false) {
+  const active = assignees(data);
+  if (allowUnassigned) active.unshift('Unassigned');
+  if (current && !active.includes(current)) active.push([current, current + ' (inactive)']);
+  return active;
+}
 const showTicket = (t) =>
   `<div class="w-row"><div>${link(href('tickets', t.id), t.subject)}<small>${t.id} · ${esc(t.owner)}</small></div>${tools(tag(t.status), button('assign', 'Assign', 'person-plus', t.id))}</div>`;
 const showFollow = (t) =>
@@ -120,31 +126,8 @@ export const planForm = (c) =>
     'Save plan',
     c.id,
   );
-export const team = () =>
-  heading(
-    'Team',
-    'Manage workspace membership.',
-    button('invite', 'Invite teammate', 'person-plus', '', 'w-primary'),
-  ) +
-  panel(
-    'Members',
-    data.team
-      .map(
-        (t) =>
-          `<div class="w-row"><div><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div>${tag(t.status)}</div>`,
-      )
-      .join(''),
-  );
-export const inviteForm = () =>
-  form(
-    'invite',
-    field('Demo email', 'email', '', 'email', 'required maxlength="100"') +
-      select('Role', 'role', ['Member', 'Billing', 'Support', 'Admin']) +
-      '<p>Use a fictional address. Invitations stay in this browser.</p>',
-    'Create invitation',
-  );
 export const assignForm = (t) =>
-  form('assign', select('Assignee', 'owner', owners, t.owner), 'Save assignment', t.id);
+  form('assign', select('Assignee', 'owner', owners(t.owner, true), t.owner), 'Save assignment', t.id);
 export const followForm = (id) =>
   form(
     'follow',
@@ -155,7 +138,7 @@ export const followForm = (id) =>
       id,
     ) +
       field('Next step', 'name', '', 'text', 'required maxlength="120"') +
-      select('Owner', 'owner', people, customer(id)?.owner) +
+      select('Owner', 'owner', owners(), customer(id)?.owner) +
       dateField('Due date', 'date', day(1)),
     'Create follow-up',
   );
@@ -262,7 +245,7 @@ export function ticket() {
             'ticket',
             select('Status', 'status', ['Open', 'In progress', 'Waiting', 'Resolved'], t.status) +
               select('Priority', 'priority', ['Urgent', 'High', 'Normal', 'Low'], t.priority) +
-              select('Assignee', 'owner', owners, t.owner),
+              select('Assignee', 'owner', owners(t.owner, true), t.owner),
             'Save changes',
             t.id,
           ),
@@ -329,7 +312,16 @@ export function crm() {
       form(
         'filter',
         field('Search deals', 'search', q.search, 'search', 'placeholder="Deal, contact or company"') +
-          select('Owner', 'owner', [['', 'All owners'], ...people], q.owner, 'data-query') +
+          select(
+            'Owner',
+            'owner',
+            [
+              ['', 'All owners'],
+              ...new Set([...people, ...assignees(data), ...data.deals.map((d) => d.owner)]),
+            ],
+            q.owner,
+            'data-query',
+          ) +
           select('Stage', 'stage', [['', 'All stages'], ...stages], q.stage, 'data-query') +
           link('crm.html', 'Clear filters'),
         'Search',
@@ -361,7 +353,7 @@ export function dealPage() {
           form(
             'deal',
             select('Stage', 'stage', stages, r.stage) +
-              select('Owner', 'owner', people, r.owner) +
+              select('Owner', 'owner', owners(r.owner), r.owner) +
               dateField('Close date', 'date', r.date) +
               field('Deal value (USD)', 'amount', r.amount, 'number', 'min="1" max="9999999" required'),
             'Save deal',
@@ -483,7 +475,7 @@ export function taskForm(r = {}) {
     'task',
     field('Task', 'name', r.name, 'text', 'required maxlength="100"') +
       select('Project', 'project', projectOptions(), r.project) +
-      select('Assignee', 'owner', people, r.owner) +
+      select('Assignee', 'owner', owners(r.owner), r.owner) +
       select('Status', 'status', steps, r.status) +
       dateField('Due date', 'date', r.date),
     r.id ? 'Save task' : 'Create task',

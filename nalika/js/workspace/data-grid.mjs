@@ -1,5 +1,6 @@
-import { db } from './store.mjs';
-import { href } from './model.mjs';
+import { previewRole, permission, can, requireAccess, assignees } from './access-model.mjs';
+import { db } from './store.mjs?v=4.0.0-alpha.19';
+import { href } from './model.mjs?v=4.0.0-alpha.19';
 import {
   choices,
   gridColumns,
@@ -10,8 +11,8 @@ import {
   workspaceRows,
   matchingRows,
   targets,
-} from './grid-model.mjs';
-import { connected, orderDemo } from './grid-source.mjs';
+} from './grid-model.mjs?v=4.0.0-alpha.19';
+import { connected, orderDemo } from './grid-source.mjs?v=4.0.0-alpha.19';
 import {
   data,
   page,
@@ -35,7 +36,7 @@ import {
   flash,
   modal,
   main,
-} from './ui.mjs';
+} from './ui.mjs?v=4.0.0-alpha.19';
 
 const kind = { orders: 'orders', customers: 'customers', support: 'tickets' }[page];
 const schema = gridColumns[kind];
@@ -72,6 +73,8 @@ let current,
   navigate,
   render,
   jump = false;
+const bulkPermission = () => permission(kind, { owner: '' });
+const canEdit = () => can(previewRole(), bulkPermission(), data);
 const selected = new Set();
 let all = false;
 function clear() {
@@ -217,7 +220,7 @@ export function dataTable() {
     ${
       demo
         ? `<div class="dg-note"><span>${icon('database')} <strong id="dg-mode">Demo</strong> · Separate sample orders. Workspace data stays unchanged.</span>
-      ${gridButton('ask-reset', 'Reset sample', 'arrow-counterclockwise')}</div>`
+      ${canEdit() ? gridButton('ask-reset', 'Reset sample', 'arrow-counterclockwise') : ''}</div>`
         : ''
     }
     ${filters()}
@@ -247,12 +250,14 @@ function paintSelection() {
     ${tools(
       gridButton('clear', 'Clear'),
       gridButton('export-picked', 'Export selected', 'download'),
-      gridButton(
-        'review',
-        kind === 'orders' ? 'Update status' : kind === 'tickets' ? 'Assign tickets' : 'Change owner',
-        'pencil',
-        'w-primary',
-      ),
+      canEdit()
+        ? gridButton(
+            'review',
+            kind === 'orders' ? 'Update status' : kind === 'tickets' ? 'Assign tickets' : 'Change owner',
+            'pencil',
+            'w-primary',
+          )
+        : '',
     )}`;
 }
 function loaded(result) {
@@ -346,7 +351,7 @@ const rules = {
 };
 function openReview() {
   const order = kind === 'orders';
-  const values = targets(kind);
+  const values = kind === 'orders' ? targets(kind) : assignees(data);
   const preferred =
     order &&
     (q.status === 'Ready' || (!q.status && current.rows.some((r) => includes(r.id) && r.status === 'Ready')))
@@ -404,6 +409,7 @@ async function commitReview() {
   try {
     while (batch.offset < batch.eligible) {
       box.innerHTML = `<p>Updating ${count(batch.offset)} of ${count(batch.eligible)}…</p><progress value="${batch.offset}" max="${batch.eligible}" aria-label="Batch progress"></progress>`;
+      requireAccess(previewRole(), bulkPermission(), db.load().data);
       const result = await batch.source.request({ op: 'apply', token: batch.token, offset: batch.offset });
       batch.offset = result.next;
       batch.updated += result.updated;
@@ -435,6 +441,8 @@ async function act(button) {
   if (action === 'workspace' || action === 'demo')
     return navigate(action === 'demo' ? 'orders.html?source=demo' : 'orders.html');
   if (action === 'reset-filters') return navigate(page + '.html' + (isDemo() ? '?source=demo' : ''));
+  if (['review', 'preview', 'apply', 'reset', 'ask-reset'].includes(action))
+    requireAccess(previewRole(), bulkPermission(), db.load().data);
   if (action === 'apply') return commitReview();
   if (!current) return;
   if (action === 'ask-reset')

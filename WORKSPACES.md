@@ -1,12 +1,44 @@
-# Nalika 4.0.0-alpha.18 preview
+# Nalika 4.0.0-alpha.19 preview
 
-The `data-tables-alpha-18` branch includes the data tables, layout builder and standalone recipes. The latest published version is alpha.16.
+The `team-access-alpha-19` branch includes team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
 Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Team and access
+
+Start `npm run preview:access` and open [Team & access](http://127.0.0.1:54110/nalika/team.html). The same Node server runs the table example. Use fictional names and addresses. All edits to workspace records persist in this browser on this origin. A role preview follows the current tab through the connected workspaces and remains selected across reloads while session storage is available.
+
+### Try the flows
+
+1. **Members.** Search by name or address and filter by role or status. Open a row to inspect access and recent changes. Change a role, suspend the member or restore access. Aigars Silkalns is the fixed demo administrator. A suspended teammate remains on existing records and leaves the list of available assignees. Active members can receive assignments regardless of the role used for the preview.
+2. **[Invitations](http://127.0.0.1:54110/nalika/team.html?tab=invitations).** Create a sample invitation. Open the row to reset the seven-day expiry, revoke it, review its history or simulate acceptance. Expired and revoked invitations can be renewed. Duplicate addresses are checked without regard to case. Accepted invitations keep the original role in their history. The display name must be unique because assignment fields in this demo store names. Open [Support](http://127.0.0.1:54110/nalika/support.html) to assign a ticket to the new teammate.
+3. **[Permissions](http://127.0.0.1:54110/nalika/team.html?tab=roles).** Select **Edit role** to change the permissions of Support, Billing or Member. Use **Preview as** to try their controls. On narrow screens each role expands into an action list. Exit preview to return to Admin. Changing roles does not impersonate a person. Edits made during a preview affect the same local sample records.
+4. **[Sessions](http://127.0.0.1:54110/nalika/team.html?tab=sessions).** Use the account menu shortcut or Workspace settings. Sign out a single sample device or all other sessions. The current browser is protected. The locations and devices are examples and no actual session is terminated.
+5. **[History](http://127.0.0.1:54110/nalika/team.html?tab=history).** Search by person, address or action. Select Members, Invitations, Permissions or Sessions. Opening a subject shows its history. Clearing the Activity center leaves this record history intact. Resetting the workspace clears the local edits and restores the sample records and initial history. A stale form reports a conflict if another tab changed the same record first.
+
+### Default preview roles
+
+| Role | Editable workspace records |
+| --- | --- |
+| Admin | All connected records, roles, membership and workspace reset |
+| Support | Ticket details, assignment and replies |
+| Billing | Invoices, plans and seats |
+| Member | Customer ownership, sales, follow-ups, orders, stock and tasks |
+| Viewer | Read-only records, filters and exports |
+
+All roles except Viewer can end other sample sessions. Personal preferences, saved filters and inbox flags are local UI controls. Try [a customer with support and billing records](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207) in Support, Billing and Viewer modes. The preview affects individual record actions and bulk operations. Standalone examples such as the layout builder use independent data.
+
+### Scope of the simulation
+
+Use **Run check** under Permissions. The loopback server accepts a same-origin JSON `POST /__nalika/invitations/check` with a simulated role, for example `{"role":"Support"}`. It returns 403 for a restricted invitation request and 200 for Admin. It receives no email or credentials and creates no invitation. Static hosting evaluates the same example locally and labels the result **Browser simulation**.
+
+The server accepts the selected role for demonstration. The local change log can be modified or cleared, and the sample devices are fictional. There is no authenticated identity, production authorization, immutable audit log, email delivery or connection to a session provider. Keep the example on loopback. A real integration must supply its own trusted identity, permissions and persistence.
+
+`access-model.mjs` contains the demo policy and lifecycle rules. `team.mjs` renders the directory, drawers and tabs. `store.mjs` replays the workspace changes and imports invitations saved by previous versions. The styling lives in `nalika/team.css`. With Playwright installed, run `npm test` and `npm run test:access` while the Node demo is running. Set `BASE` to the Node server's `/nalika/` URL to change ports. The optional `STATIC_BASE` points to another static server for the fallback tests.
 
 ## Data tables
 

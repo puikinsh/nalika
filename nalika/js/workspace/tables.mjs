@@ -1,5 +1,5 @@
-import { gridColumns } from './grid-model.mjs';
-import { href, day } from './model.mjs';
+import { gridColumns } from './grid-model.mjs?v=4.0.0-alpha.19';
+import { href, day } from './model.mjs?v=4.0.0-alpha.19';
 import { csv } from './reports.mjs';
 import {
   data,
@@ -15,7 +15,7 @@ import {
   state,
   empty,
   download,
-} from './ui.mjs';
+} from './ui.mjs?v=4.0.0-alpha.19';
 
 const schemas = {
   ...gridColumns,

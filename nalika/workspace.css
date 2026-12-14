@@ -641,3 +641,18 @@ body[data-workspace] :is(.nk-brand, .nk-navigation-links a, .nk-topbar-brand, .n
   .w-sample-rail { padding-inline: .5rem; }
   .w-sample-main { margin: .4rem; padding: .65rem; }
 }
+
+/* Preview roles apply to workspace edits within this tab. */
+.w-root [hidden] {display:none!important}
+.w-preview {
+  background:color-mix(in srgb,var(--nk-blue) 6%,var(--nk-surface));
+  padding:.8rem 1rem;
+  border:1px solid var(--nk-line);
+  border-radius:var(--nk-control-radius);
+}
+.w-preview .w-tools {gap:1rem}
+.w-preview .w-tools a {font-weight:550;font-size:.86rem}
+.w-root :disabled{cursor:not-allowed}
+.w-root .w-form :disabled{opacity:.68}
+.w-root .w-restricted {color:var(--nk-muted)}
+.w-root [draggable=false]{cursor:default}

@@ -240,6 +240,7 @@ export const routes = {
   tasks: 'task',
   projects: 'project-details',
   team: 'team',
+  access: 'team',
 };
 export const href = (kind, id) => routes[kind] + '.html?id=' + encodeURIComponent(id);
 export function queue(data, flags = {}, today = day(), now = Date.now()) {

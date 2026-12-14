@@ -1,5 +1,5 @@
 // Shared by the browser workspace and the optional Node HTTP demo.
-import { channels, day, fixtures, people } from './model.mjs';
+import { channels, day, fixtures, people } from './model.mjs?v=4.0.0-alpha.19';
 import { csv } from './reports.mjs';
 
 export const sizes = [10, 25, 50, 100];
@@ -78,10 +78,10 @@ const snapshot = (r) => [r.id, r.status, r.owner];
 
 // Planning takes a fixed snapshot. Each chunk rechecks the affected rows before writing.
 // A repeated request with the same plan and offset returns its first result.
-export function gridSource(kind, read, write) {
+export function gridSource(kind, read, write, choices=()=>targets(kind)) {
   const plans = new Map();
   function preview(rows, target) {
-    if (!targets(kind).includes(target)) throw Error('Invalid update.');
+    if (!choices().includes(target)) throw Error('Invalid update.');
     const eligible = rows.filter((r) => allowed(kind, r, target)).map(snapshot);
     const token = crypto.randomUUID();
     if (plans.size >= 8) plans.delete(plans.keys().next().value);

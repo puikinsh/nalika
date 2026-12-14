@@ -5,6 +5,8 @@ import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sampleOrders, sampleSource } from '../nalika/js/workspace/grid-model.mjs';
 
+import { can, roles } from '../nalika/js/workspace/access-model.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.argv[2] || 54110);
 const origin = 'http://127.0.0.1:' + port;
@@ -45,6 +47,7 @@ createServer(async (req, res) => {
       'content-type': type,
       'cache-control': 'no-store',
       'X-Nalika-Orders': '1',
+      'X-Nalika-Access': '1',
       'x-content-type-options': 'nosniff',
     });
     res.end(body);
@@ -52,7 +55,7 @@ createServer(async (req, res) => {
   try {
     if (req.headers.host !== new URL(origin).host) return send(403, 'Use the loopback preview URL.');
     const path = decodeURIComponent(new URL(req.url, origin).pathname);
-    if (path === '/__nalika/orders') {
+    if (path === '/__nalika/orders' || path === '/__nalika/invitations/check') {
       if (
         req.method !== 'POST' ||
         req.headers.origin !== origin ||
@@ -65,6 +68,16 @@ createServer(async (req, res) => {
         if (body.length > 250000) return send(413, 'Request too large.');
       }
       const payload = JSON.parse(body);
+      // A deliberately simulated role. No identity, email address or record is submitted.
+      if (path === '/__nalika/invitations/check') {
+        if (!roles.includes(payload.role)) return send(400, 'Unknown preview role.');
+        const allowed = can(payload.role, 'admin');
+        return send(
+          allowed ? 200 : 403,
+          JSON.stringify({ allowed, role: payload.role, action: 'invite' }),
+          'application/json',
+        );
+      }
       if (!/^[a-f0-9-]{36}$/.test(payload.session)) return send(400, 'Missing demo ID.');
       if (payload.q && Object.values(payload.q).some((v) => typeof v !== 'string'))
         return send(400, 'Invalid filter.');
@@ -85,4 +98,6 @@ createServer(async (req, res) => {
     if (e.code === 'ENOENT' || e.code === 'EISDIR') return send(404, 'File unavailable.');
     send(400, e.message.startsWith('This review expired') ? e.message : 'Invalid demo request.');
   }
-}).listen(port, '127.0.0.1', () => console.log(origin + '/nalika/orders.html?source=demo'));
+}).listen(port, '127.0.0.1', () =>
+  console.log(origin + '/nalika/team.html', origin + '/nalika/orders.html?source=demo'),
+);

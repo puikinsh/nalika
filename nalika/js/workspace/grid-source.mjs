@@ -1,5 +1,6 @@
-import { db } from './store.mjs';
-import { gridSource, sampleSource, workspaceRows } from './grid-model.mjs';
+import { assignees } from './access-model.mjs';
+import { db } from './store.mjs?v=4.0.0-alpha.19';
+import { gridSource, sampleSource, workspaceRows } from './grid-model.mjs?v=4.0.0-alpha.19';
 
 export function connected(kind) {
   const operation = {
@@ -11,6 +12,7 @@ export function connected(kind) {
     kind,
     () => workspaceRows(db.load().data, kind),
     (id, patch) => db.change(kind, id, patch, operation),
+    kind === 'orders' ? undefined : () => assignees(db.load().data),
   );
   return { label: 'Workspace', request: run };
 }

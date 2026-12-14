@@ -1,5 +1,5 @@
-import { db } from './store.mjs';
-import { queue, href, day } from './model.mjs';
+import { db } from './store.mjs?v=4.0.0-alpha.19';
+import { queue, href, day } from './model.mjs?v=4.0.0-alpha.19';
 import {
   data,
   activity,
@@ -19,7 +19,7 @@ import {
   icon,
   tag,
   empty,
-} from './ui.mjs';
+} from './ui.mjs?v=4.0.0-alpha.19';
 export const inbox = () => queue(data, db.read('flags', {}));
 const sections = [
   ['commerce', 'Commerce', 'bag', 'Track sales and fulfill orders.'],
@@ -170,10 +170,19 @@ export const settings = () =>
       ),
     ),
     panel(
+      'Team & access',
+      tools(
+        go('team.html?tab=invitations','Invitations','envelope'),
+        go('team.html?tab=roles','Permissions','shield-check'),
+        go('team.html?tab=sessions','Account sessions','display'),
+        go('team.html?tab=history','Change history','clock-history'),
+      ),
+    ),
+    panel(
       'Demo data',
       button('reset', 'Reset demo data', 'arrow-counterclockwise'),
       '',
-      'Reset the workspace records, saved views and appearance in this browser. Use fictional information only.',
+      'Reset records, team history, sample sessions, views and appearance in this browser. Use fictional information only.',
     ),
   ]);
 export function appearance() {

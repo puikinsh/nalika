@@ -1,7 +1,7 @@
 import { dashboardChart } from './chart-theme.js';
-import { day, href, steps } from './workspace/model.mjs';
-import { db, relevant } from './workspace/store.mjs';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.18';
+import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.19';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.19';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.19';
 
 const byId = id => document.getElementById(id);
 const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
@@ -255,7 +255,9 @@ if (byId('store-totals')) {
 }
 if (byId('analyticsAudienceChart')) monitoring();
 
+import {previewRole,can} from './workspace/access-model.mjs';
 function projects() {
+  let allowMoves=true;
   const tones = ['sky', 'iris', 'gold', 'mint'];
   const date = value => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', {
     month: 'short', day: 'numeric', timeZone: 'UTC',
@@ -276,7 +278,7 @@ function projects() {
       }
     }
     refresh();
-    byId('task-feedback').textContent = message;
+    if(allowMoves)byId('task-feedback').textContent = message;
     Array.from(lanes.querySelectorAll('li')).find(el => el.dataset.task === id)?.querySelector('select').focus();
   }
   function card(task, project) {
@@ -284,12 +286,13 @@ function projects() {
     item.dataset.task = task.id;
     const label = node('div');
     label.append(node('small', project?.name || 'Project'));
-    if (window.Sortable) label.append(icon('grip-vertical'));
+    if (window.Sortable && allowMoves) label.append(icon('grip-vertical'));
     const controls = node('div');
     const avatar = node('span', task.owner.split(' ').map(s => s[0]).join(''), 'dash-avatar');
     avatar.title = task.owner;
     avatar.setAttribute('aria-label', task.owner);
     const select = node('select');
+    select.disabled=!allowMoves;
     select.setAttribute('aria-label', 'Status for ' + task.name);
     for (const step of steps) select.add(new Option(step, step, false, step === task.status));
     select.addEventListener('change', () => change(task.id, select.value));
@@ -320,7 +323,10 @@ function projects() {
     });
   }
   function refresh() {
-    const { data: { tasks, projects }, activity } = db.load();
+    const {data,activity}=db.load();
+    const {tasks,projects}=data;
+    allowMoves=can(previewRole(),'projects',data);
+    if(!allowMoves)byId('task-feedback').textContent=previewRole()+' preview · Read-only tasks. Change your preview in Team.';
     const totals = byId('project-totals');
     totals.replaceChildren();
     sortables.forEach(instance => instance.destroy());
@@ -343,7 +349,7 @@ function projects() {
       for (const task of group) list.append(card(task, projects.find(p => p.id === task.project)));
       lane.append(title, list);
       lanes.append(lane);
-      if (window.Sortable) {
+      if (window.Sortable && allowMoves) {
         sortables.push(new Sortable(list, {
           group: 'dashboard', handle: '.bi-grip-vertical', sort: false, forceFallback: true, fallbackOnBody: true,
           onAdd: event => queueMicrotask(() => change(event.item.dataset.task, step)),

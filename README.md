@@ -2,9 +2,19 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.18 preview
+## Nalika 4.0.0-alpha.19 preview
 
-Run `npm run preview:tables` with Node.js 22 or newer and open the [10,000-order demo](http://127.0.0.1:54110/nalika/orders.html?source=demo). Filter by Ready, select a page, then choose all matching orders. Uncheck a few, export the selection or review a fulfillment change. **Reset sample** restores the order book. The sample is separate from workspace data.
+Run `npm run preview:access` with Node.js 22+ and open [Team & access](http://127.0.0.1:54110/nalika/team.html). Review a member, create a sample invitation and simulate acceptance. Assign a ticket to the new teammate. Use **Preview as** to compare Support and Billing on the same [customer profile](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207).
+
+[Invitations](http://127.0.0.1:54110/nalika/team.html?tab=invitations) · [Permissions](http://127.0.0.1:54110/nalika/team.html?tab=roles) · [Sessions](http://127.0.0.1:54110/nalika/team.html?tab=sessions) · [Change history](http://127.0.0.1:54110/nalika/team.html?tab=history) · [Guide](WORKSPACES.md#team-and-access)
+
+The preview simulates roles and devices. No invitation email is sent. The optional HTTP example shows an allow or deny response for a selected role. It provides no authentication or production access control.
+
+![Nalika team directory with role and status filters](screenshots/nalika-team.png)
+
+### Data tables
+
+Use the same server to open the [10,000-order demo](http://127.0.0.1:54110/nalika/orders.html?source=demo). Filter by Ready, select a page, then choose all matching orders. Uncheck a few, export the selection or review a fulfillment change. **Reset sample** restores the order book. The sample is separate from workspace data.
 
 [Workspace orders](http://127.0.0.1:54110/nalika/orders.html) · [Customer ownership](http://127.0.0.1:54110/nalika/customers.html) · [Ticket assignments](http://127.0.0.1:54110/nalika/support.html) · [Table guide and API](WORKSPACES.md#data-tables)
 

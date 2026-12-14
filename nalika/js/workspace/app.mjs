@@ -1,13 +1,35 @@
-import { day, steps, stages } from './model.mjs';
-import { db, relevant } from './store.mjs';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.19';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.19';
 import { periods } from './reports.mjs';
-import { page, data, main, modal, refresh, params, show, form, flash, record, esc } from './ui.mjs';
-import * as insight from './insights.mjs?v=4.0.0-alpha.18';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.18';
-import * as home from './home.mjs?v=4.0.0-alpha.18';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.18';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.18';
-import { connectTable, restoreView, saveView, tableAction, removeView, hideFields } from './data-grid.mjs?v=4.0.0-alpha.18';
+import {
+  page,
+  data,
+  main,
+  modal,
+  refresh,
+  params,
+  show,
+  form,
+  flash,
+  record,
+  esc,
+} from './ui.mjs?v=4.0.0-alpha.19';
+import * as insight from './insights.mjs?v=4.0.0-alpha.19';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.19';
+import * as home from './home.mjs?v=4.0.0-alpha.19';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.19';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.19';
+import {
+  connectTable,
+  restoreView,
+  saveView,
+  tableAction,
+  removeView,
+  hideFields,
+} from './data-grid.mjs?v=4.0.0-alpha.19';
+
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.19';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs';
 
 const screens = {
   'workspace-home': home.home,
@@ -27,7 +49,7 @@ const screens = {
   invoices: insight.invoices,
   invoice: insight.invoice,
   subscriptions: accounts.subscriptions,
-  team: accounts.team,
+  team,
   'customer-profile': accounts.profile,
   crm: accounts.crm,
   deals: accounts.dealPage,
@@ -42,9 +64,56 @@ const screens = {
   calendar: accounts.calendar,
   task: accounts.task,
 };
+const writeScopes = {
+  paid: 'billing',
+  plan: 'billing',
+  assign: 'tickets',
+  reply: 'tickets',
+  ticket: 'tickets',
+  follow: 'sales',
+  complete: 'sales',
+  deal: 'sales',
+  'new-task': 'projects',
+  task: 'projects',
+  order: 'orders',
+  stock: 'orders',
+  clear: 'admin',
+  reset: 'admin',
+  invite: 'admin',
+};
+function restrict(root) {
+  const role = previewRole();
+  if (role === 'Admin') return;
+  for (const node of root.querySelectorAll('[data-action],[data-form],[data-move]')) {
+    const scope = node.dataset.move
+      ? node.dataset.move === 'tasks'
+        ? 'projects'
+        : 'sales'
+      : writeScopes[node.dataset.action || node.dataset.form];
+    if (!scope || can(role, scope, data)) continue;
+    if (node.hasAttribute('data-form')) {
+      for (const field of node.elements) field.disabled = true;
+      if (!node.querySelector('.w-restricted'))
+        node.insertAdjacentHTML(
+          'beforeend',
+          '<small class="w-restricted">Read only in the ' + role + ' preview.</small>',
+        );
+    } else if (node.dataset.move) {
+      node.disabled = true;
+      node.closest('[draggable]')?.setAttribute('draggable', 'false');
+    } else node.hidden = true;
+  }
+}
 function render() {
   refresh();
-  main.innerHTML = screens[page]();
+  const role = previewRole();
+  const banner =
+    role === 'Admin'
+      ? ''
+      : `<div class="w-between w-preview"><div><strong>${role} preview</strong><small>${role === 'Viewer' ? 'Read-only access to workspace records.' : 'Simulated permissions for this tab.'}</small></div>
+    <div class="w-tools">${page === 'team' ? '<a href="subscriptions.html">Billing</a><a href="support.html">Support</a>' : '<a href="team.html?tab=roles">Permissions</a><button type="button" class="w-btn" data-action="exit-preview">Exit preview</button>'}</div></div>`;
+  main.innerHTML = banner + screens[page]();
+  restrict(main);
   document.dispatchEvent(new Event('workspace-change'));
 }
 function navigate(url) {
@@ -54,6 +123,7 @@ function navigate(url) {
 function run(action) {
   try {
     action();
+    if (modal.open) restrict(modal);
   } catch (e) {
     const text = e.name === 'QuotaExceededError' ? 'Storage is full. Your change was not saved.' : e.message;
     if (modal.open) {
@@ -71,6 +141,13 @@ const change = (kind, id, fields, title, create) => db.change(kind, id, fields, 
 const uid = (prefix) => prefix + '-' + crypto.randomUUID().slice(0, 8).toUpperCase();
 const values = (f) => Object.fromEntries(new FormData(f));
 function action(name, id) {
+  if (name === 'exit-preview') {
+    switchRole('Admin');
+    render();
+    return;
+  }
+  if (name.startsWith('team-')) return teamAction(name.slice(5), id);
+  if (writeScopes[name]) requireAccess(previewRole(), writeScopes[name], db.load().data);
   switch (name) {
     case 'close':
       return modal.close();
@@ -84,7 +161,7 @@ function action(name, id) {
     case 'plan':
       return show('Edit subscription', accounts.planForm(record('customers', id)));
     case 'invite':
-      return show('Invite teammate', accounts.inviteForm());
+      return teamAction('invite');
     case 'assign':
       return show('Assign ' + id, accounts.assignForm(record('tickets', id)));
     case 'follow':
@@ -159,6 +236,8 @@ function submit(f) {
       if (!v[key].trim()) throw Error('Enter a non-empty value.');
       v[key] = v[key].trim();
     }
+  if (type.startsWith('team-')) return teamSubmit(type.slice(5), id, v, navigate);
+  if (writeScopes[type]) requireAccess(previewRole(), writeScopes[type], db.load().data);
   switch (type) {
     case 'filter':
       return navigate(params({ ...v, p: '' }));
@@ -202,16 +281,7 @@ function submit(f) {
       change('customers', id, { plan: v.plan, seats: +v.seats }, 'Updated subscription');
       break;
     case 'invite':
-      if (data.team.some((t) => t.name.toLowerCase() === v.email.toLowerCase()))
-        throw Error('Already invited.');
-      change(
-        'team',
-        uid('USR'),
-        { name: v.email, role: v.role, status: 'Invited' },
-        'Created sample invitation',
-        true,
-      );
-      break;
+      return teamSubmit('invite', id, v, navigate);
     case 'assign':
       change('tickets', id, { owner: v.owner }, 'Assigned ticket');
       break;
@@ -253,6 +323,13 @@ document.addEventListener('submit', (e) => {
 document.addEventListener('change', (e) =>
   run(() => {
     const t = e.target;
+    if (t.hasAttribute('data-preview-role')) {
+      switchRole(t.value);
+      render();
+      main.querySelector('[data-preview-role]').focus({ preventScroll: true });
+      return;
+    }
+    if (page === 'team') teamChange(t);
     if (t.id === 'w-views' && t.value !== '') navigate(restoreView(t.value));
     if (t.hasAttribute('data-query')) {
       const fields = t.form?.dataset.form === 'filter' ? values(t.form) : { [t.name]: t.value };
@@ -291,7 +368,8 @@ addEventListener('popstate', () => {
   modal.close();
   render();
 });
-let dirty = false;
+let dirty = false,
+  teamStale = false;
 document.addEventListener('input', (e) => {
   if (e.target.closest('[data-form]')) dirty = true;
 });
@@ -300,6 +378,10 @@ document.addEventListener('workspace-change', () => {
 });
 modal.addEventListener('close', () => {
   dirty = false;
+  if (teamStale && !modal.open) {
+    teamStale = false;
+    render();
+  }
 });
 addEventListener('storage', (e) => {
   if (!relevant(e)) return;
@@ -308,6 +390,7 @@ addEventListener('storage', (e) => {
     if (e.newValue) return;
   }
   if (e.key?.endsWith('recent') || e.key?.endsWith('builder')) return;
+  if (page === 'team' && modal.open) teamStale = true;
   if (page === 'reports') {
     const draft = values(main.querySelector('form'));
     render();
@@ -319,6 +402,9 @@ if (['action-inbox', 'workspace-home'].includes(page))
   setInterval(() => {
     if (!modal.open) render();
   }, 30000);
+addEventListener('pageshow', (e) => {
+  if (e.persisted && !modal.open && !dirty) render();
+});
 connectTable(navigate, render);
 home.applyLayout();
 render();
