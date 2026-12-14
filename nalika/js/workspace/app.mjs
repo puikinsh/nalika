@@ -1,6 +1,6 @@
-import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.21';
-import { db, relevant } from './store.mjs?v=4.0.0-alpha.21';
-import { periods } from './reports.mjs?v=4.0.0-alpha.21';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.22';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.22';
+import { periods } from './reports.mjs?v=4.0.0-alpha.22';
 import {
   page,
   data,
@@ -13,12 +13,12 @@ import {
   flash,
   record,
   esc,
-} from './ui.mjs?v=4.0.0-alpha.21';
-import * as insight from './insights.mjs?v=4.0.0-alpha.21';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.21';
-import * as home from './home.mjs?v=4.0.0-alpha.21';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.21';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.21';
+} from './ui.mjs?v=4.0.0-alpha.22';
+import * as insight from './insights.mjs?v=4.0.0-alpha.22';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.22';
+import * as home from './home.mjs?v=4.0.0-alpha.22';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.22';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.22';
 import {
   connectTable,
   localizedFilters,
@@ -27,12 +27,12 @@ import {
   tableAction,
   removeView,
   hideFields,
-} from './data-grid.mjs?v=4.0.0-alpha.21';
+} from './data-grid.mjs?v=4.0.0-alpha.22';
 
-import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.21';
-import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.21';
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.22';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.22';
 
-import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.21';
+import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.22';
 const screens = {
   returns: returnsPage,
   'workspace-home': home.home,

@@ -1,5 +1,5 @@
-import { db } from './store.mjs?v=4.0.0-alpha.21';
-import { queue, href, day } from './model.mjs?v=4.0.0-alpha.21';
+import { db } from './store.mjs?v=4.0.0-alpha.22';
+import { queue, href, day } from './model.mjs?v=4.0.0-alpha.22';
 import {
   data,
   activity,
@@ -19,7 +19,7 @@ import {
   icon,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.21';
+} from './ui.mjs?v=4.0.0-alpha.22';
 export const inbox = () => queue(data, db.read('flags', {}));
 const sections = [
   ['commerce', 'Commerce', 'bag', 'Track sales and fulfill orders.'],

@@ -4,17 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<script src="js/messages.js?v=4.0.0-alpha.21"></script>
-<script src="js/locale.js?v=4.0.0-alpha.21"></script>
+<script src="js/messages.js?v=4.0.0-alpha.22"></script>
+<script src="js/locale.js?v=4.0.0-alpha.22"></script>
 <title>Code Editor | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -24,12 +21,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- CodeMirror CSS
 		============================================ -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css" rel="stylesheet"/>
@@ -44,14 +35,14 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.22" name="generator"/><link href="refresh.css?v=4.0.0-alpha.22" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
-<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.22" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.22" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -477,7 +468,7 @@
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
   &lt;title&gt;Dashboard&lt;/title&gt;
-  &lt;link rel="stylesheet" href="style.css?v=4.0.0-alpha.21"&gt;
+  &lt;link rel="stylesheet" href="style.css?v=4.0.0-alpha.22"&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;div class="container"&gt;
@@ -490,7 +481,7 @@
       &lt;h1&gt;Welcome to the Dashboard&lt;/h1&gt;
     &lt;/main&gt;
   &lt;/div&gt;
-  &lt;script src="js/main.js?v=4.0.0-alpha.21"&gt;&lt;/script&gt;
+  &lt;script src="js/main.js?v=4.0.0-alpha.22"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</textarea>
 </div>
@@ -541,12 +532,6 @@ document.addEventListener('DOMContentLoaded', initDashboard);</textarea>
 <!-- Bootstrap 6.0.0-alpha.2 Bundle
 		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- CodeMirror
 		============================================ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js"></script>
@@ -565,6 +550,16 @@ document.addEventListener('DOMContentLoaded', initDashboard);</textarea>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
       var code1 = document.getElementById('code1');
+      if (!window.CodeMirror) {
+        for(const area of document.querySelectorAll('#code1,#code2')){
+          area.classList.add('form-control');
+          area.rows = 14;
+          area.style.height = '20rem';
+          area.dir = 'ltr';
+          area.spellcheck = false;
+        }
+        return;
+      }
       if (code1) {
         CodeMirror.fromTextArea(code1, {
             screenReaderLabel: 'HTML editor',
@@ -594,6 +589,6 @@ document.addEventListener('DOMContentLoaded', initDashboard);</textarea>
     </script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.22" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.22" type="module"></script></body>
 </html>

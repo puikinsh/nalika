@@ -1,5 +1,5 @@
-import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.21';
-import { compare } from './reports.mjs?v=4.0.0-alpha.21';
+import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.22';
+import { compare } from './reports.mjs?v=4.0.0-alpha.22';
 import {
   data,
   q,
@@ -30,11 +30,11 @@ import {
   field,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.21';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.21';
-import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.21';
+} from './ui.mjs?v=4.0.0-alpha.22';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.22';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.22';
 
-import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.21';
+import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.22';
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>
   value == null

@@ -1,8 +1,9 @@
+import {drawLocal} from './local-charts.js?v=4.0.0-alpha.22';
 import { dashboardChart } from './chart-theme.js';
-import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.21';
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.21';
-import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.21';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.21';
+import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.22';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.22';
+import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.22';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.22';
 
 const byId = id => document.getElementById(id);
 const number = n => n.toLocaleString(NalikaLocale.locale, { maximumFractionDigits: 1 });
@@ -60,19 +61,7 @@ function plot(id, type, height, labels, series, colors, extra = {}) {
   labels=labels.map(NalikaLocale.t);
   series=series.map(item=>({...item,name:NalikaLocale.t(item.name)}));
   if (!window.ApexCharts) {
-    // All values remain usable with the CDN blocked.
-    target.removeAttribute('role');
-    const table = node('table', null, 'dash-table');
-    table.setAttribute('aria-label', target.getAttribute('aria-label'));
-    const heading = table.createTHead().insertRow();
-    for (const text of ['Period', ...series.map(row => row.name)]) heading.append(node('th', text));
-    const body = table.createTBody();
-    labels.forEach((label, i) => {
-      const row = body.insertRow();
-      row.insertCell().textContent = label;
-      for (const item of series) row.insertCell().textContent = item.data[i] ?? '–';
-    });
-    target.replaceChildren(table);
+    drawLocal(target, labels, series, {type, height, colors, extra});
     return null;
   }
   const { chart, ...rest } = extra;
@@ -224,7 +213,7 @@ function monitoring() {
   for (const mini of document.querySelectorAll('[data-points]')) spark(mini, mini.dataset.points.split(' ').map(Number));
   plot('analyticsAudienceChart', 'area', 302, months, [
     { name: 'Users', data: [4200, 4800, 5100, 4900, 5600, 6200, 5800, 6400, 7100, 6800, 7400, 7900] },
-    { name: 'Sessions', data: [6300, 7200, 7600, 7300, 8400, 9300, 9600, 10600, 10200, 11100, 11800] },
+    { name: 'Sessions', data: [6300, 7200, 7600, 7300, 8400, 9300, 9600, 10600, 10200, 10700, 11100, 11800] },
   ], [green, blue], { yaxis: { min: 0, max: 12000, tickAmount: 4, labels: { formatter: number } } });
   const response = [95, 98, 89, 84, 92, 90, 110, 108, 121, 134, 125, 146, 133, 129, 165, 192, 154, 138, 126, 118, 125, 112, 106, 92];
   byId('avg-latency').textContent = Math.round(sum(response) / response.length) + ' ms';
@@ -261,7 +250,7 @@ if (byId('store-totals')) {
 }
 if (byId('analyticsAudienceChart')) monitoring();
 
-import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.21';
+import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.22';
 function projects() {
   let allowMoves=true;
   const tones = ['sky', 'iris', 'gold', 'mint'];

@@ -1,7 +1,7 @@
 // Optional integration test. Start npm run preview and allow the chart libraries to load from the CDN.
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
-const base = 'http://127.0.0.1:54110/nalika/';
+const base = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
 const pages = [
   'index', 'index-1', 'index-3', 'analytics', 'c3', 'sparkline', 'rounded-chart',
   'area-charts', 'bar-charts', 'line-charts',

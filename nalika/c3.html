@@ -4,17 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<script src="js/messages.js?v=4.0.0-alpha.21"></script>
-<script src="js/locale.js?v=4.0.0-alpha.21"></script>
+<script src="js/messages.js?v=4.0.0-alpha.22"></script>
+<script src="js/locale.js?v=4.0.0-alpha.22"></script>
 <title>Mixed Charts | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -24,12 +21,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -37,14 +28,14 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.22" name="generator"/><link href="refresh.css?v=4.0.0-alpha.22" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
-<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.22" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.22" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -538,30 +529,26 @@
 <!-- Bootstrap 6.0.0-alpha.2 Bundle
 		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- Chart.js 4.5.1
 		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
+<script src="js/main.js?v=4.0.0-alpha.22" type="module"></script>
 <!-- Mixed Charts Init
 		============================================ -->
-<script>
+<script type="module">
+    import {drawExample} from './js/local-charts.js?v=4.0.0-alpha.22';
+
     (function () {
-        Chart.defaults.color = '#8e8e8e';
-        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        if (window.Chart) Chart.defaults.color = '#8e8e8e';
+        if (window.Chart) Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
 
         var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         var blue = '#03a9f4', teal = '#24caa1', purple = '#ab8ce4', red = '#ec4445', amber = '#ffc107';
 
         // 1 — Multi-Line with Custom Colors
-        new Chart(document.getElementById('mixedLine'), {
+        drawExample(document.getElementById('mixedLine'), {
             type: 'line',
             data: {
                 labels: months,
@@ -575,7 +562,7 @@
         });
 
         // 2 — Combo: Line + Bar
-        new Chart(document.getElementById('comboChart'), {
+        drawExample(document.getElementById('comboChart'), {
             type: 'bar',
             data: {
                 labels: months.slice(0,7),
@@ -588,7 +575,7 @@
         });
 
         // 3 — Scatter Plot
-        new Chart(document.getElementById('scatterChart'), {
+        drawExample(document.getElementById('scatterChart'), {
             type: 'scatter',
             data: {
                 datasets: [
@@ -615,7 +602,7 @@
         });
 
         // 4 — Bubble Chart
-        new Chart(document.getElementById('bubbleChart'), {
+        drawExample(document.getElementById('bubbleChart'), {
             type: 'bubble',
             data: {
                 datasets: [
@@ -647,7 +634,7 @@
         });
 
         // 5 — Horizontal Floating Bar (ranges)
-        new Chart(document.getElementById('floatingBar'), {
+        drawExample(document.getElementById('floatingBar'), {
             type: 'bar',
             data: {
                 labels: ['Planning','Design','Frontend','Backend','Testing','Deployment'],
@@ -670,7 +657,7 @@
         });
 
         // 6 — Gauge (Half Doughnut)
-        new Chart(document.getElementById('gaugeChart'), {
+        drawExample(document.getElementById('gaugeChart'), {
             type: 'doughnut',
             data: {
                 labels: ['Used','Available'],
@@ -708,6 +695,7 @@
             }]
         });
     })();
+    if (window.Chart) document.dispatchEvent(new Event("nalika:theme"));
     </script>
-<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.22" type="module"></script></body>
 </html>

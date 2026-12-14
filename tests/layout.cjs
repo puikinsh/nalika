@@ -10,14 +10,14 @@ const routes = fs
     (name) =>
       name.endsWith('.html') && fs.readFileSync(path.join(root, name), 'utf8').includes('data-workspace='),
   );
-const preview = 'http://127.0.0.1:54110/nalika/';
+const preview = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
 const failures = new Set();
 async function sweep(engine) {
   const browser = await engine.launch();
   try {
     const context = await browser.newContext();
     await context.route('**/*', (route) =>
-      route.request().url().startsWith('http://127.0.0.1:54110/') ? route.continue() : route.abort(),
+      route.request().url().startsWith(new URL('../', preview).href) ? route.continue() : route.abort(),
     );
     const pending = [...routes];
     await Promise.all(

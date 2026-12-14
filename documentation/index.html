@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.21" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.22" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.21</span>
+<span class="brand-version">Documentation v4.0.0-alpha.22</span>
 </div>
 </a>
 </div>
@@ -702,6 +702,7 @@
                 </a>
 </div>
 <div class="nav-item">
+<a class="nav-link" data-section="distribution" href="#distribution"><i aria-hidden="true" class="bi bi-box-seam"></i> Builds &amp; offline use</a>
 <a class="nav-link" data-section="locales" href="#locales"><i aria-hidden="true" class="bi bi-globe2"></i> Languages &amp; RTL</a>
 <a class="nav-link" data-section="returns" href="#returns"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
 <a class="nav-link" data-section="access" href="#access"><i aria-hidden="true" class="bi bi-people"></i> Team &amp; access</a>
@@ -768,7 +769,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.21 supports Light, Dark and System across all 86 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.22 supports Light, Dark and System across all 86 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -814,17 +815,17 @@
 </div>
 <div class="meta-item">
 <span class="label">Font</span>
-<span class="value">Google Fonts Roboto</span>
+<span class="value">System fonts</span>
 </div>
 <div class="meta-item">
 <span class="label">Animations</span>
-<span class="value">AOS 2.3</span>
+<span class="value">CSS transitions</span>
 </div>
 </div>
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.21 preview, use the <code>locale-rtl-alpha-21</code> source branch.</li>
+<li>For the alpha.22 preview, use the <code>distribution-alpha-22</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -880,6 +881,28 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="distribution">
+<h1>Builds &amp; offline use</h1>
+<p class="lead">Both editions include Bootstrap, icons and all connected workspaces. Choose the local edition for a private network, a classroom or a demonstration without internet access.</p>
+<h2>Try this copy</h2>
+<p id="asset-edition">The standard edition can load additional widgets from third-party hosts.</p>
+<div class="page-grid">
+<a href="../nalika/data-table.html"><i class="bi bi-table" aria-hidden="true"></i> Sort products</a>
+<a href="../nalika/index.html?theme=dark"><i class="bi bi-graph-up" aria-hidden="true"></i> Review store sales</a>
+<a href="../nalika/events.html"><i class="bi bi-calendar3" aria-hidden="true"></i> Plan an event</a>
+<a href="../nalika/reports.html?lang=ar&amp;report=revenue"><i class="bi bi-globe2" aria-hidden="true"></i> Arabic reports</a>
+</div>
+<h2>Build from source</h2>
+<ol>
+<li>Use Python 3.9 or newer. Run <code>npm run build</code> for the standard ZIP or <code>npm run build:local</code> for the bundled edition. Both commands write a ZIP and SHA-256 checksum under <code>dist/</code>.</li>
+<li>The first local build uses curl to fetch ten pinned npm archives and verifies each checksum before reading any files. For later builds, use <code>npm run build:local -- --offline</code>.</li>
+<li>Extract into a new folder. In the extracted directory, run <code>python3 tools/preview.py</code> and open <a href="../index.html">the entry page</a> on the loopback server. Use <code>npm run preview:tables</code> for the optional HTTP example.</li>
+</ol>
+<h2>What happens without a network</h2>
+<p>The local edition uses native SVG plots with data tables, system fonts and warehouse coordinates. OpenStreetMap opens only when you follow its link. The standard edition has the same chart fallback and can switch to an agenda, editable text fields and native sliders when CDNs are blocked. Its image cropper shows a preview until the library is available.</p>
+<h2>Verify a build</h2>
+<p>Install the test tools with <code>npm ci</code> and <code>npx playwright install chromium webkit</code>. Run <code>npm run test:release</code> to compare repeat builds, extract each ZIP and check navigation, keyboard controls, demo requests and core workflows. See <code>DEPENDENCIES.md</code> in the package for sources, notices and test details.</p>
+</section>
 <section class="doc-section" id="locales">
 <h1>Languages &amp; reading direction</h1>
 <p class="lead">Review the same orders in English, German or Arabic. Use the globe in the toolbar to switch languages and preview a local date and amount.</p>
@@ -1063,7 +1086,7 @@
 <a href="../nalika/images-cropper.html"><i aria-hidden="true" class="bi bi-crop"></i> Image Cropper</a>
 <a href="../nalika/dual-list-box.html"><i aria-hidden="true" class="bi bi-arrow-left-right"></i> Dual List Box</a>
 </div>
-<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Uses Tom Select, noUiSlider, Pickr colorpicker, native HTML5 date/time pickers, Cropper.js, and Dropzone.</p>
+<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Uses Tom Select, noUiSlider, Pickr colorpicker, native HTML5 date/time pickers, Cropper.js, and native file inputs.</p>
 </div>
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-table"></i> Tables <span class="badge">2</span></h3>
@@ -1071,7 +1094,7 @@
 <a href="../nalika/static-table.html"><i aria-hidden="true" class="bi bi-table"></i> Static Table</a>
 <a href="../nalika/data-table.html"><i aria-hidden="true" class="bi bi-funnel"></i> Data Table</a>
 </div>
-<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Simple-DataTables 10 with sorting, pagination, and search — no jQuery required.</p>
+<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Native tables with sorting, pagination, and search — no jQuery required.</p>
 </div>
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-envelope"></i> Mailbox <span class="badge">3</span></h3>
@@ -1285,10 +1308,6 @@
     &lt;link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css?v=3.0.0" rel="stylesheet"&gt;
     &lt;!-- Bootstrap Icons 1.13.1 --&gt;
     &lt;link href="../vendor/bootstrap-icons/1.13.1/bootstrap-icons.css" rel="stylesheet"&gt;
-    &lt;!-- AOS Animations --&gt;
-    &lt;link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"&gt;
-    &lt;!-- SimpleBar --&gt;
-    &lt;link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"&gt;
 
     &lt;!-- Theme styles --&gt;
         &lt;link rel="stylesheet" href="css/main.css"&gt;
@@ -1319,7 +1338,7 @@
 <!-- ============================================================ -->
 <section class="doc-section" id="libraries">
 <h1>Libraries &amp; Dependencies</h1>
-<p class="lead">Bootstrap is served locally. Optional widget libraries load from a CDN. The examples run on a static server without a build step.</p>
+<p class="lead">Bootstrap is served locally. Optional widget libraries load from a CDN in the standard edition and from local files in the bundled edition. The examples run on a static server without a build step.</p>
 <h2>Core Stack (Every Page)</h2>
 <div class="plugin-table">
 <table class="table">
@@ -1341,16 +1360,6 @@
 <td>1.13.1</td>
 <td>2,000+ SVG icons via CSS classes (<code>bi bi-*</code>)</td>
 </tr>
-<tr>
-<td class="plugin-name"><a href="https://michalsnik.github.io/aos/">AOS</a></td>
-<td>2.3.4</td>
-<td>Scroll-reveal animations (fade, slide, zoom)</td>
-</tr>
-<tr>
-<td class="plugin-name"><a href="https://github.com/Grsmto/simplebar">SimpleBar</a></td>
-<td>6.2.7</td>
-<td>Custom scrollbar for sidebar and notification panels</td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -1368,7 +1377,7 @@
 <tr>
 <td class="plugin-name"><a href="https://apexcharts.com/">ApexCharts</a></td>
 <td>5.3.6</td>
-<td>Dashboards, analytics, all chart pages, widgets (12+ pages)</td>
+<td>Four dashboards in the standard edition. Native SVG in the local edition.</td>
 </tr>
 <tr>
 <td class="plugin-name"><a href="https://fullcalendar.io/">FullCalendar</a></td>
@@ -1377,7 +1386,7 @@
 </tr>
 <tr>
 <td class="plugin-name"><a href="https://www.chartjs.org/">Chart.js</a></td>
-<td>4.5.0</td>
+<td>4.5.1</td>
 <td>Additional chart types on chart pages</td>
 </tr>
 </tbody>
@@ -1415,11 +1424,6 @@
 <td>Color picker (replaces Spectrum)</td>
 </tr>
 <tr>
-<td class="plugin-name"><a href="https://www.dropzone.dev/">Dropzone</a></td>
-<td>5.9.3</td>
-<td>File upload with drag &amp; drop</td>
-</tr>
-<tr>
 <td class="plugin-name"><a href="https://fengyuanchen.github.io/cropperjs/">Cropper.js</a></td>
 <td>2.1.0</td>
 <td>Image cropping</td>
@@ -1439,8 +1443,8 @@
 </thead>
 <tbody>
 <tr>
-<td class="plugin-name"><a href="https://fiduswriter.github.io/simple-datatables/">Simple-DataTables</a></td>
-<td>10.1.0</td>
+<td class="plugin-name">Nalika product table</td>
+<td>Built in</td>
 <td>Lightweight data tables with sorting, search, pagination — no jQuery required</td>
 </tr>
 </tbody>
@@ -1485,11 +1489,6 @@
 <td class="plugin-name"><a href="https://sortablejs.github.io/Sortable/">SortableJS</a></td>
 <td>1.15.6</td>
 <td>Drag and drop for project tasks and the dual list box</td>
-</tr>
-<tr>
-<td class="plugin-name"><a href="https://sweetalert2.github.io/">SweetAlert2</a></td>
-<td>11</td>
-<td>Beautiful alert dialogs and toast notifications</td>
 </tr>
 </tbody>
 </table>
@@ -1584,7 +1583,6 @@ chart.render();
 <ul class="credit-list">
 <li><a href="https://getbootstrap.com/docs/6.0/">Bootstrap 6 Alpha 2</a></li>
 <li><a href="https://icons.getbootstrap.com/">Bootstrap Icons 1.13</a></li>
-<li><a href="https://fonts.google.com/specimen/Roboto">Google Fonts — Roboto</a></li>
 </ul>
 <h3>Charts &amp; Data Visualization</h3>
 <ul class="credit-list">
@@ -1594,10 +1592,6 @@ chart.render();
 </ul>
 <h3>UI &amp; Layout</h3>
 <ul class="credit-list">
-<li><a href="https://michalsnik.github.io/aos/">AOS (Animate On Scroll)</a></li>
-<li><a href="https://github.com/Grsmto/simplebar">SimpleBar</a></li>
-<li><a href="https://sweetalert2.github.io/">SweetAlert2</a></li>
-<li><a href="https://fiduswriter.github.io/simple-datatables/">Simple-DataTables</a></li>
 <li><a href="https://sortablejs.github.io/Sortable/">SortableJS</a></li>
 </ul>
 <h3>Forms &amp; Inputs</h3>
@@ -1606,7 +1600,6 @@ chart.render();
 <li>Native HTML5 date/time inputs</li>
 <li><a href="https://refreshless.com/nouislider/">noUiSlider</a></li>
 <li><a href="https://simonwep.github.io/pickr/">Pickr</a></li>
-<li><a href="https://www.dropzone.dev/">Dropzone</a></li>
 <li><a href="https://fengyuanchen.github.io/cropperjs/">Cropper.js</a></li>
 </ul>
 <h3>Editors</h3>
@@ -1639,6 +1632,9 @@ chart.render();
         (function () {
             'use strict';
 
+            if (document.documentElement.dataset.nkAssets === 'local') {
+                document.getElementById('asset-edition').textContent = 'This is the local edition. Its scripts, stylesheets and icons load from this server.';
+            }
             // Navigation
             var navLinks = document.querySelectorAll('.nav-link[data-section]');
             var sections = document.querySelectorAll('.doc-section');

@@ -27,7 +27,16 @@ document.addEventListener('DOMContentLoaded', () => {
       viewport.src = 'https://www.openstreetmap.org/export/embed.html?layer=mapnik&bbox=' + encodeURIComponent(box);
     };
     map.addEventListener('change', refresh);
-    document.querySelector('#show-demo-map').addEventListener('click', () => {
+    const show = document.querySelector('#show-demo-map');
+    if (document.documentElement.dataset.nkAssets === 'local') {
+      const coordinates = document.createElement('output');
+      coordinates.className = 'd-block mb-3';
+      const update = () => { coordinates.textContent = map.value.split(',').reverse().join('°, ') + '°'; };
+      map.addEventListener('change', update);
+      show.replaceWith(coordinates);
+      update();
+    }
+    show.addEventListener('click', () => {
       viewport.hidden = false;
       refresh();
     });

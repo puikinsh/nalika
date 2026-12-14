@@ -8,6 +8,7 @@ async function exercise(engine, width, url, remote) {
   const browser = await engine.launch();
   const context = await browser.newContext({ viewport: { width, height: 900 } });
   const p = await context.newPage();
+  await require('./offline.cjs')(p.context());
   const errors = [];
   p.setDefaultTimeout(9000);
   p.on('pageerror', (e) => errors.push(e.message));

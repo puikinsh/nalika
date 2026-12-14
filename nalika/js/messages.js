@@ -594,6 +594,7 @@ window.NalikaMessages = {
   "Component recipes": ["Komponentenbeispiele", "أمثلة المكوّنات"],
   "Light dashboard": ["Helles Dashboard", "لوحة فاتحة"],
   "Dark dashboard": ["Dunkles Dashboard", "لوحة داكنة"],
+  "Builds & offline use": ["Pakete und Offline-Nutzung", "الحزم والاستخدام دون اتصال"],
   "Language guide": ["Sprachoptionen", "دليل اللغة"],
   "Download published alpha.16 ZIP": ["Veröffentlichte alpha.16 als ZIP", "تنزيل النسخة المنشورة alpha.16 بصيغة ZIP"],
   "Return walkthrough": ["Anleitung für Retouren", "شرح المرتجعات"],
@@ -1728,4 +1729,11 @@ window.NalikaMessages = {
   "Page {0}": ["Seite {0}", "الصفحة {0}"],
   "Sort by {0}": ["Nach {0} sortieren", "ترتيب حسب {0}"],
   "Select all rows": ["Alle Zeilen auswählen", "تحديد كل الصفوف"],
+
+  "Move between lists": ["Liste wechseln", "نقل بين القائمتين"],
+  "Image preview only. Open the local asset edition to crop images offline.": ["Nur Vorschau. Die lokale Ausgabe unterstützt das Zuschneiden ohne Internetzugang.", "معاينة الصورة فقط. افتح الإصدار المحلي لاقتصاص الصور دون اتصال."],
+  "Series": ["Datenreihe", "سلسلة"],
+  "Search products": ["Produkte suchen", "البحث عن المنتجات"],
+  "Move up": ["Nach oben", "نقل لأعلى"],
+  "Move down": ["Nach unten", "نقل لأسفل"]
 };

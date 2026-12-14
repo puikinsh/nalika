@@ -2,7 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.21] - Unreleased
+## [4.0.0-alpha.22] - Unreleased
+
+- Added standard and local asset builds, locked browser dependencies, per-package licenses, ZIP checksums and extracted-package verification.
+- Removed unused scripts and styles. Added native product sorting and notifications, offline dashboard charts, a calendar agenda and form fallbacks.
+- Completed the 12-month sample sessions series and matched the offline chart colors to their legends.
+- Added delayed keyboard tests, guide and cache key validation, blocked-host workflows and separate checks for demo inputs in outgoing requests.
+
+## [4.0.0-alpha.21] - Preview
 
 - Added a language picker with English, German and Arabic, automatic reading direction and an independent direction override.
 - Updated workspace and classic dashboard layouts for right-to-left navigation, including drawers, table tools, breadcrumbs, menus and forms.

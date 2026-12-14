@@ -2,7 +2,13 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.21 preview
+## Nalika 4.0.0-alpha.22 preview
+
+[Build the local edition](DEPENDENCIES.md) to run all 86 dashboard pages without third-party requests. Use `npm run build` for the standard ZIP or `npm run build:local` for the self-contained ZIP. Extract into a fresh directory, start `python3 tools/preview.py` there and open [Builds and offline use](http://127.0.0.1:54110/documentation/index.html#distribution). Use HTTP for ES modules.
+
+`npm run test:release` builds twice, compares SHA-256 hashes, opens the extracted packages with external hosts blocked and checks user journeys. The dependency list includes setup and verification instructions.
+
+### Languages and reading direction
 
 Run `npm run preview:locale` with Node.js 22+ and open [Arabic reports](http://127.0.0.1:54110/nalika/reports.html?lang=ar&report=revenue), [German orders](http://127.0.0.1:54110/nalika/orders.html?lang=de) or [English workspace home](http://127.0.0.1:54110/nalika/workspace-home.html?lang=en). Use the globe in the toolbar to switch languages. Arabic opens right to left. You can also choose the reading direction independently.
 
@@ -64,7 +70,7 @@ Choose from Light, Dark and System across all 86 preview pages. Dark is the defa
 
 [Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
-The alpha.21 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
+The alpha.22 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 
@@ -170,7 +176,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 
 - **Bootstrap 6 Alpha 2**: Local CSS and ES module bundle
 - **Zero jQuery**: Page controls use vanilla JavaScript modules
-- **Local Bootstrap**: CSS and JavaScript are in `vendor/bootstrap/6.0.0-alpha.2/`. Widget libraries load from a CDN.
+- **Local Bootstrap**: CSS and JavaScript are in `vendor/bootstrap/6.0.0-alpha.2/`. The standard build uses optional CDN widgets.
 - **No Build Step**: Serve the repository with any static web server.
 - **Light, Dark and System** share a saved preference across dashboards, forms, charts and workspaces.
 - **Fully Responsive**: Mobile-first design with breakpoints at 768px, 992px, and 1169px
@@ -187,9 +193,6 @@ Level up your next project with a premium dashboard. The templates below from [D
 ### UI Components
 
 - **Bootstrap Icons 1.13.1**: Vendored icon CSS and WOFF2 font
-- **SweetAlert2**: Beautiful notification dialogs
-- **AOS**: Scroll-triggered animations
-- **SimpleBar**: Custom scrollbars for sidebar and dropdowns
 
 ### Forms & Input
 
@@ -197,13 +200,11 @@ Level up your next project with a premium dashboard. The templates below from [D
 - **Quill 2.0**: Modern WYSIWYG rich text editor (zero dependencies)
 - **noUiSlider**: Accessible range sliders
 - **Pickr**: Color picker
-- **Dropzone**: Drag-and-drop file uploads
 - **CodeMirror**: In-browser code editor with syntax highlighting
 - **Native HTML5 Inputs**: Date, time, datetime-local, month, week pickers
 
 ### Data & Layout
 
-- **Simple-DataTables**: Sortable, searchable data tables (no jQuery)
 - **Cropper.js**: Image cropping and manipulation
 - **Task board** with drag and drop and keyboard-accessible status controls
 - **Dual List Box**: Transfer items between lists
@@ -237,27 +238,22 @@ These links open the live demo. See the [workspace guide](WORKSPACES.md) for con
 
 ## Technology Stack
 
-Bootstrap is bundled in the repository. Libraries for optional widgets load from a CDN.
+Bootstrap is bundled in the repository. See [the asset inventory](DEPENDENCIES.md) for standard and local builds.
 
 | Library | Version | Purpose |
 | --- | --- | --- |
 | Bootstrap | 6.0.0-alpha.2 | CSS framework + ES module bundle |
 | Bootstrap Icons | 1.13.1 | Icon system |
-| AOS | 2.3.4 | Scroll animations |
-| SimpleBar | 6.2.7 | Custom scrollbars |
 | ApexCharts | 5.3.6 | Dashboard charts |
-| Chart.js | 4.5.0 | Additional charts |
+| Chart.js | 4.5.1 | Additional charts |
 | FullCalendar | 6.1.20 | Calendar |
 | Tom Select | 2.4.6 | Searchable dropdowns |
 | Quill | 2.0.3 | WYSIWYG editor |
-| Dropzone | 5.9.3 | File uploads |
-| Simple-DataTables | 10.1.0 | Data tables |
 | CodeMirror | 5.65.18 | Code editor |
 | Cropper.js | 2.1.0 | Image cropping |
 | noUiSlider | 15.8.1 | Range sliders |
 | Pickr | 1.9.1 | Color picker |
 | SortableJS | 1.15.6 | Dual list box and project tasks |
-| SweetAlert2 | 11.x | Notifications |
 
 ## Project Structure
 

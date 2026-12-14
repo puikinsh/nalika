@@ -4,16 +4,13 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<script src="js/messages.js?v=4.0.0-alpha.21"></script>
-<script src="js/locale.js?v=4.0.0-alpha.21"></script>
+<script src="js/messages.js?v=4.0.0-alpha.22"></script>
+<script src="js/locale.js?v=4.0.0-alpha.22"></script>
 <title>Advanced Form Elements | Nalika - Admin Dashboard</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -23,12 +20,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Tom Select CSS
 		============================================ -->
 <link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.6/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet"/>
@@ -37,7 +28,7 @@
 <link href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css" rel="stylesheet"/>
 <!-- Pickr Color Picker CSS
 		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/themes/nano.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -45,14 +36,14 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.22" name="generator"/><link href="refresh.css?v=4.0.0-alpha.22" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
-<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.22" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.22" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -709,12 +700,6 @@
 <!-- Bootstrap 6.0.0-alpha.2 Bundle
 		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- Tom Select
 		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.6/dist/js/tom-select.complete.min.js"></script>
@@ -723,16 +708,44 @@
 <script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js"></script>
 <!-- Pickr Color Picker
 		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.es5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/pickr.es5.min.js"></script>
 <!-- Advanced Form Init
 		============================================ -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Tom Select
-        new TomSelect('#tomselect-single', { allowEmptyOption: true });
-        new TomSelect('#tomselect-multi', { plugins: ['remove_button'], maxItems: null });
+        if (window.TomSelect) new TomSelect('#tomselect-single', { allowEmptyOption: true });
+        if (window.TomSelect) new TomSelect('#tomselect-multi', { plugins: ['remove_button'], maxItems: null });
 
         // noUiSlider
+        if (!window.noUiSlider) {
+            function range(id, text, value, step, output) {
+                const control = document.createElement('input');
+                control.type = 'range';
+                control.setAttribute('aria-label',NalikaLocale.t(text));
+                control.step = step;
+                control.value = value;
+                control.style.width = '100%';
+                if (id === 'vertical') control.style.cssText = 'writing-mode:vertical-lr;direction:rtl;height:100%';
+                if (output) control.addEventListener('input',()=>{
+                    document.getElementById('slider-'+output).textContent = NalikaLocale.number(+control.value);
+                });
+                document.getElementById('slider-'+id).append(control);
+                return control;
+            }
+            range('basic','Basic Slider:',40,1,'basic-val');
+            range('stepped','Stepped Slider (step: 10):',50,10,'stepped-val');
+            range('vertical','Vertical Slider',60,1);
+            const min=range('range','Minimum',20,1,'range-min');
+            const max=range('range','Maximum',80,1,'range-max');
+            for (const control of [min,max]) control.addEventListener('input',()=>{
+                if (+min.value > +max.value) {
+                    const other = control === min ? max : min;
+                    other.value = control.value;
+                    other.dispatchEvent(new Event('input'));
+                }
+            });
+        } else {
         var sliderBasic = document.getElementById('slider-basic');
         noUiSlider.create(sliderBasic, { start: [40], connect: [true, false], range: { min: 0, max: 100 } });
         var basicVal = document.getElementById('slider-basic-val');
@@ -752,10 +765,21 @@
         var sliderVertical = document.getElementById('slider-vertical');
         noUiSlider.create(sliderVertical, { start: [60], orientation: 'vertical', direction: 'rtl', connect: [true, false], range: { min: 0, max: 100 } });
 
+        }
+
         // Pickr
         var colors = ['#03a9f4', '#24caa1', '#ffc107', '#ec4445'];
         var preview = document.getElementById('color-preview');
         colors.forEach(function(c, i) {
+            if (!window.Pickr) {
+                const input=document.createElement('input');
+                input.type='color';
+                input.value=c;
+                input.setAttribute('aria-label',NalikaLocale.t('Choose a color')+' '+(i+1));
+                input.addEventListener('input',()=>preview.style.backgroundColor=input.value);
+                document.getElementById('pickr-'+(i+1)).append(input);
+                return;
+            }
             Pickr.create({
                 el: '#pickr-' + (i + 1),
                 theme: 'nano',
@@ -774,6 +798,6 @@
     </script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
+<script src="js/main.js?v=4.0.0-alpha.22" type="module"></script>
+<script src="js/shell.js?v=4.0.0-alpha.22" type="module"></script></body>
 </html>

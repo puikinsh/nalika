@@ -70,7 +70,7 @@
   --nk-shadow-xl:  0 16px 48px rgba(0, 0, 0, 0.35);
 
   /* ── Typography ─────────────────────────────── */
-  --nk-font-family: 'Roboto', sans-serif;
+  --nk-font-family: 'Roboto', system-ui, sans-serif;
   --nk-font-xs:     12px;
   --nk-font-sm:     13px;
   --nk-font-base:   14px;

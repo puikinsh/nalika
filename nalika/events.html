@@ -4,17 +4,14 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<script src="js/messages.js?v=4.0.0-alpha.21"></script>
-<script src="js/locale.js?v=4.0.0-alpha.21"></script>
+<script src="js/messages.js?v=4.0.0-alpha.22"></script>
+<script src="js/locale.js?v=4.0.0-alpha.22"></script>
 <title>Events calendar | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -24,18 +21,12 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- main CSS
 		============================================ -->
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
@@ -53,10 +44,10 @@
     .fc .fc-daygrid-event-dot { display:none; }
     .fc .fc-list-event-dot { border-color:inherit; }
     </style>
-<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.22" name="generator"/><link href="refresh.css?v=4.0.0-alpha.22" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.22" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
-<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.22" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.22" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -599,18 +590,12 @@
 <!-- Bootstrap 6.0.0-alpha.2 Bundle
 		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
 <!-- FullCalendar 6.1.20
 		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
+<script src="js/main.js?v=4.0.0-alpha.22" type="module"></script>
 <!-- Calendar Page Init
 		============================================ -->
 <script type="module">
@@ -618,7 +603,7 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
 
     (function () {
         var calendarEl = document.getElementById('calendarPro');
-        if (!calendarEl || typeof FullCalendar === 'undefined') return;
+        if (!calendarEl) return;
 
         /* ── Category colors ─────────────────────── */
         var catColors = {
@@ -662,9 +647,11 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
         ];
 
         /* ── Map to FullCalendar event objects ───── */
+        var sequence = 0;
         var events = demoEvents.map(function (e) {
             var c = catColors[e.category] || catColors.work;
             return {
+                id: String(++sequence),
                 title: e.title,
                 start: e.start,
                 end: e.end,
@@ -691,7 +678,7 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
         }
 
         /* ── Initialize FullCalendar ─────────────── */
-        var calendar = new FullCalendar.Calendar(calendarEl, {
+        var config = {
             initialView: 'dayGridMonth',
             locale: NalikaLocale.locale,
             direction: document.documentElement.dir,
@@ -745,8 +732,9 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
 
                 /* Store ref for delete */
                 document.getElementById('btnDeleteEvent').onclick = function () {
-                    ev.remove();
-                    events = events.filter(function (e) { return e !== info.event; });
+                    events = events.filter(function (e) { return e.id !== ev.id; });
+                    if (ev.remove) ev.remove();
+                    else calendar.refetchEvents();
                     Dialog.getInstance(document.getElementById('eventDetailModal'))?.hide();
                     renderUpcoming();
                 };
@@ -764,8 +752,40 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
             eventsSet: function () {
                 renderUpcoming();
             }
-        });
+        };
 
+        // Preserve the same category, create, detail and delete controls without FullCalendar.
+        function agenda() {
+            const localDate = value => new Date(typeof value === 'string' && value.length === 10 ? value + 'T00:00:00' : value);
+            function render() {
+                calendarEl.classList.add('nk-agenda');
+                calendarEl.replaceChildren();
+                filterEvents(null, items => {
+                    items.sort((a,b) => localDate(a.start) - localDate(b.start));
+                    if (!items.length) calendarEl.textContent = NalikaLocale.t('No upcoming events.');
+                    for (const item of items) {
+                        const row = document.createElement('button');
+                        row.type = 'button';
+                        row.style.setProperty('--marker', item.backgroundColor);
+                        const ev = {...item,start:localDate(item.start),end:item.end && localDate(item.end)};
+                        const time = document.createElement('time');
+                        time.dateTime = ev.start.toISOString();
+                        time.textContent = ev.start.toLocaleString(NalikaLocale.locale,
+                            {dateStyle:'medium',timeStyle:ev.allDay ? undefined : 'short'});
+                        const title = document.createElement('strong');
+                        title.translate = false;
+                        title.dir = 'auto';
+                        title.textContent = ev.title;
+                        row.append(time,title);
+                        row.addEventListener('click', jsEvent => config.eventClick({event:ev,jsEvent}));
+                        calendarEl.append(row);
+                    }
+                });
+                renderUpcoming();
+            }
+            return {render,refetchEvents:render};
+        }
+        var calendar = window.FullCalendar ? new FullCalendar.Calendar(calendarEl, config) : agenda();
         calendar.render();
 
         /* ── "New Event" button ──────────────────── */
@@ -802,6 +822,7 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
             var endVal = document.getElementById('newEventEnd').value;
 
             var newEv = {
+                id: String(++sequence),
                 title: title,
                 start: allDay ? startVal.slice(0, 10) : startVal,
                 end: allDay ? endVal.slice(0, 10) : endVal,
@@ -816,6 +837,11 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
                 }
             };
 
+            if (!startVal || (endVal && endVal < startVal)) {
+                document.getElementById(!startVal ? 'newEventStart' : 'newEventEnd').focus();
+                return;
+            }
+            if (!endVal || newEv.start === newEv.end) newEv.end = null;
             events.push(newEv);
             calendar.refetchEvents();
             Dialog.getInstance(document.getElementById('createEventModal'))?.hide();
@@ -851,13 +877,15 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
                 var s = new Date(e.start);
                 var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
                 var time = e.allDay ? 'All day' : s.toLocaleTimeString(NalikaLocale.locale, { hour: '2-digit', minute: '2-digit' });
+                var name = document.createElement('span');
+                name.textContent = e.title;
                 return '<div class="cal-up-item">' +
                     '<div class="cal-up-date"><span class="day">' + s.getDate() + '</span><span class="mon">' + months[s.getMonth()] + '</span></div>' +
-                    '<div><div class="cal-up-title"><span class="cal-dot me-1" style="background:' + e.backgroundColor + ';"></span>' + e.title + '</div>' +
+                    '<div><div class="cal-up-title"><span class="cal-dot me-1" style="background:' + e.backgroundColor + ';"></span>' + name.innerHTML + '</div>' +
                     '<div class="cal-up-time">' + time + '</div></div></div>';
             }).join('');
         }
     })();
     </script>
-<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.22" type="module"></script></body>
 </html>

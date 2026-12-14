@@ -8,6 +8,7 @@ async function exercise(engine, width, root) {
   const b = await engine.launch();
   try {
     const p = await b.newPage({ viewport: { width, height: 840 }, reducedMotion: 'reduce' });
+    await require('./offline.cjs')(p.context());
     p.setDefaultTimeout(7500);
     const errors = [];
     p.on('pageerror', (err) => errors.push(err.message));
@@ -221,40 +222,37 @@ async function exercise(engine, width, root) {
     await change('en');
     assert.match(await el('.rt-step').innerText(), /Return complete/);
     assert.equal(await el('.rt-events li').count(), 3);
-    // The classic table loads simple-datatables from the CDN. Keep the workspace suite offline-capable.
-    if (process.env.CLASSIC_TABLE === '1') {
-      for (const lang of ['en', 'de', 'ar']) {
-        await p.goto(root + 'data-table.html?lang=' + lang);
-        await el('.datatable-input').waitFor();
-        for (const [col, first, last] of [
-          [4, 15, 899],
-          [5, '2025-01-12', '2026-02-12'],
-          [7, 120, 12500],
+    for (const lang of ['en', 'de', 'ar']) {
+      await p.goto(root + 'data-table.html?lang=' + lang);
+      await el('.datatable-input').waitFor();
+      for (const [col, first, last] of [
+        [4, 15, 899],
+        [5, '2025-01-12', '2026-02-12'],
+        [7, 120, 12500],
+      ]) {
+        const header = '#dataTable th:nth-child(' + col + ')';
+        for (const [sort, value] of [
+          ['ascending', first],
+          ['descending', last],
         ]) {
-          const header = '#dataTable th:nth-child(' + col + ')';
-          for (const [sort, value] of [
-            ['ascending', first],
-            ['descending', last],
-          ]) {
-            await el(header + ' button').click();
-            await el(header + '[aria-sort=' + sort + ']').waitFor();
-            const expected = await p.evaluate(
-              ({ col, value }) =>
-                col === 5
-                  ? NalikaLocale.lang === 'en'
-                    ? value === '2025-01-12'
-                      ? 'Jan 12, 2025'
-                      : 'Feb 12, 2026'
-                    : NalikaLocale.date(value)
-                  : NalikaLocale.money(value),
-              { col, value },
-            );
-            await assertText('#dataTable tbody tr td:nth-child(' + col + ')', expected);
-          }
+          await el(header + ' button').click();
+          await el(header + '[aria-sort=' + sort + ']').waitFor();
+          const expected = await p.evaluate(
+            ({ col, value }) =>
+              col === 5
+                ? NalikaLocale.lang === 'en'
+                  ? value === '2025-01-12'
+                    ? 'Jan 12, 2025'
+                    : 'Feb 12, 2026'
+                  : NalikaLocale.date(value)
+                : NalikaLocale.money(value),
+            { col, value },
+          );
+          await assertText('#dataTable tbody tr td:nth-child(' + col + ')', expected);
         }
       }
-      console.log(engine.name(), width, 'classic price, date and total sorting passed');
     }
+    console.log(engine.name(), width, 'classic price, date and total sorting passed');
     assert.deepEqual(errors, []);
     console.log(engine.name(), width, 'direction override, permissions and cross-language return passed');
   } finally {

@@ -1,4 +1,4 @@
-// Start the preview first. The interactive table and plugin checks need the demo CDNs.
+// Start the preview first.
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
@@ -7,6 +7,7 @@ async function run(engine) {
   const browser = await engine.launch();
   try {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
+    await require('./offline.cjs')(page.context());
     page.setDefaultTimeout(7500);
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -60,6 +61,7 @@ async function run(engine) {
       await find('label[for="profile-name"]').click();
       assert.ok(await find('#profile-name').evaluate(e => e === document.activeElement));
       const first = find('[data-bs-target="#vertGeneral"]');
+      await page.waitForSelector('[data-bs-target="#vertGeneral"][aria-selected="true"]');
       await first.focus();
       for (const id of ['Security', 'Notify', 'Billing', 'General']) {
         await page.keyboard.press('ArrowRight');

@@ -1,11 +1,12 @@
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const base = 'http://127.0.0.1:54110/nalika/';
+const base = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
 async function test(engine, width) {
   const browser = await engine.launch();
   const context = await browser.newContext({ viewport: { width, height: 860 } });
   const p = await context.newPage();
+  await require('./offline.cjs')(p.context());
   const errors = [];
   p.on('pageerror', (err) => errors.push(err.message));
   p.setDefaultTimeout(4500);

@@ -1,3 +1,4 @@
+import { drawSpark } from './local-charts.js?v=4.0.0-alpha.22';
 import { dashboardChart } from './chart-theme.js';
 import { Popover, Tooltip } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 'use strict';
@@ -85,28 +86,6 @@ function initCounters() {
   counters.forEach(function (counter) {
     observer.observe(counter);
   });
-}
-
-/* ─── SimpleBar (replaces mCustomScrollbar) ──────────────────────────── */
-
-function initScrollbars() {
-  document.querySelectorAll('.comment-scrollbar').forEach(function (el) {
-    if (typeof SimpleBar !== 'undefined') {
-      new SimpleBar(el, { autoHide: true });
-    }
-  });
-}
-
-/* ─── AOS (replaces WOW.js + animate.css) ────────────────────────────── */
-
-function initAOS() {
-  if (typeof AOS !== 'undefined') {
-    AOS.init({
-      duration: 800,
-      once: true,
-      offset: 100,
-    });
-  }
 }
 
 /* ─── Swiper Carousel (replaces Owl Carousel) ────────────────────────── */
@@ -211,7 +190,6 @@ function initCalendar() {
 }
 
 function initDashboardCharts() {
-  if (typeof ApexCharts === 'undefined') return;
   var sparkConfigs = [
     { id: 'sparkline22', data: [4200, 4960, 4550, 5130, 4880, 5300, 5600], color: '#00a985' },
     { id: 'sparkline23', data: [31500, 28400, 29100, 33800, 31100, 30900, 34000], color: '#2686d4' },
@@ -226,6 +204,10 @@ function initDashboardCharts() {
   sparkConfigs.forEach(function (cfg) {
     var el = document.getElementById(cfg.id);
     if (el) {
+      if (!window.ApexCharts) {
+        drawSpark(el, cfg.data, cfg.color);
+        return;
+      }
       dashboardChart(el, {
         chart: { type: 'area', height: 60, sparkline: { enabled: true }, background: 'transparent' },
         series: [{ data: cfg.data }],
@@ -240,15 +222,12 @@ function initDashboardCharts() {
 
 /* ─── Initialize Everything ──────────────────────────────────────────── */
 
-// AOS must be initialized outside DOMContentLoaded when scripts are at body bottom
-initAOS();
 
 document.addEventListener('DOMContentLoaded', function () {
   initTooltips();
   initPopovers();
   initScrollToTop();
   initCounters();
-  initScrollbars();
   initProductCarousel();
   initPriceSlider();
   initCalendar();

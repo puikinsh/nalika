@@ -1,0 +1,135 @@
+{
+  "@highlightjs/cdn-assets": {
+    "archive": "https://registry.npmjs.org/@highlightjs/cdn-assets/-/cdn-assets-11.11.1.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/highlight.min.js": "highlight.min.js",
+      "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.11.1/build/styles/github.min.css": "styles/github.min.css"
+    },
+    "integrity": "sha512-VEPdHzwelZ12hEX18BHduqxMZGolcUsrbeokHYxOUIm8X2+M7nx5QPtPeQgRxR9XjhdLv4/7DD5BWOlSrJ3k7Q==",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "11.11.1"
+  },
+  "@simonwep/pickr": {
+    "archive": "https://registry.npmjs.org/@simonwep/pickr/-/pickr-1.9.1.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/pickr.es5.min.js": "dist/pickr.es5.min.js",
+      "https://cdn.jsdelivr.net/npm/@simonwep/pickr@1.9.1/dist/themes/nano.min.css": "dist/themes/nano.min.css"
+    },
+    "integrity": "sha512-fR3qmfAcPf/HSFS7GEnTmZLM3+xERv1+jyMBbzT63ilRRM8veYjI7ELvkHHKk0/du3lHp7uh/FqatjM3646X1g==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "1.9.1"
+  },
+  "chart.js": {
+    "archive": "https://registry.npmjs.org/chart.js/-/chart.js-4.5.1.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js": "dist/chart.umd.min.js"
+    },
+    "integrity": "sha512-GIjfiT9dbmHRiYi6Nl2yFCq7kkwdkp1W/lp2J99rX0yo9tgJGn3lKQATztIjb5tVtevcBtIdICNWqlq5+E8/Pw==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE.md"
+    ],
+    "version": "4.5.1"
+  },
+  "codemirror": {
+    "archive": "https://registry.npmjs.org/codemirror/-/codemirror-5.65.18.tgz",
+    "files": {
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.css": "lib/codemirror.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/codemirror.min.js": "lib/codemirror.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/css/css.min.js": "mode/css/css.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/htmlmixed/htmlmixed.min.js": "mode/htmlmixed/htmlmixed.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/javascript/javascript.min.js": "mode/javascript/javascript.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/mode/xml/xml.min.js": "mode/xml/xml.js",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/theme/dracula.min.css": "theme/dracula.css",
+      "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.18/theme/material-darker.min.css": "theme/material-darker.css"
+    },
+    "integrity": "sha512-Gaz4gHnkbHMGgahNt3CA5HBk5lLQBqmD/pBgeB4kQU6OedZmqMBjlRF0LSrp2tJ4wlLNPm2FfaUd1pDy0mdlpA==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "5.65.18"
+  },
+  "cropperjs": {
+    "archive": "https://registry.npmjs.org/cropperjs/-/cropperjs-2.1.0.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/cropperjs@2.1.0/dist/cropper.min.js": "dist/cropper.min.js"
+    },
+    "integrity": "sha512-SsSDqdVRl+mjbIBkGWlk1gCGcc+HzBqCbH5EQ+1tkAFUdxq2KUGukXF1RqhmvXrrdrX7PDwSUkWgXS7E36KvGQ==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "2.1.0"
+  },
+  "fullcalendar": {
+    "archive": "https://registry.npmjs.org/fullcalendar/-/fullcalendar-6.1.20.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js": "index.global.min.js"
+    },
+    "integrity": "sha512-7lz2P+0YdA86fBTwfr/ducajrM3zUw5o6uoiiYk9xMqcoTf003xBh3mpzW5om9slfAMwGgCBh0KsiYcU1JY1eQ==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE.md"
+    ],
+    "version": "6.1.20"
+  },
+  "nouislider": {
+    "archive": "https://registry.npmjs.org/nouislider/-/nouislider-15.8.1.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css": "dist/nouislider.min.css",
+      "https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js": "dist/nouislider.min.js"
+    },
+    "integrity": "sha512-93TweAi8kqntHJSPiSWQ1o/uZ29VWOmal9YKb6KKGGlCkugaNfAupT7o1qTHqdJvNQ7S0su5rO6qRFCjP8fxtw==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE.md"
+    ],
+    "version": "15.8.1"
+  },
+  "quill": {
+    "archive": "https://registry.npmjs.org/quill/-/quill-2.0.3.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js": "dist/quill.js",
+      "https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css": "dist/quill.snow.css"
+    },
+    "integrity": "sha512-xEYQBqfYx/sfb33VJiKnSJp8ehloavImQ2A6564GAbqG55PGw1dAWUn1MUbQB62t0azawUS2CZZhWCjO8gRvTw==",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "LICENSE",
+      "dist/quill.js.LICENSE.txt"
+    ],
+    "version": "2.0.3"
+  },
+  "sortablejs": {
+    "archive": "https://registry.npmjs.org/sortablejs/-/sortablejs-1.15.6.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js": "Sortable.min.js"
+    },
+    "integrity": "sha512-aNfiuwMEpfBM/CN6LY0ibyhxPfPbyFeBTYJKCvzkJ2GkUpazIt3H+QIPAMHwqQ7tMKaHz1Qj+rJJCqljnf4p3A==",
+    "license": "MIT",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "1.15.6"
+  },
+  "tom-select": {
+    "archive": "https://registry.npmjs.org/tom-select/-/tom-select-2.4.6.tgz",
+    "files": {
+      "https://cdn.jsdelivr.net/npm/tom-select@2.4.6/dist/css/tom-select.bootstrap5.min.css": "dist/css/tom-select.bootstrap5.min.css",
+      "https://cdn.jsdelivr.net/npm/tom-select@2.4.6/dist/js/tom-select.complete.min.js": "dist/js/tom-select.complete.min.js"
+    },
+    "integrity": "sha512-Hhqi15AiTl0+FjaHVTXvUkF3t7x4W5LXUHxLYlzp7r8bcIgGJyz9M+3ZvrHdTRvEmV4EmNyJPbHJJnZOjr5Iig==",
+    "license": "Apache-2.0",
+    "notices": [
+      "LICENSE"
+    ],
+    "version": "2.4.6"
+  }
+}

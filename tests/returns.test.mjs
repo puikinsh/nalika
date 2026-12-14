@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { workspace } from '../nalika/js/workspace/store.mjs';
-import { switchRole } from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.21';
+import { switchRole } from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.22';
 import {
   applyReturn,
   available,
   byId,
   exception,
   returnRows,
-} from '../nalika/js/workspace/return-model.mjs?v=4.0.0-alpha.21';
+} from '../nalika/js/workspace/return-model.mjs?v=4.0.0-alpha.22';
 import { compare } from '../nalika/js/workspace/reports.mjs';
 
 class Memory {

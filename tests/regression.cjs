@@ -1,14 +1,14 @@
 // Check the common shell and demo protections on legacy pages without third-party scripts.
 const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
-const base = 'http://127.0.0.1:54110/nalika/';
+const base = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
 async function test(engine) {
   const browser = await engine.launch();
   try {
     const p = await browser.newPage({ reducedMotion: 'reduce' });
     p.setDefaultTimeout(4500);
     await p.route('**/*', (r) =>
-      r.request().url().startsWith('http://127.0.0.1:54110/') ? r.continue() : r.abort(),
+      r.request().url().startsWith(new URL('../', base).href) ? r.continue() : r.abort(),
     );
     for (const slug of [
       'index',

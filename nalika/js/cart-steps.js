@@ -1,5 +1,5 @@
 import { Tab } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
-import { defaults, money, products, readCart, saveCart, totals, validQty } from './demo-cart.mjs?v=4.0.0-alpha.21';
+import { defaults, money, products, readCart, saveCart, totals, validQty } from './demo-cart.mjs?v=4.0.0-alpha.22';
 
 const rows = document.querySelector('#cart-rows');
 const status = document.querySelector('#cart-message');

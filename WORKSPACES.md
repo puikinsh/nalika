@@ -1,12 +1,16 @@
-# Nalika 4.0.0-alpha.21 preview
+# Nalika 4.0.0-alpha.22 preview
 
-The `locale-rtl-alpha-21` branch includes Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
+The `distribution-alpha-22` branch includes a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
 Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Distribution
+
+[Build and test both editions](DEPENDENCIES.md). To check a package, start the HTTP server in a freshly extracted directory. The standard edition uses optional remote widgets. The bundled edition includes local libraries and native SVG dashboard charts. Both editions keep saved views, reports, support, inventory, credits and permissions in the same workspace model. Serve them on separate ports when comparing demo state.
 
 ## Languages and reading direction
 
@@ -28,7 +32,7 @@ The developer guide is in English. Example articles, record names, code, third-p
 
 ### Tests
 
-Run `npm test` to verify locale selection, placeholder consistency, ISO dates, formatting and page coverage. Install the Playwright browsers and run `npm run test:locale` with the local preview running. Set `BASE` to another preview URL ending in `/nalika/` if needed. Set `STATIC_BASE` to a static preview for the narrow-screen fallback journey. Set `CLASSIC_TABLE=1` to include ascending and descending price, date and total checks in the classic product table. This extra test needs the simple-datatables CDN. The tests cover saved columns and sorting, both report periods, CSV contents, localized search, direction overrides, drawers, focus and a return completed across three languages.
+Run `npm test` to verify locale selection, placeholder consistency, ISO dates, formatting and page coverage. Install the Playwright browsers and run `npm run test:locale` with the local preview running. Set `BASE` to another preview URL ending in `/nalika/` if needed. Set `STATIC_BASE` to a static preview for the narrow-screen fallback journey. The classic table checks exercise native ascending and descending price, date and total sorting in each language. The tests cover saved columns and sorting, both report periods, CSV contents, localized search, direction overrides, drawers, focus and a return completed across three languages.
 
 ## Returns and credits
 

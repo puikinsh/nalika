@@ -35,6 +35,7 @@ async function journey(engine, width, theme) {
     const errors = [];
     context.on('page', (p) => p.on('pageerror', (e) => errors.push(e.message)));
     const p = await context.newPage();
+    await require('./offline.cjs')(p.context());
     const el = (s) => p.locator(s);
     const assertText = async (s, pattern) => assert.match(await el(s).innerText(), pattern);
     const modal = '#workspace-dialog';

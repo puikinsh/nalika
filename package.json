@@ -1,7 +1,7 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.21",
+  "version": "4.0.0-alpha.22",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
@@ -18,7 +18,11 @@
     "test:charts": "node tests/theme-charts.cjs",
     "test:polish": "node tests/polish.cjs",
     "test:builder": "node tests/builder.cjs",
-    "test:classic": "node tests/dashboards.cjs && node tests/classic-examples.cjs"
+    "test:classic": "node tests/dashboards.cjs && node tests/classic-examples.cjs",
+    "build": "python3 tools/package.py",
+    "build:local": "python3 tools/package.py --local",
+    "test:release": "python3 tools/check-release.py",
+    "test:analytics": "node tests/analytics.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

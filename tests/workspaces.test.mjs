@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fixtures, queue } from '../nalika/js/workspace/model.mjs';
-import { compare, periods, csv } from '../nalika/js/workspace/reports.mjs?v=4.0.0-alpha.21';
+import { compare, periods, csv } from '../nalika/js/workspace/reports.mjs?v=4.0.0-alpha.22';
 import { workspace } from '../nalika/js/workspace/store.mjs';
 
 const date = '2026-12-13';

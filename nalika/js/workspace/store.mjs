@@ -1,4 +1,4 @@
-import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.21';
+import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.22';
 
 import {
   seedAccess,
@@ -8,9 +8,9 @@ import {
   requireAccess,
   switchRole,
   assignees,
-} from './access-model.mjs?v=4.0.0-alpha.21';
+} from './access-model.mjs?v=4.0.0-alpha.22';
 
-import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.21';
+import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.22';
 const prefix = 'nalika.workspaces.v13.';
 const readJSON = (value) => {
   try {

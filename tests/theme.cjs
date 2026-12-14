@@ -3,7 +3,7 @@ const { chromium, webkit } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const base = 'http://127.0.0.1:54110/nalika/';
+const base = process.env.BASE || 'http://127.0.0.1:54110/nalika/';
 const source = path.join(__dirname, '..', 'nalika');
 const routes = fs.readdirSync(source).filter(name => name.endsWith('.html'));
 
@@ -19,7 +19,7 @@ async function verify(engine) {
   const context = await browser.newContext({ colorScheme: 'light', reducedMotion: 'reduce' });
   // Classic dashboard widgets use optional CDN assets. Shell controls must also work offline.
   await context.route('**/*', route =>
-    route.request().url().startsWith('http://127.0.0.1:54110/') ? route.continue() : route.abort(),
+    route.request().url().startsWith(new URL('../', base).href) ? route.continue() : route.abort(),
   );
   const page = await context.newPage();
   const errors = [];

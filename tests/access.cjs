@@ -7,6 +7,7 @@ async function exercise(engine, width, root, http) {
   const b = await engine.launch();
   const context = await b.newContext({ viewport: { width, height: 840 }, reducedMotion: 'reduce' });
   const p = await context.newPage();
+  await require('./offline.cjs')(p.context());
   p.setDefaultTimeout(7500);
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
