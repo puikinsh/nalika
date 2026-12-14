@@ -1,5 +1,5 @@
-import { db } from './store.mjs?v=4.0.0-alpha.20';
-import { queue, href, day } from './model.mjs?v=4.0.0-alpha.20';
+import { db } from './store.mjs?v=4.0.0-alpha.21';
+import { queue, href, day } from './model.mjs?v=4.0.0-alpha.21';
 import {
   data,
   activity,
@@ -19,7 +19,7 @@ import {
   icon,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
 export const inbox = () => queue(data, db.read('flags', {}));
 const sections = [
   ['commerce', 'Commerce', 'bag', 'Track sales and fulfill orders.'],
@@ -34,7 +34,7 @@ function log(items) {
     items
       .map(
         (r) =>
-          `<div class="w-row"><div>${link(href(r.kind, r.id), r.title)}<small>${esc(r.id)} · ${esc(new Date(r.time).toLocaleString())}</small></div>${tag(r.kind)}</div>`,
+          `<div class="w-row"><div>${link(href(r.kind, r.id), r.title)}<small>${esc(r.id)} · ${esc(new Date(r.time).toLocaleString(NalikaLocale.locale))}</small></div>${tag(r.kind)}</div>`,
       )
       .join('') || empty('Changes to your records will appear here.')
   );
@@ -131,7 +131,7 @@ export function actions() {
       item
         ? panel(
             item.title,
-            `<div class="w-stack"><p>${esc(item.detail)} · ${esc(item.id)}</p>${item.later ? '<small>Returns ' + esc(new Date(item.until).toLocaleString()) + '</small>' : ''}${tools(button('read', item.read ? 'Mark unread' : 'Mark read', 'check2', item.id), button('snooze', item.later ? 'Unsnooze' : 'Snooze 1 hour', 'clock', item.id))}${go(href(item.kind, item.id), 'Open record', 'arrow-right', true)}</div>`,
+            `<div class="w-stack"><p>${esc(item.detail)} · ${esc(item.id)}</p>${item.later ? '<small>Returns ' + esc(new Date(item.until).toLocaleString(NalikaLocale.locale)) + '</small>' : ''}${tools(button('read', item.read ? 'Mark unread' : 'Mark read', 'check2', item.id), button('snooze', item.later ? 'Unsnooze' : 'Snooze 1 hour', 'clock', item.id))}${go(href(item.kind, item.id), 'Open record', 'arrow-right', true)}</div>`,
             tag(item.kind),
           )
         : panel('Details', empty('No action needed.')),
@@ -172,10 +172,10 @@ export const settings = () =>
     panel(
       'Team & access',
       tools(
-        go('team.html?tab=invitations','Invitations','envelope'),
-        go('team.html?tab=roles','Permissions','shield-check'),
-        go('team.html?tab=sessions','Account sessions','display'),
-        go('team.html?tab=history','Change history','clock-history'),
+        go('team.html?tab=invitations', 'Invitations', 'envelope'),
+        go('team.html?tab=roles', 'Permissions', 'shield-check'),
+        go('team.html?tab=sessions', 'Account sessions', 'display'),
+        go('team.html?tab=history', 'Change history', 'clock-history'),
       ),
     ),
     panel(
@@ -191,7 +191,10 @@ export function appearance() {
     heading(
       'Appearance & layout',
       'Choose a theme for all Nalika pages and customize the workspace layout.',
-      tools(go('workspace-settings.html', 'Settings', 'gear'), go('layout-builder.html', 'Layout builder', 'columns-gap', true)),
+      tools(
+        go('workspace-settings.html', 'Settings', 'gear'),
+        go('layout-builder.html', 'Layout builder', 'columns-gap', true),
+      ),
     ) +
     panel(
       'Preferences',
@@ -209,7 +212,8 @@ export function appearance() {
           <div class="w-sample-main">
             <div class="w-sample-head">Sales <span>+12.5%</span></div>
             <div class="w-sample-bars">${[35, 44, 37, 59, 52, 73, 51, 61, 75, 58, 80, 95]
-              .map(height => `<i style="height:${height}%"></i>`).join('')}</div>
+              .map((height) => `<i style="height:${height}%"></i>`)
+              .join('')}</div>
             <div class="w-sample-row">Orders <b>148</b></div>
             <div class="w-sample-row">Revenue <b>$8,720</b></div>
             <div class="w-sample-row">Customers <b>92</b></div>
@@ -230,8 +234,20 @@ export const starter = () =>
   heading(
     'Starter page',
     'Use this page as a starting point for your own workspace.',
-    tools(go('components.html', 'Component library', 'grid'), go('layout-builder.html', 'Layout builder', 'columns-gap', true)),
-  ) + grid([
-    panel('Standalone project', '<p>Choose your navigation and theme in Layout builder. Export the ZIP and open index.html for a complete store demo. Use starter.html for a blank canvas and paste in any of the five included recipes.</p>', go('layout-builder.html','Build a layout','arrow-right')),
-    panel('Workspace page', '<p>This page uses the shared sidebar, toolbar and workspace data. Edit the starter function in js/workspace/home.mjs to add your content, then use the component library to inspect examples.</p>', go('components.html','View examples','grid')),
+    tools(
+      go('components.html', 'Component library', 'grid'),
+      go('layout-builder.html', 'Layout builder', 'columns-gap', true),
+    ),
+  ) +
+  grid([
+    panel(
+      'Standalone project',
+      '<p>Choose your navigation and theme in Layout builder. Export the ZIP and open index.html for a complete store demo. Use starter.html for a blank canvas and paste in any of the five included recipes.</p>',
+      go('layout-builder.html', 'Build a layout', 'arrow-right'),
+    ),
+    panel(
+      'Workspace page',
+      '<p>This page uses the shared sidebar, toolbar and workspace data. Edit the starter function in js/workspace/home.mjs to add your content, then use the component library to inspect examples.</p>',
+      go('components.html', 'View examples', 'grid'),
+    ),
   ]);

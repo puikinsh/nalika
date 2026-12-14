@@ -25,6 +25,11 @@ function palette() {
 }
 
 export function dashboardChart(element, config) {
+  if (NalikaLocale.lang !== 'en') {
+    if(config.labels) config.labels=config.labels.map(NalikaLocale.t);
+    if(config.xaxis?.categories)config.xaxis.categories=config.xaxis.categories.map(NalikaLocale.t);
+    for(const entry of config.series || [])if(entry?.name)entry.name=NalikaLocale.t(entry.name);
+  }
   function colors() {
     const { light, ink, css } = palette();
     const update = {
@@ -77,6 +82,15 @@ function updateCanvasCharts() {
   Chart.defaults.borderColor = line;
   for (const chart of Object.values(Chart.instances)) {
     const options = chart.options;
+    if(NalikaLocale.lang!=='en'){
+      options.locale=NalikaLocale.locale;
+      if(chart.data.labels)chart.data.labels=chart.data.labels.map(NalikaLocale.t);
+      for(const row of chart.data.datasets)if(row.label)row.label=NalikaLocale.t(row.label);
+      for(const name of ['legend','tooltip'])if(options.plugins[name]){
+        options.plugins[name].rtl=NalikaLocale.rtl;
+        options.plugins[name].textDirection=document.documentElement.dir;
+      }
+    }
     if (options.plugins.legend) options.plugins.legend.labels.color = label;
     for (const scale of Object.values(options.scales || {})) {
       if (scale.ticks) scale.ticks.color = label;
@@ -99,4 +113,4 @@ function updateCanvasCharts() {
 }
 const originals = new WeakMap();
 document.addEventListener('nalika:theme', updateCanvasCharts);
-if (root.dataset.bsTheme === 'light') updateCanvasCharts();
+if (root.dataset.bsTheme === 'light'||NalikaLocale.lang!=='en') updateCanvasCharts();

@@ -1,12 +1,12 @@
 import { dashboardChart } from './chart-theme.js';
-import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.20';
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.20';
-import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.20';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.20';
+import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.21';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.21';
+import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.21';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.21';
 
 const byId = id => document.getElementById(id);
-const number = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
-const dollars = n => '$' + number(n);
+const number = n => n.toLocaleString(NalikaLocale.locale, { maximumFractionDigits: 1 });
+const dollars = n => NalikaLocale.money(n);
 const sum = values => values.reduce((a, b) => a + b, 0);
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const green = '#66e4c3', purple = '#bd9af2', blue = '#03a9f4', red = '#ec4445';
@@ -56,6 +56,9 @@ function spark(el, values) {
 
 function plot(id, type, height, labels, series, colors, extra = {}) {
   const target = byId(id);
+  const monthly = labels === months;
+  labels=labels.map(NalikaLocale.t);
+  series=series.map(item=>({...item,name:NalikaLocale.t(item.name)}));
   if (!window.ApexCharts) {
     // All values remain usable with the CDN blocked.
     target.removeAttribute('role');
@@ -88,7 +91,7 @@ function plot(id, type, height, labels, series, colors, extra = {}) {
         formatter: value => {
           if (typeof value !== 'string') return value;
           if (value.endsWith(':00')) return parseInt(value, 10) % (target.clientWidth < 430 ? 6 : 3) === 0 ? value : '';
-          if (labels === months && target.clientWidth < 415 && months.indexOf(value) % 2 === 1) return '';
+          if (monthly && target.clientWidth < 415 && labels.indexOf(value) % 2 === 1) return '';
           return value;
         },
       },
@@ -145,7 +148,7 @@ function sales() {
   let chart;
   function draw() {
     const { labels, series, currency, unit } = view();
-    const description = series.map(s => s.name).join(' and ') + ' by ' + unit.toLowerCase();
+    const description = NalikaLocale.t(series.map(s => s.name).join(' and ') + ' by ' + unit.toLowerCase());
     byId('performance-heading').textContent = currency ? 'Sales performance' : 'Orders and returns';
     byId('curved-line-chart').setAttribute('aria-label', description);
     byId('nk-chart-status').textContent = description;
@@ -158,10 +161,10 @@ function sales() {
     const max = step * Math.ceil(Math.max(...series[0].data) / step);
     const options = {
       yaxis: { min: 0, max, tickAmount: max / step,
-        labels: { formatter: n => currency ? n ? '$' + number(n / 1000) + 'k' : '$0' : number(n) } },
+        labels: { formatter: n => currency ? NalikaLocale.lang==='en' ? n ? '$' + number(n / 1000) + 'k' : '$0' : NalikaLocale.number(n,{notation:'compact',maximumFractionDigits:1,style:'currency',currency:'USD'}) : number(n) } },
       tooltip: { shared: true, intersect: false, y: { formatter: currency ? dollars : number } },
     };
-    if (chart) chart.updateOptions({ series, xaxis: { categories: labels }, ...options }, true, false);
+    if (chart) chart.updateOptions({ series:series.map(item=>({...item,name:NalikaLocale.t(item.name)})), xaxis: { categories: labels.map(NalikaLocale.t) }, ...options }, true, false);
     else chart = plot('curved-line-chart', 'area', 302, labels, series, [green, purple], options);
   }
   draw();
@@ -258,11 +261,11 @@ if (byId('store-totals')) {
 }
 if (byId('analyticsAudienceChart')) monitoring();
 
-import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.20';
+import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.21';
 function projects() {
   let allowMoves=true;
   const tones = ['sky', 'iris', 'gold', 'mint'];
-  const date = value => new Date(value + 'T00:00:00Z').toLocaleDateString('en-US', {
+  const date = value => new Date(value + 'T00:00:00Z').toLocaleDateString(NalikaLocale.locale, {
     month: 'short', day: 'numeric', timeZone: 'UTC',
   });
   const lanes = byId('dash-lanes');
@@ -368,7 +371,7 @@ function projects() {
       const li = node('li');
       const a = link(href('tasks', task.id), task.name);
       a.append(node('small', event.title));
-      li.append(a, node('small', new Date(event.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })));
+      li.append(a, node('small', new Date(event.time).toLocaleTimeString(NalikaLocale.locale, { hour: '2-digit', minute: '2-digit' })));
       recent.append(li);
     }
     const heading = recent.closest('section').querySelector('h2');

@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
+<script src="js/messages.js?v=4.0.0-alpha.21"></script>
+<script src="js/locale.js?v=4.0.0-alpha.21"></script>
 <title>Data Table | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -38,13 +40,14 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.20" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
-<meta content="Nalika 4.0.0-alpha.20" name="generator"/><link href="refresh.css?v=4.0.0-alpha.20" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.20" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.20" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -482,15 +485,16 @@
 <th data-sortable="false">Action</th>
 </tr>
 </thead>
+<!-- Numeric sort keys stay independent of locale. Date keys use YYYYMMDD. -->
 <tbody>
 <tr>
 <td>1</td>
 <td>Wireless Mouse</td>
 <td>In Stock</td>
-<td>$29</td>
-<td>Jan 12, 2025</td>
+<td data-order="29">$29</td>
+<td data-order="20250112">Jan 12, 2025</td>
 <td>Active</td>
-<td>$4,350</td>
+<td data-order="4350">$4,350</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -498,10 +502,10 @@
 <td>2</td>
 <td>USB-C Keyboard</td>
 <td>In Stock</td>
-<td>$59</td>
-<td>Feb 03, 2025</td>
+<td data-order="59">$59</td>
+<td data-order="20250203">Feb 03, 2025</td>
 <td>Active</td>
-<td>$7,080</td>
+<td data-order="7080">$7,080</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -509,10 +513,10 @@
 <td>3</td>
 <td>27" 4K Monitor</td>
 <td>Low Stock</td>
-<td>$449</td>
-<td>Mar 18, 2025</td>
+<td data-order="449">$449</td>
+<td data-order="20250318">Mar 18, 2025</td>
 <td>Active</td>
-<td>$12,500</td>
+<td data-order="12500">$12,500</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -520,10 +524,10 @@
 <td>4</td>
 <td>Ergonomic Office Chair</td>
 <td>In Stock</td>
-<td>$299</td>
-<td>Apr 25, 2025</td>
+<td data-order="299">$299</td>
+<td data-order="20250425">Apr 25, 2025</td>
 <td>Active</td>
-<td>$8,970</td>
+<td data-order="8970">$8,970</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -531,10 +535,10 @@
 <td>5</td>
 <td>Webcam HD 1080p</td>
 <td>Out of Stock</td>
-<td>$79</td>
-<td>May 09, 2025</td>
+<td data-order="79">$79</td>
+<td data-order="20250509">May 09, 2025</td>
 <td>Inactive</td>
-<td>$3,160</td>
+<td data-order="3160">$3,160</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -542,10 +546,10 @@
 <td>6</td>
 <td>USB Hub 7-Port</td>
 <td>In Stock</td>
-<td>$35</td>
-<td>Jun 14, 2025</td>
+<td data-order="35">$35</td>
+<td data-order="20250614">Jun 14, 2025</td>
 <td>Active</td>
-<td>$2,100</td>
+<td data-order="2100">$2,100</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -553,10 +557,10 @@
 <td>7</td>
 <td>Noise-Cancelling Headset</td>
 <td>In Stock</td>
-<td>$189</td>
-<td>Jul 22, 2025</td>
+<td data-order="189">$189</td>
+<td data-order="20250722">Jul 22, 2025</td>
 <td>Active</td>
-<td>$9,450</td>
+<td data-order="9450">$9,450</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -564,10 +568,10 @@
 <td>8</td>
 <td>Laptop Stand Aluminum</td>
 <td>Low Stock</td>
-<td>$45</td>
-<td>Aug 05, 2025</td>
+<td data-order="45">$45</td>
+<td data-order="20250805">Aug 05, 2025</td>
 <td>Pending</td>
-<td>$1,350</td>
+<td data-order="1350">$1,350</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -575,10 +579,10 @@
 <td>9</td>
 <td>Mechanical Keyboard RGB</td>
 <td>In Stock</td>
-<td>$129</td>
-<td>Sep 11, 2025</td>
+<td data-order="129">$129</td>
+<td data-order="20250911">Sep 11, 2025</td>
 <td>Active</td>
-<td>$6,450</td>
+<td data-order="6450">$6,450</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -586,10 +590,10 @@
 <td>10</td>
 <td>Desk Lamp LED</td>
 <td>In Stock</td>
-<td>$42</td>
-<td>Oct 30, 2025</td>
+<td data-order="42">$42</td>
+<td data-order="20251030">Oct 30, 2025</td>
 <td>Active</td>
-<td>$2,520</td>
+<td data-order="2520">$2,520</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -597,10 +601,10 @@
 <td>11</td>
 <td>External SSD 1TB</td>
 <td>In Stock</td>
-<td>$89</td>
-<td>Nov 15, 2025</td>
+<td data-order="89">$89</td>
+<td data-order="20251115">Nov 15, 2025</td>
 <td>Active</td>
-<td>$5,340</td>
+<td data-order="5340">$5,340</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -608,10 +612,10 @@
 <td>12</td>
 <td>Wireless Charger Pad</td>
 <td>Out of Stock</td>
-<td>$25</td>
-<td>Dec 01, 2025</td>
+<td data-order="25">$25</td>
+<td data-order="20251201">Dec 01, 2025</td>
 <td>Inactive</td>
-<td>$750</td>
+<td data-order="750">$750</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -619,10 +623,10 @@
 <td>13</td>
 <td>Graphics Tablet</td>
 <td>In Stock</td>
-<td>$249</td>
-<td>Dec 20, 2025</td>
+<td data-order="249">$249</td>
+<td data-order="20251220">Dec 20, 2025</td>
 <td>Active</td>
-<td>$7,470</td>
+<td data-order="7470">$7,470</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -630,10 +634,10 @@
 <td>14</td>
 <td>Surge Protector 8-Outlet</td>
 <td>In Stock</td>
-<td>$32</td>
-<td>Jan 08, 2026</td>
+<td data-order="32">$32</td>
+<td data-order="20260108">Jan 08, 2026</td>
 <td>Active</td>
-<td>$1,920</td>
+<td data-order="1920">$1,920</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -641,10 +645,10 @@
 <td>15</td>
 <td>Ultrawide Monitor 34"</td>
 <td>Low Stock</td>
-<td>$899</td>
-<td>Jan 19, 2026</td>
+<td data-order="899">$899</td>
+<td data-order="20260119">Jan 19, 2026</td>
 <td>Pending</td>
-<td>$10,788</td>
+<td data-order="10788">$10,788</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -652,10 +656,10 @@
 <td>16</td>
 <td>Cable Management Kit</td>
 <td>In Stock</td>
-<td>$15</td>
-<td>Jan 28, 2026</td>
+<td data-order="15">$15</td>
+<td data-order="20260128">Jan 28, 2026</td>
 <td>Active</td>
-<td>$450</td>
+<td data-order="450">$450</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -663,10 +667,10 @@
 <td>17</td>
 <td>Standing Desk Converter</td>
 <td>In Stock</td>
-<td>$349</td>
-<td>Feb 02, 2026</td>
+<td data-order="349">$349</td>
+<td data-order="20260202">Feb 02, 2026</td>
 <td>Active</td>
-<td>$6,980</td>
+<td data-order="6980">$6,980</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -674,10 +678,10 @@
 <td>18</td>
 <td>Bluetooth Speaker</td>
 <td>Out of Stock</td>
-<td>$65</td>
-<td>Feb 05, 2026</td>
+<td data-order="65">$65</td>
+<td data-order="20260205">Feb 05, 2026</td>
 <td>Inactive</td>
-<td>$1,950</td>
+<td data-order="1950">$1,950</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -685,10 +689,10 @@
 <td>19</td>
 <td>Desk Mat XXL</td>
 <td>In Stock</td>
-<td>$28</td>
-<td>Feb 08, 2026</td>
+<td data-order="28">$28</td>
+<td data-order="20260208">Feb 08, 2026</td>
 <td>Active</td>
-<td>$840</td>
+<td data-order="840">$840</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -696,10 +700,10 @@
 <td>20</td>
 <td>Monitor Arm Dual</td>
 <td>Low Stock</td>
-<td>$119</td>
-<td>Feb 10, 2026</td>
+<td data-order="119">$119</td>
+<td data-order="20260210">Feb 10, 2026</td>
 <td>Pending</td>
-<td>$3,570</td>
+<td data-order="3570">$3,570</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -707,10 +711,10 @@
 <td>21</td>
 <td>Webcam Light Ring</td>
 <td>In Stock</td>
-<td>$22</td>
-<td>Feb 12, 2026</td>
+<td data-order="22">$22</td>
+<td data-order="20260212">Feb 12, 2026</td>
 <td>Active</td>
-<td>$120</td>
+<td data-order="120">$120</td>
 <td class="datatable-ct"><i aria-hidden="true" class="bi bi-check"></i>
 </td>
 </tr>
@@ -750,7 +754,7 @@
 <script src="https://cdn.jsdelivr.net/npm/simple-datatables@10.1.0"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.20" type="module"></script>
+<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
 <!-- DataTable init
 		============================================ -->
 <script>
@@ -764,11 +768,11 @@
         searchable: true,
         sortable: true,
         labels: {
-          placeholder: 'Search...',
-          perPage: 'Entries per page',
-          noRows: 'No entries found',
-          noResults: 'No entries match your search',
-          info: 'Showing {start} to {end} of {rows} entries'
+          placeholder: NalikaLocale.t('Search...'),
+          perPage: NalikaLocale.t('Entries per page'),
+          noRows: NalikaLocale.t('No entries found'),
+          noResults: NalikaLocale.t('No entries match your search'),
+          info: NalikaLocale.t('Showing {start} to {end} of {rows} entries')
         },
         classes: {
           active: 'active',
@@ -781,5 +785,5 @@
       });
     });
     </script>
-<script src="js/shell.js?v=4.0.0-alpha.20" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
 </html>

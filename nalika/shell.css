@@ -93,7 +93,7 @@ body.nalika-refresh {
 
 .nk-skip-link {
   position: fixed;
-  inset: .75rem auto auto .75rem;
+  inset-block-start: .75rem; inset-inline-start: .75rem;
   z-index: 1100;
   padding: .65rem .9rem;
   border-radius: .5rem;
@@ -112,7 +112,7 @@ body.nalika-refresh {
   display: flex;
   position: fixed;
   z-index: 1030;
-  inset: 0 auto 0 0;
+  inset-block: 0; inset-inline-start: 0;
   width: var(--nk-sidebar-width);
   flex-direction: column;
   gap: .875rem;
@@ -152,7 +152,7 @@ body.nalika-refresh {
 .nk-navigation-links { display: grid; padding-block: .18rem .35rem; }
 .nk-navigation-links a {
   color: var(--nk-muted);
-  padding: .45rem .6rem .45rem 2.05rem;
+  padding: .45rem .6rem; padding-inline-start: 2.05rem;
   font-size: .85rem;
   border-radius: .5rem;
   line-height: 1.35;
@@ -242,7 +242,7 @@ body.nalika-refresh {
   font-size: .75rem;
   font-weight: 700;
 }
-.nk-unread { position: absolute; top: .55rem; right: .58rem; width: .36rem; height: .36rem; background: var(--nk-accent); border-radius: 50%; }
+.nk-unread { position: absolute; top: .55rem; inset-inline-end: .58rem; width: .36rem; height: .36rem; background: var(--nk-accent); border-radius: 50%; }
 .nk-menu-anchor { position: relative; }
 .nk-pop-menu {
   --bs-menu-bg: var(--nk-surface);
@@ -310,7 +310,7 @@ body.nalika-refresh {
 .nk-table-dark { color-scheme: dark; }
 .nk-flow-root { display: flow-root; }
 .nk-alert-dismissible { position: relative; padding-inline-end: 3rem; }
-.nk-alert-dismissible .btn-close { position: absolute; inset: .75rem .75rem auto auto; }
+.nk-alert-dismissible .btn-close { position: absolute; inset-block-start: .75rem; inset-inline-end: .75rem; }
 .nk-check-field, .nk-check-inline { display: flex; gap: .45rem; align-items: center; }
 .nk-check-inline { display: inline-flex; margin-inline-end: .75rem; }
 .nk-check-field label { margin: 0; }
@@ -632,7 +632,7 @@ body.nalika-refresh {
 .nk-inbox-badge {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   padding: 1px 5px;
   line-height: 1.35;
   border-radius: 20px;

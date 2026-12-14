@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
+<script src="js/messages.js?v=4.0.0-alpha.21"></script>
+<script src="js/locale.js?v=4.0.0-alpha.21"></script>
 <title>Events calendar | Nalika - Material Admin Template</title>
 <meta content="" name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -33,7 +35,7 @@
 <link href="css/main.css" rel="stylesheet"/>
 <!-- style CSS
 		============================================ -->
-<link href="style.css?v=4.0.0-alpha.20" rel="stylesheet"/>
+<link href="style.css?v=4.0.0-alpha.21" rel="stylesheet"/>
 <!-- responsive CSS
 		============================================ -->
 <link href="css/responsive.css" rel="stylesheet"/>
@@ -51,9 +53,10 @@
     .fc .fc-daygrid-event-dot { display:none; }
     .fc .fc-list-event-dot { border-color:inherit; }
     </style>
-<meta content="Nalika 4.0.0-alpha.20" name="generator"/><link href="refresh.css?v=4.0.0-alpha.20" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.20" rel="stylesheet"/>
+<meta content="Nalika 4.0.0-alpha.21" name="generator"/><link href="refresh.css?v=4.0.0-alpha.21" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.21" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
-<link href="components.css?v=4.0.0-alpha.20" rel="stylesheet">
+<link href="components.css?v=4.0.0-alpha.21" rel="stylesheet">
+<link href="locale.css?v=4.0.0-alpha.21" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -607,7 +610,7 @@
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js"></script>
 <!-- main JS
 		============================================ -->
-<script src="js/main.js?v=4.0.0-alpha.20" type="module"></script>
+<script src="js/main.js?v=4.0.0-alpha.21" type="module"></script>
 <!-- Calendar Page Init
 		============================================ -->
 <script type="module">
@@ -690,17 +693,19 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
         /* ── Initialize FullCalendar ─────────────── */
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
+            locale: NalikaLocale.locale,
+            direction: document.documentElement.dir,
             headerToolbar: {
                 left: 'prev,next today',
                 center: 'title',
                 right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
             },
             buttonText: {
-                today: 'Today',
-                month: 'Month',
-                week: 'Week',
-                day: 'Day',
-                list: 'List'
+                today: NalikaLocale.t('Today'),
+                month: NalikaLocale.t('Month'),
+                week: NalikaLocale.t('Week'),
+                day: NalikaLocale.t('Day'),
+                list: NalikaLocale.t('List')
             },
             height: 'auto',
             editable: true,
@@ -729,12 +734,12 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
                 var opts = { weekday: 'short', month: 'short', day: 'numeric' };
                 var timeStr = '';
                 if (ev.allDay) {
-                    timeStr = ev.start.toLocaleDateString(undefined, opts);
-                    if (ev.end) timeStr += ' — ' + new Date(ev.end - 86400000).toLocaleDateString(undefined, opts);
+                    timeStr = ev.start.toLocaleDateString(NalikaLocale.locale, opts);
+                    if (ev.end) timeStr += ' — ' + new Date(ev.end - 86400000).toLocaleDateString(NalikaLocale.locale, opts);
                 } else {
                     var tOpts = { hour: '2-digit', minute: '2-digit' };
-                    timeStr = ev.start.toLocaleDateString(undefined, opts) + ', ' + ev.start.toLocaleTimeString(undefined, tOpts);
-                    if (ev.end) timeStr += ' — ' + ev.end.toLocaleTimeString(undefined, tOpts);
+                    timeStr = ev.start.toLocaleDateString(NalikaLocale.locale, opts) + ', ' + ev.start.toLocaleTimeString(NalikaLocale.locale, tOpts);
+                    if (ev.end) timeStr += ' — ' + ev.end.toLocaleTimeString(NalikaLocale.locale, tOpts);
                 }
                 document.getElementById('detailTime').textContent = timeStr;
 
@@ -845,7 +850,7 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
             container.innerHTML = upcoming.map(function (e) {
                 var s = new Date(e.start);
                 var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-                var time = e.allDay ? 'All day' : s.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                var time = e.allDay ? 'All day' : s.toLocaleTimeString(NalikaLocale.locale, { hour: '2-digit', minute: '2-digit' });
                 return '<div class="cal-up-item">' +
                     '<div class="cal-up-date"><span class="day">' + s.getDate() + '</span><span class="mon">' + months[s.getMonth()] + '</span></div>' +
                     '<div><div class="cal-up-title"><span class="cal-dot me-1" style="background:' + e.backgroundColor + ';"></span>' + e.title + '</div>' +
@@ -854,5 +859,5 @@ import { Dialog } from '../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.mi
         }
     })();
     </script>
-<script src="js/shell.js?v=4.0.0-alpha.20" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.21" type="module"></script></body>
 </html>

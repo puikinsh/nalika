@@ -13,7 +13,7 @@ export const products = {
 const key = 'nalika.demo-cart.v1';
 export const defaults = () => ({ headphones: 2, watch: 1, stand: 3, hub: 2, keys: 1 });
 export const validQty = (n) => Number.isInteger(n) && n > 0 && n <= 99;
-export const money = (cents) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+export const money = (cents) => (cents / 100).toLocaleString(globalThis.NalikaLocale?.locale || 'en-US', { style: 'currency', currency: 'USD', currencyDisplay:globalThis.NalikaLocale?.lang==='ar'?'code':'symbol' });
 
 export function totals(cart) {
   let count = 0;

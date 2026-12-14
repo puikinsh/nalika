@@ -2,7 +2,15 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.20 preview
+## Nalika 4.0.0-alpha.21 preview
+
+Run `npm run preview:locale` with Node.js 22+ and open [Arabic reports](http://127.0.0.1:54110/nalika/reports.html?lang=ar&report=revenue), [German orders](http://127.0.0.1:54110/nalika/orders.html?lang=de) or [English workspace home](http://127.0.0.1:54110/nalika/workspace-home.html?lang=en). Use the globe in the toolbar to switch languages. Arabic opens right to left. You can also choose the reading direction independently.
+
+Try saving a filtered view in Orders, then switch languages and reopen it. The same records and USD totals appear with local formatting. [Read about language settings, CSVs and tests](WORKSPACES.md#languages-and-reading-direction).
+
+![Nalika orders with Arabic labels and right-to-left navigation](screenshots/nalika-rtl.png)
+
+### Returns and credits
 
 Run `npm run preview:returns` with Node.js 22+ and open [ticket TKT-706](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-706). Slate Logistics wants to return one of two desk lights. Choose **Start return**, keep one unit and select **Create return**. Receive the light, restock it and issue a $78 account credit. Follow the links to the order, inventory and customer timeline. All changes stay in this browser. No refund or email is sent.
 
@@ -56,7 +64,7 @@ Choose from Light, Dark and System across all 86 preview pages. Dark is the defa
 
 [Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
-The alpha.20 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
+The alpha.21 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 

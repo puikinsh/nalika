@@ -1,6 +1,6 @@
-import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.20';
-import { db, relevant } from './store.mjs?v=4.0.0-alpha.20';
-import { periods } from './reports.mjs?v=4.0.0-alpha.20';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.21';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.21';
+import { periods } from './reports.mjs?v=4.0.0-alpha.21';
 import {
   page,
   data,
@@ -13,25 +13,26 @@ import {
   flash,
   record,
   esc,
-} from './ui.mjs?v=4.0.0-alpha.20';
-import * as insight from './insights.mjs?v=4.0.0-alpha.20';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.20';
-import * as home from './home.mjs?v=4.0.0-alpha.20';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.20';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
+import * as insight from './insights.mjs?v=4.0.0-alpha.21';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.21';
+import * as home from './home.mjs?v=4.0.0-alpha.21';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.21';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.21';
 import {
   connectTable,
+  localizedFilters,
   restoreView,
   saveView,
   tableAction,
   removeView,
   hideFields,
-} from './data-grid.mjs?v=4.0.0-alpha.20';
+} from './data-grid.mjs?v=4.0.0-alpha.21';
 
-import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.20';
-import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.20';
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.21';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.21';
 
-import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.20';
+import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.21';
 const screens = {
   returns: returnsPage,
   'workspace-home': home.home,
@@ -244,7 +245,7 @@ function submit(f) {
   if (writeScopes[type]) requireAccess(previewRole(), writeScopes[type], db.load().data);
   switch (type) {
     case 'filter':
-      return navigate(params({ ...v, p: '' }));
+      return navigate(params({ ...localizedFilters(v), p: '' }));
     case 'dates':
       if (!periods(v.from, v.to)) throw Error('Choose a valid start date on or before the end date.');
       return navigate(params({ from: v.from, to: v.to, period: 'current' }));
@@ -340,7 +341,7 @@ document.addEventListener('change', (e) =>
     if (t.hasAttribute('data-query')) {
       const fields = t.form?.dataset.form === 'filter' ? values(t.form) : { [t.name]: t.value };
       if (t.name === 'status') fields.open = '';
-      navigate(params({ ...fields, p: '' }));
+      navigate(params({ ...localizedFilters(fields), p: '' }));
     }
     if (t.dataset.move) move(t.dataset.move, t.dataset.id, t.value);
     if (t.form?.dataset.form === 'dates') {

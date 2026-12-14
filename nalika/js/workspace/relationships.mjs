@@ -1,4 +1,4 @@
-import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.20';
+import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.21';
 import {
   data,
   q,
@@ -31,12 +31,12 @@ import {
   customer,
   options,
   filtered,
-} from './ui.mjs?v=4.0.0-alpha.20';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.20';
-import { table } from './tables.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.21';
+import { table } from './tables.mjs?v=4.0.0-alpha.21';
 
-import { assignees } from './access-model.mjs?v=4.0.0-alpha.20';
-import { ticketOrders, customerCredits } from './returns.mjs?v=4.0.0-alpha.20';
+import { assignees } from './access-model.mjs?v=4.0.0-alpha.21';
+import { ticketOrders, customerCredits } from './returns.mjs?v=4.0.0-alpha.21';
 function owners(current, allowUnassigned = false) {
   const active = assignees(data);
   if (allowUnassigned) active.unshift('Unassigned');
@@ -233,7 +233,7 @@ export function ticket() {
             t.messages
               .map(
                 (m) =>
-                  `<article class="w-note"><strong>You · ${date(m.date)}</strong><p>${esc(m.body)}</p></article>`,
+                  `<article class="w-note"><strong>You · ${date(m.date)}</strong><p translate="no" dir="auto">${esc(m.body)}</p></article>`,
               )
               .join('') +
             form(
@@ -269,7 +269,7 @@ function board(kind, rows, key, lanes) {
           .map(
             (r) => `<article draggable="true" data-record="${esc(r.id)}">
       ${link(href(kind, r.id), r.name)}<small>${kind === 'deals' ? esc(customer(r.customer).name) : esc(record('projects', r.project).name)}</small>
-      <div class="w-between"><b>${kind === 'deals' ? money(r.amount) : esc(r.id)}</b><small>${date(r.date).split(',')[0]}</small></div>
+      <div class="w-between"><b>${kind === 'deals' ? money(r.amount) : esc(r.id)}</b><small>${NalikaLocale.date(r.date, 'short')}</small></div>
       <small>${esc(r.owner)}</small><select aria-label="Move ${esc(r.name)}" data-move="${kind}" data-id="${esc(r.id)}">${options(lanes, lane)}</select></article>`,
           )
           .join('') || empty('No records')

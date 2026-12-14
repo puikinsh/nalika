@@ -1,5 +1,5 @@
-import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.20';
-import { compare } from './reports.mjs?v=4.0.0-alpha.20';
+import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.21';
+import { compare } from './reports.mjs?v=4.0.0-alpha.21';
 import {
   data,
   q,
@@ -30,11 +30,11 @@ import {
   field,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.20';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.20';
-import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.21';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.21';
 
-import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.20';
+import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.21';
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>
   value == null
@@ -42,7 +42,7 @@ const format = ({ value, unit }) =>
     : unit === 'money'
       ? money(value)
       : unit === 'percent'
-        ? value.toFixed(1) + '%'
+        ? NalikaLocale.percent(value)
         : value;
 const list = (rows, keys) => table('orders', rows, keys);
 const reportLink = (report) => go('reports.html?report=' + report, 'Reports', 'bar-chart');
@@ -62,7 +62,11 @@ export function reportPage() {
       old.value == null || c.value == null
         ? '—'
         : (diff > 0 ? '+' : '') +
-          (c.unit === 'money' ? money(diff) : c.unit === 'percent' ? diff.toFixed(1) + ' pp' : diff);
+          (c.unit === 'money'
+            ? money(diff)
+            : c.unit === 'percent'
+              ? NalikaLocale.number(diff, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' pp'
+              : diff);
     return `<a class="w-stat ${i === index ? 'w-selected' : ''}" href="${esc(reportUrl({ metric: c.id, period: 'current' }))}"><div>${c.label}${icon('arrow-up-right')}</div><strong>${format(c)}</strong><small>${change} · Previous ${format(old)}</small></a>`;
   });
   const values = [current[index], previous[index]];
@@ -92,7 +96,12 @@ export function reportPage() {
       table(selected.kind, selected.rows),
       tools(
         ...['current', 'previous'].map((id) =>
-          go(reportUrl({ period: id }), id === 'current' ? 'Current' : 'Previous', '', period === id),
+          go(
+            reportUrl({ period: id }),
+            id === 'current' ? 'Current' : NalikaLocale.lang === 'en' ? 'Previous' : 'Previous period',
+            '',
+            period === id,
+          ),
         ),
       ),
     )
@@ -154,7 +163,7 @@ export function commerce() {
   const points = Array.from({ length: range() }, (_, i) => {
     const d = day(1 - range() + i);
     return {
-      label: date(d).split(',')[0],
+      label: NalikaLocale.date(d, 'short'),
       value: sum(
         sales.filter((r) => r.date === d),
         'total',
@@ -300,7 +309,7 @@ export function billing() {
     d.setUTCMonth(d.getUTCMonth() - months + i + 2);
     const end = i === months - 1 ? day() : day(-1, d.toISOString().slice(0, 10));
     return {
-      label: new Date(end).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+      label: NalikaLocale.date(end, 'month'),
       value: recurring(data.customers.filter((c) => !c.trial && c.start <= end && (!c.end || c.end > end))),
     };
   });

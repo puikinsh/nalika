@@ -1,0 +1,419 @@
+/* Locale picker. Keep the dialog independent of the dashboard and classic form styles. */
+.nk-language {
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.nk-language-alone {
+  position: absolute;
+  inset-block-start: 0.82rem;
+  inset-inline-end: 4rem;
+  z-index: 20;
+  background: var(--nk-surface);
+  border: 1px solid var(--nk-line);
+}
+#nk-language-dialog {
+  width: min(28rem, 94vw);
+  max-height: 92dvh;
+  background: var(--nk-surface);
+  color: var(--nk-text);
+  border: 1px solid var(--nk-control-line);
+  border-radius: 1rem;
+  margin: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  box-shadow: 0 12px 64px #01081733;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow: auto;
+}
+#nk-language-dialog::backdrop {
+  background: #010818a8;
+}
+#nk-language-dialog form {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+#nk-language-dialog :is(header, footer, .nk-dir-group, .nk-lang-choice) {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+#nk-language-dialog header {
+  justify-content: space-between;
+}
+#nk-language-dialog h2 {
+  color: inherit;
+  margin: 0;
+  font-size: 1.23rem;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+#nk-language-dialog fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+#nk-language-dialog legend {
+  font-weight: 620;
+  font-size: 0.88rem;
+  margin: 0 0 0.58rem;
+  float: none;
+  color: var(--nk-muted);
+}
+#nk-language-dialog label {
+  position: relative;
+  cursor: pointer;
+  background: var(--nk-inset);
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-control-radius);
+  padding: 0.73rem 0.85rem;
+  margin: 0;
+  font-weight: 550;
+  min-height: 44px;
+  color: var(--nk-text);
+}
+#nk-language-dialog input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+#nk-language-dialog label:hover {
+  border-color: var(--nk-control-line);
+}
+#nk-language-dialog label:has(input:checked) {
+  background: color-mix(in srgb, var(--nk-accent) 9%, var(--nk-surface));
+  border-color: var(--nk-accent);
+}
+#nk-language-dialog label:has(input:focus-visible) {
+  outline: 2px solid var(--nk-blue);
+  outline-offset: 2px;
+}
+#nk-language-dialog .nk-lang-choice + .nk-lang-choice {
+  margin-block-start: 0.5rem;
+}
+#nk-language-dialog .nk-lang-choice > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.22rem 0.7rem;
+  flex: auto;
+  direction: inherit;
+}
+#nk-language-dialog small,
+#nk-language-dialog p {
+  color: var(--nk-muted);
+  font-size: 0.84rem;
+  margin: 0;
+  line-height: 1.5;
+}
+#nk-language-dialog .nk-lang-choice i {
+  color: var(--nk-accent);
+  font-size: 1.05rem;
+}
+#nk-language-dialog .nk-lang-choice:not(:has(:checked)) i {
+  visibility: hidden;
+}
+#nk-language-dialog .nk-dir-group {
+  gap: 0.42rem;
+  align-items: stretch;
+}
+#nk-language-dialog .nk-dir-group label {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 0.42rem 0.25rem;
+  font-size: 0.82rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#nk-language-dialog footer {
+  justify-content: flex-end;
+}
+#nk-language-dialog footer button {
+  font: inherit;
+  color: inherit;
+  min-height: var(--nk-control-height);
+  background: var(--nk-inset);
+  border-radius: var(--nk-control-radius);
+  border: 1px solid var(--nk-control-line);
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+}
+#nk-language-dialog [type='submit'] {
+  background: var(--nk-accent);
+  border-color: var(--nk-accent);
+  color: var(--nk-on-accent);
+}
+@media (max-width: 850px) {
+  .nk-language span,
+  .nk-topbar .nk-account-name,
+  .nk-search-trigger :is(span, kbd) {
+    display: none;
+  }
+  .nk-topbar .nk-search-trigger {
+    min-width: 40px;
+    justify-content: center;
+    background: transparent;
+    border-color: transparent;
+  }
+}
+@media (max-width: 439px) {
+  .nk-topbar .nk-topbar-brand {
+    display: none;
+  }
+  .nk-topbar-left,
+  .nk-topbar-actions {
+    gap: 0.06rem;
+  }
+}
+@media (max-width: 359px) {
+  .nk-topbar .nk-icon-button {
+    min-width: 35px;
+    padding-inline: 0.15rem;
+  }
+  .nk-topbar {
+    padding-inline: 0.25rem;
+    gap: 0.08rem;
+  }
+}
+@media (max-width: 415px) {
+  .studio .studio-brand h1 {
+    display: none;
+  }
+  .studio .studio-tools {
+    gap: 4px;
+  }
+}
+
+/* Read from the leading edge, keeping native controls and keyboard order intact. */
+:root[dir='rtl'] .nk-navigation-links a[aria-current] {
+  box-shadow: inset -2px 0 var(--nk-accent);
+}
+:root[dir='rtl'] .nalika-refresh :is(.w-root select, select.form-control):not([multiple], .tomselected) {
+  background-position: left 0.75rem center;
+}
+:root[dir='rtl']
+  :is(
+    .bi-chevron-left,
+    .bi-chevron-right,
+    .bi-arrow-left,
+    .bi-arrow-right,
+    .bi-arrow-return-left,
+    .bi-arrow-up-right,
+    .bi-arrow-down-right,
+    .bi-box-arrow-right,
+    .bi-arrow-left-short,
+    .bi-arrow-right-short,
+    .bi-layout-sidebar,
+    .bi-arrow-right-circle
+  )::before {
+  transform: scaleX(-1);
+}
+:root[dir='rtl']
+  :is(
+    input[type='email'],
+    input[type='url'],
+    input[type='tel'],
+    input[type='date'],
+    input[type='number'],
+    code,
+    pre,
+    kbd,
+    .CodeMirror,
+    .apexcharts-canvas,
+    .apexcharts-svg
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:root[dir='rtl'] :is(input[type='date'], input[type='number']) {
+  text-align: left;
+}
+:root[dir='rtl'] :is(.apexcharts-tooltip, .apexcharts-legend) {
+  direction: rtl;
+  text-align: start;
+}
+:root[dir='rtl'] :is(a[href*='?id='], .dg-link, .rt-amount, .dg-current, .w-number, .nk-avatar) {
+  unicode-bidi: isolate;
+}
+:root[dir='rtl'] .nk-pop-menu .menu-item {
+  text-align: start;
+}
+:root[dir='rtl'] .nk-settings .nav-tabs {
+  padding-inline-start: 0;
+}
+:root[lang='ar'] body {
+  font-family: Tahoma, 'Geeza Pro', 'Noto Sans Arabic', Arial, sans-serif;
+}
+:root[lang='ar']
+  :is(h1, h2, h3, h4, b, strong, button, label, a, summary, .w-number, .nk-metric-value, .rt-total) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+:root:not([lang='en'])
+  :is(
+    .nk-navigation,
+    .nk-breadcrumb,
+    .w-root,
+    .dash-page,
+    .nk-dashboard,
+    .nk-settings,
+    .nk-pop-menu,
+    .nk-page-title,
+    .nk-page-body
+  ) {
+  overflow-wrap: anywhere;
+}
+:root:not([lang='en'])
+  :is(.w-btn, .nk-action, .w-stat, .w-filter label, .w-tools, .nk-breadcrumb > span, .w-tag) {
+  min-width: 0;
+  max-width: 100%;
+}
+:root:not([lang='en']) :is(.w-btn, .nk-action, .dg-source button, .rt-tabs a) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:root:not([lang='en']) .nk-settings .nav-tabs {
+  flex-wrap: wrap;
+}
+:root:not([lang='en']) .w-root :is(.w-period, .w-stat) strong {
+  font-size: clamp(1.05rem, 2.1vw, 1.8rem);
+}
+:root:not([lang='en']) .w-root .w-stat > div {
+  gap: 0.38rem;
+}
+:root:not([lang='en']) .rt-row .rt-status {
+  white-space: normal;
+}
+:root:not([lang='en']) .rt-row .rt-amount {
+  font-size: 0.82rem;
+}
+:root:not([lang='en']) .rt-row .w-tag {
+  overflow-wrap: normal;
+}
+:root:not([lang='en']) .rt-rail li {
+  min-width: 0;
+}
+:root:not([lang='en']) .rt-rail li > span {
+  flex: none;
+}
+:root:not([lang='en']) .w-root :is(.w-filter, .rt-controls) select {
+  max-width: 100%;
+}
+:root:not([lang='en']) .nk-search-trigger kbd {
+  white-space: nowrap;
+  direction: ltr;
+}
+:root:not([lang='en']) .nk-navigation summary {
+  gap: 0.5rem;
+}
+:root:not([lang='en']) .nk-navigation summary span {
+  flex: auto;
+}
+@media (max-width: 500px) {
+  :root:not([lang='en']) .w-root .w-head > .w-tools {
+    flex-wrap: wrap;
+  }
+  :root:not([lang='en']) .w-root .w-head > .w-tools .w-btn {
+    flex: 1 1 auto;
+  }
+  :root:not([lang='en']) .w-root .rt-tabs a {
+    padding-inline: 0.35rem;
+  }
+  :root:not([lang='en']) .w-root .rt-rail li {
+    flex: 1;
+  }
+  :root:not([lang='en']) .rt-rail li > span {
+    height: 2rem;
+  }
+}
+
+.w-root .nk-date {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.nk-date-value,
+.nk-date > .bi {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--nk-text);
+}
+.nk-date-value {
+  inset-inline-start: 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 450;
+}
+.nk-date > .bi {
+  inset-inline-end: 0.85rem;
+}
+.nk-date:not(:focus-within) input {
+  color: transparent !important;
+}
+.nk-date:not(:focus-within) input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+.nk-date:not(:focus-within) input::-webkit-datetime-edit {
+  opacity: 0;
+}
+.nk-date:focus-within :is(.nk-date-value, .bi) {
+  display: none;
+}
+@media (max-width: 355px) {
+  #nk-language-dialog .nk-dir-group {
+    flex-direction: column;
+  }
+  #nk-language-dialog .nk-dir-group label {
+    min-height: 37px;
+  }
+}
+/* Classic pages also load the original sidebar margin. Clear its trailing edge. */
+.nalika-refresh.has-nk-shell .all-content-wrapper {
+  margin-inline-end: 0;
+}
+@media (min-width: 992px) and (max-width: 1120px) {
+  .nk-topbar .nk-account-name,
+  .nk-language span {
+    display: none;
+  }
+}
+:root:not([lang='en']) .nalika-refresh .btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:root[dir='rtl'] .nk-topbar .nk-pop-menu {
+  direction: rtl;
+}
+:root:not([lang='en']) .w-root :is(.w-tag, .w-btn, .w-period, .w-stat, .rt-stat) {
+  hyphens: auto;
+}
+:root:not([lang='en']) .nk-date input {
+  min-height: var(--nk-control-height);
+  appearance: none;
+}
+:root:not([lang='en']) .w-root .w-filter label:has(.nk-date) {
+  flex-basis: 10rem;
+}
+:root[dir='rtl'] .w-chart,
+:root[dir='rtl'] .w-axis {
+  direction: ltr;
+}
+:root[dir='rtl'] .w-chart [title] {
+  unicode-bidi: isolate;
+}
+:root[dir='rtl'] .nk-breadcrumb .bi-chevron-right {
+  flex: none;
+}
+:root[dir='rtl'] .nk-breadcrumb {
+  text-align: start;
+}

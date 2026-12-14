@@ -1,6 +1,6 @@
-import { previewRole, permission, can, requireAccess, assignees } from './access-model.mjs?v=4.0.0-alpha.20';
-import { db } from './store.mjs?v=4.0.0-alpha.20';
-import { href } from './model.mjs?v=4.0.0-alpha.20';
+import { previewRole, permission, can, requireAccess, assignees } from './access-model.mjs?v=4.0.0-alpha.21';
+import { db } from './store.mjs?v=4.0.0-alpha.21';
+import { href } from './model.mjs?v=4.0.0-alpha.21';
 import {
   choices,
   gridColumns,
@@ -11,8 +11,8 @@ import {
   workspaceRows,
   matchingRows,
   targets,
-} from './grid-model.mjs?v=4.0.0-alpha.20';
-import { connected, orderDemo } from './grid-source.mjs?v=4.0.0-alpha.20';
+} from './grid-model.mjs?v=4.0.0-alpha.21';
+import { connected, orderDemo } from './grid-source.mjs?v=4.0.0-alpha.21';
 import {
   data,
   page,
@@ -36,14 +36,14 @@ import {
   flash,
   modal,
   main,
-} from './ui.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
 
 const kind = { orders: 'orders', customers: 'customers', support: 'tickets' }[page];
 const schema = gridColumns[kind];
 const local = kind && connected(kind);
 const isDemo = () => kind === 'orders' && q.source === 'demo';
 const noun = { orders: 'orders', customers: 'customers', tickets: 'tickets' }[kind];
-const count = (n) => n.toLocaleString('en-US');
+const count = (n) => NalikaLocale.number(n);
 const gridButton = (action, text, ico = '', style = '') =>
   `<button type="button" class="w-btn ${style}" data-grid="${action}">${icon(ico)}${text}</button>`;
 const views = () => db.read('views.' + page, []);
@@ -178,6 +178,19 @@ function viewTools() {
     gridButton('export', 'Export CSV', 'download', 'w-primary'),
   );
 }
+export function localizedFilters(values) {
+  if (!schema || NalikaLocale.lang === 'en') return values;
+  const rows = workspaceRows(data, kind);
+  for (const field of ['search', ...schema]) {
+    if (!values[field] || choices.includes(field)) continue;
+    const keys = field === 'search' ? schema : [field];
+    const candidates = [
+      ...new Set(rows.flatMap((row) => keys.map((key) => row[key])).filter((v) => typeof v === 'string')),
+    ];
+    values[field] = NalikaLocale.canonical(values[field], candidates);
+  }
+  return values;
+}
 function filters() {
   const records = workspaceRows(data, kind);
   const primary = schema.filter((k) => choices.includes(k));
@@ -188,7 +201,7 @@ function filters() {
     return select(title(kind, k), k, [['', 'All'], ...items], q[k], 'data-query');
   };
   return `<form class="w-filter dg-filters" data-form="filter">
-    ${field('Search ' + noun, 'search', q.search, 'search', 'placeholder="Name, ID or keyword"')}
+    ${field('Search ' + noun, 'search', NalikaLocale.t(q.search), 'search', 'placeholder="Name, ID or keyword"')}
     ${primary.map(filter).join('')}
     <button class="w-btn" type="submit">${icon('search')}Apply filters</button>
     <details ${secondary.some((k) => q[k]) ? 'open' : ''}><summary>${icon('sliders')}Column filters</summary>
@@ -338,6 +351,8 @@ export function tableAction(action) {
           'Remove saved view',
           'view',
           views().map((v, i) => [i, v.name]),
+          undefined,
+          'translate="no"',
         ),
         'Remove view',
       ),

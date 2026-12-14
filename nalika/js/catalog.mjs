@@ -1,5 +1,5 @@
 // An isolated sample catalog. Customer data, reviews and payment details never enter this store.
-import { money } from './demo-cart.mjs?v=4.0.0-alpha.20';
+import { money } from './demo-cart.mjs?v=4.0.0-alpha.21';
 
 const key = 'nalika.catalog.v1';
 const seed = [
@@ -50,7 +50,7 @@ function list() {
       row.querySelector('small').textContent = item.category;
       const badge = row.querySelector('.nk-stock');
       badge.dataset.status = badge.textContent = item.status;
-      row.cells[2].textContent = item.sold.toLocaleString('en-US');
+      row.cells[2].textContent = item.sold.toLocaleString(NalikaLocale.locale);
       row.cells[3].textContent = money(item.gross);
       row.cells[4].textContent = item.stock ? `${item.stock} left` : 'Sold out';
       row.cells[5].textContent = money(Math.round((item.sale ?? item.price) * 100));

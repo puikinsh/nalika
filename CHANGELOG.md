@@ -2,7 +2,15 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.20] - Unreleased
+## [4.0.0-alpha.21] - Unreleased
+
+- Added a language picker with English, German and Arabic, automatic reading direction and an independent direction override.
+- Updated workspace and classic dashboard layouts for right-to-left navigation, including drawers, table tools, breadcrumbs, menus and forms.
+- Localized labels, dates, USD amounts, counts, chart labels and report comparisons. Preserved IDs, saved view settings, table sort order and CSV values.
+- Fixed chronological and numeric sorting for dates and USD values in the classic product table.
+- Added local examples, a translation guide, unit checks and browser journeys for saved views, exports and returns across languages.
+
+## [4.0.0-alpha.20] - Preview
 
 - Added partial returns from support tickets and fulfilled orders with quantity checks, linked tickets, restock or write-off decisions and simulated account credits.
 - Added a searchable queue, case history and a Store overview shortcut for flagged or overdue cases. Ticket, order, inventory, customer and activity views link to the same case.

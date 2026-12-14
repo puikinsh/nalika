@@ -1,4 +1,4 @@
-import { db } from './store.mjs?v=4.0.0-alpha.20';
+import { db } from './store.mjs?v=4.0.0-alpha.21';
 import {
   roles,
   editable,
@@ -14,7 +14,7 @@ import {
   invitationState,
   updateAccess,
   requireAccess,
-} from './access-model.mjs?v=4.0.0-alpha.20';
+} from './access-model.mjs?v=4.0.0-alpha.21';
 import {
   q,
   data,
@@ -32,7 +32,7 @@ import {
   flash,
   go,
   main,
-} from './ui.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
 
 const tabs = {
   members: ['Members', 'people'],
@@ -45,7 +45,7 @@ const currentTab = () => (q.id ? 'history' : Object.hasOwn(tabs, q.tab) ? q.tab 
 const access = (key) => can(previewRole(), key, data);
 const admin = () => access('admin');
 const date = (ts) =>
-  new Date(ts).toLocaleString('en-US', {
+  new Date(ts).toLocaleString(NalikaLocale.locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -58,6 +58,8 @@ const relative = (ts) => {
   const minutes = Math.floor(elapsed / 60000);
   const n = minutes < 60 ? minutes : Math.floor(minutes / (minutes < 1440 ? 60 : 1440));
   const unit = minutes < 60 ? 'min' : minutes < 1440 ? 'hour' : 'day';
+  if (n && NalikaLocale.lang !== 'en')
+    return NalikaLocale.relative.format(-n, unit === 'min' ? 'minute' : unit);
   return !n ? 'Just now' : n + ' ' + unit + (n > 1 && unit !== 'min' ? 's' : '') + ' ago';
 };
 const tabLink = (tab, text, ico = '') => go('team.html?tab=' + tab, text, ico);
@@ -91,7 +93,8 @@ const display = (row) => {
 };
 const who = (row) =>
   `<div class="tm-person">${mark('envelope')}<span><b>${esc(row.email)}</b><small>${esc(row.invitedRole || row.role)} invitation</small></span></div>`;
-const includes = (row, query) => [row.name, row.email, row.role].join(' ').toLowerCase().includes(query);
+const includes = (row, query) =>
+  [row.name, row.email, row.role, NalikaLocale.t(row.role)].join(' ').toLowerCase().includes(query);
 function filters(title, placeholder, states, extra = true) {
   return `<div class="tm-tools"><h2>${title}</h2><div class="tm-fields">
     <label class="tm-search">${icon('search')}<input type="search" data-team-search aria-label="${placeholder}" placeholder="${placeholder}" maxlength="100"></label>
@@ -127,7 +130,7 @@ function roster(invites = false, { query = '', role = '', state = '' } = {}) {
         const state = statusOf(r);
         const time = invites
           ? ['Pending', 'Expired'].includes(state)
-            ? new Date(r.expires).toLocaleDateString('en-US', {
+            ? new Date(r.expires).toLocaleDateString(NalikaLocale.locale, {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',

@@ -1,5 +1,5 @@
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.20';
-import { queue, href, routes } from './workspace/model.mjs?v=4.0.0-alpha.20';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.21';
+import { queue, href, routes } from './workspace/model.mjs?v=4.0.0-alpha.21';
 import { Dialog, Drawer } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 
 const sidebar = document.querySelector('#nk-desktop-sidebar');
@@ -84,7 +84,7 @@ if (sidebar) {
       .map((path) => all.find((p) => p.path === path))
       .filter(Boolean);
     const matches = query
-      ? all.filter((page) => `${page.name} ${page.group} ${page.path}`.toLocaleLowerCase().includes(query))
+      ? all.filter((page) => `${page.name} ${page.group} ${page.path} ${NalikaLocale.t(page.name)} ${NalikaLocale.t(page.group)}`.toLocaleLowerCase().includes(query))
       : [...new Set([...recents, ...pages])].slice(0, 6);
 
     results.replaceChildren();

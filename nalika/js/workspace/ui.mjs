@@ -1,5 +1,5 @@
-import { db } from './store.mjs?v=4.0.0-alpha.20';
-import { day, href } from './model.mjs?v=4.0.0-alpha.20';
+import { db } from './store.mjs?v=4.0.0-alpha.21';
+import { day, href } from './model.mjs?v=4.0.0-alpha.21';
 
 export const page = document.body.dataset.workspace;
 export const main = document.querySelector('#main-content');
@@ -16,17 +16,8 @@ export const esc = (s = '') =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-export const money = (n) =>
-  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-export const date = (d) =>
-  d
-    ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {
-        timeZone: 'UTC',
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      })
-    : '—';
+export const money = (n) => NalikaLocale.money(n);
+export const date = (d) => NalikaLocale.date(d);
 export const sum = (rows, key) => rows.reduce((s, r) => s + r[key], 0);
 export const icon = (name) => (name ? `<i class="bi bi-${name}" aria-hidden="true"></i>` : '');
 export const link = (url, text, ico = '', style = '') =>
@@ -114,7 +105,9 @@ export function download(name, content) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 export const dateField = (label, name, d = day()) =>
-  field(label, name, d, 'date', 'required min="2000-01-01" max="2099-12-31"');
+  NalikaLocale.lang === 'en'
+    ? field(label, name, d, 'date', 'required min="2000-01-01" max="2099-12-31"')
+    : `<label>${esc(label)}<span class="nk-date"><input name="${esc(name)}" type="date" value="${esc(d)}" required min="2000-01-01" max="2099-12-31"><span class="nk-date-value" aria-hidden="true">${date(d)}</span>${icon('calendar3')}</span></label>`;
 export const filtered = (rows, text) =>
   rows.filter((r) =>
     Object.values(r)

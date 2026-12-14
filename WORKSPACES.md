@@ -1,12 +1,34 @@
-# Nalika 4.0.0-alpha.20 preview
+# Nalika 4.0.0-alpha.21 preview
 
-The `returns-alpha-20` branch includes product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
+The `locale-rtl-alpha-21` branch includes Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
 Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Languages and reading direction
+
+Start `npm run preview:locale` and open [Arabic reports](http://127.0.0.1:54110/nalika/reports.html?lang=ar&report=revenue), [German orders](http://127.0.0.1:54110/nalika/orders.html?lang=de) or [English home](http://127.0.0.1:54110/nalika/workspace-home.html?lang=en).
+
+1. Choose the globe in the toolbar. Compare the sample date and amount under each language. Automatic direction follows the language. Choose left to right or right to left to test the other layout. Save work before applying because the page reloads. Escape dismisses the picker and returns focus to the button.
+2. Open Orders, choose Fulfilled, sort by total, hide a column and save the view. Switch languages. Reopen the view and compare order IDs, totals and the exported file. Try entering `جاهز` in the search box for Ready orders. Status filters and saved views keep their original data values. The large demo uses the same display rules.
+3. In Reports, choose the same start and end dates, metric and comparison period in both languages. The two exports should be identical. CSV headers, IDs, numeric values and ISO dates stay stable for spreadsheets and scripts. All amounts are USD. Switching language changes how an amount is printed and performs no exchange-rate conversion.
+
+### How it works
+
+The page sets `lang` and `dir` on the root before loading styles. It reads `nalika.locale.v1` from browser storage. A link can specify `lang=en`, `lang=de` or `lang=ar` and an optional `direction=auto`, `direction=ltr` or `direction=rtl`. A language link without a direction selects Automatic. The page consumes these parameters once. Keep `dir=asc` and `dir=desc` for table sorting. If browser storage is blocked, use a language link to start the preview.
+
+`nalika/js/locale.js` uses `Intl` for US English, German for Germany and Arabic for Egypt. Calendar days use the Gregorian calendar and UTC so a date cannot cross midnight when the viewer changes time zones. Activity timestamps use the browser's local time zone. Native date controls may show the system format during editing. Charts keep time in chronological order.
+
+Add labels in `nalika/js/messages.js`. Each English label maps to a pair of German and Arabic strings. Use `{0}` and `{1}` for changing values. The shared helper handles static labels, accessible names and text inserted after rendering. Use `NalikaLocale.t('Orders')` for chart labels, `NalikaLocale.money(amount, 2)` for amounts with cents, and `NalikaLocale.date(iso)` for calendar days. Apply `translate="no"` to user content and `dir="auto"` to mixed-language notes. Use CSS logical properties for new layout rules and keep overrides in `nalika/locale.css`.
+
+The developer guide is in English. Example articles, record names, code, third-party controls and some sample content retain their original wording. The translations target interface labels and data presentation.
+
+### Tests
+
+Run `npm test` to verify locale selection, placeholder consistency, ISO dates, formatting and page coverage. Install the Playwright browsers and run `npm run test:locale` with the local preview running. Set `BASE` to another preview URL ending in `/nalika/` if needed. Set `STATIC_BASE` to a static preview for the narrow-screen fallback journey. Set `CLASSIC_TABLE=1` to include ascending and descending price, date and total checks in the classic product table. This extra test needs the simple-datatables CDN. The tests cover saved columns and sorting, both report periods, CSV contents, localized search, direction overrides, drawers, focus and a return completed across three languages.
 
 ## Returns and credits
 

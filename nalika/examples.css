@@ -9,8 +9,8 @@
 .ex-byline,.ex-status,.ex-tools > span,#file-names { font-size: .865rem; color: var(--nk-muted); }
 .nk-board .ex-status:not(:empty) { margin-top: 1rem; }
 .ex-search { position: relative; margin: 0; width: min(100%,18rem); }
-.ex-search i { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--nk-muted); }
-.ex-search input.form-control { width: 100%; padding-left: 2.45rem; }
+.ex-search i { position: absolute; inset-inline-start: .85rem; top: 50%; transform: translateY(-50%); color: var(--nk-muted); }
+.ex-search input.form-control { width: 100%; padding-inline-start: 2.45rem; }
 .nk-board .ex-filters .nk-action[aria-pressed=true] {
   color: var(--nk-accent);
   background: color-mix(in srgb,var(--nk-gold) 12%,var(--nk-surface));
@@ -41,7 +41,7 @@
   align-items: start;
 }
 #file-list a { display: block; width: 100%; font-size: .925rem; }
-#file-list .ex-item-actions { position: absolute; top: .65rem; right: .65rem; gap: .25rem; }
+#file-list .ex-item-actions { position: absolute; top: .65rem; inset-inline-end: .65rem; gap: .25rem; }
 #file-list a i,.ex-story .ex-byline:first-child i {
   display: grid;
   place-items: center;
@@ -84,7 +84,7 @@
 .nk-board .ex-reading label { display: block; font-size: .88rem; font-weight: 570; margin: 0 0 .38rem; }
 .nk-board .ex-reading .form-control { width: 100%; margin-bottom: 1.15rem; }
 #compose-form .ex-tools { justify-content: start; }
-#compose-form #discard-message { margin-left: auto; }
+#compose-form #discard-message { margin-inline-start: auto; }
 .ex-editor { margin-bottom: 1rem; }
 .ex-editor #nk-message-editor,.ex-editor .ql-toolbar {
   background: var(--nk-inset);
@@ -110,7 +110,7 @@
 .ex-story:has(a:hover) { border-color: var(--ink); }
 .nk-board .ex-story p { line-height: 1.6; font-size: .945rem; color: var(--nk-muted); }
 .ex-story .ex-byline:last-child { padding-top: 1rem; border-top: 1px solid var(--dash-edge); margin-top: auto; }
-.ex-byline .bi-arrow-up-right { margin-left: auto; }
+.ex-byline .bi-arrow-up-right { margin-inline-start: auto; }
 @container board (width > 66rem) {
   .ex-stories { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
@@ -120,11 +120,11 @@
 }
 @container panel (width < 40rem) {
   #mail-list li { align-items: start; position: relative; padding-top: .8rem; }
-  #mail-list a { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .5rem; margin-right: 0; }
-  #mail-list .ex-item-actions { position: absolute; top: 1rem; right: 0; gap: .15rem; }
+  #mail-list a { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .5rem; margin-inline-end: 0; }
+  #mail-list .ex-item-actions { position: absolute; top: 1rem; inset-inline-end: 0; gap: .15rem; }
   #mail-list a > span:has(+ span),#mail-list a > span:has(strong),#mail-list a > small { grid-column: 1 / -1; }
   #mail-list a > span.dash-avatar { grid-column: 1; }
-  #mail-list .dash-avatar + span { grid-column: 2; margin-right: 4.65rem; }
+  #mail-list .dash-avatar + span { grid-column: 2; margin-inline-end: 4.65rem; }
   .ex-filters { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .nk-board .ex-filters .nk-action { padding-inline: .5rem; }
 }
@@ -132,6 +132,6 @@
   .ex-stories { grid-template-columns: minmax(0,1fr); }
   .ex-search { width: 100%; }
   .nk-board .ex-reading .ex-tools .nk-action { flex: 1 1 8rem; }
-  .ex-editor .ql-toolbar.ql-snow .ql-formats { margin-right: .25rem; }
+  .ex-editor .ql-toolbar.ql-snow .ql-formats { margin-inline-end: .25rem; }
   .nk-board .ex-reading :is(.form-control,.ex-search input) { font-size: 1rem; }
 }

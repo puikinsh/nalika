@@ -1,11 +1,13 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.20",
+  "version": "4.0.0-alpha.21",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "preview:locale": "node tools/table-preview.mjs",
     "preview:returns": "node tools/table-preview.mjs",
+    "test:locale": "node tests/locale.cjs",
     "test:returns": "node tests/returns.cjs",
     "preview:access": "node tools/table-preview.mjs",
     "preview:tables": "node tools/table-preview.mjs",

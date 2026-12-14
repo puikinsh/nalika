@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.20" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.21" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.20</span>
+<span class="brand-version">Documentation v4.0.0-alpha.21</span>
 </div>
 </a>
 </div>
@@ -702,6 +702,7 @@
                 </a>
 </div>
 <div class="nav-item">
+<a class="nav-link" data-section="locales" href="#locales"><i aria-hidden="true" class="bi bi-globe2"></i> Languages &amp; RTL</a>
 <a class="nav-link" data-section="returns" href="#returns"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
 <a class="nav-link" data-section="access" href="#access"><i aria-hidden="true" class="bi bi-people"></i> Team &amp; access</a>
 </div>
@@ -767,7 +768,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.20 supports Light, Dark and System across all 86 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.21 supports Light, Dark and System across all 86 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -823,7 +824,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.20 preview, use the <code>returns-alpha-20</code> source branch.</li>
+<li>For the alpha.21 preview, use the <code>locale-rtl-alpha-21</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -879,6 +880,23 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="locales">
+<h1>Languages &amp; reading direction</h1>
+<p class="lead">Review the same orders in English, German or Arabic. Use the globe in the toolbar to switch languages and preview a local date and amount.</p>
+<h2>Try a language</h2>
+<ul>
+<li><a href="../nalika/reports.html?lang=ar&amp;report=revenue">Arabic revenue report</a> opens with navigation on the right.</li>
+<li><a href="../nalika/orders.html?lang=de">German orders</a> shows dates and USD values in German format.</li>
+<li><a href="../nalika/workspace-home.html?lang=en">English workspace home</a> restores the default language.</li>
+</ul>
+<p>Automatic direction follows the selected language. You can override it for a layout review. Save any edits first. Applying a change reloads the page. Press Escape to cancel.</p>
+<h2>Compare a saved view</h2>
+<p>Filter Orders by status, sort by total, hide a column and save the view. Switch languages, reopen the view and compare order IDs. In Reports, choose the same metric, period and dates. The downloaded CSV retains the same rows, headers, ISO dates and numeric values. Amounts stay in USD.</p>
+<h2>Customize the interface</h2>
+<p>In <code>nalika/js/messages.js</code>, each English key has a German and an Arabic translation. Preserve numbered placeholders. Use <code>translate="no"</code> for user content. The guide, code samples and some demo content and third-party controls remain in English.</p>
+<p>The setting is stored as <code>nalika.locale.v1</code>. Use <code>?lang=ar</code>, <code>?lang=de</code> or <code>?lang=en</code> on any dashboard page. Add <code>&amp;direction=rtl</code> or <code>&amp;direction=ltr</code> to override the default. The grid reserves <code>dir</code> for sorting.</p>
+<p>See <code>WORKSPACES.md</code> for the formatting helpers and browser tests.</p>
+</section>
 <section class="doc-section" id="returns">
 <h1>Returns &amp; credits</h1>
 <p class="lead">Slate Logistics ordered two desk lights and needs only one. Follow one light back to inventory and verify the $78 account credit.</p>

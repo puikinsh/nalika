@@ -150,7 +150,7 @@ html[data-bs-theme] .nalika-refresh :is(.btn.btn-solid.theme-primary, .btn-nk-pr
 }
 .nalika-refresh .btn-close:hover { color: var(--nk-text); }
 .nalika-refresh .nk-alert-dismissible { padding-inline-end: 3.25rem; }
-.nalika-refresh .nk-alert-dismissible .btn-close { inset: .5rem .5rem auto auto; }
+.nalika-refresh .nk-alert-dismissible .btn-close { inset-block-start: .5rem; inset-inline-end: .5rem; }
 .nalika-refresh .nk-back-top {
   display: none;
   position: fixed;

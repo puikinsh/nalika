@@ -1,4 +1,4 @@
-import { seedReturns } from './return-model.mjs?v=4.0.0-alpha.20';
+import { seedReturns } from './return-model.mjs?v=4.0.0-alpha.21';
 // All dates represent UTC calendar days. Values are whole US dollars.
 export const day = (offset = 0, date = new Date().toISOString().slice(0, 10)) =>
   new Date(Date.parse(date + 'T00:00:00Z') + offset * 86400000).toISOString().slice(0, 10);

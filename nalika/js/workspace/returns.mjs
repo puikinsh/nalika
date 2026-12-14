@@ -1,6 +1,6 @@
-import { db } from './store.mjs?v=4.0.0-alpha.20';
-import { href } from './model.mjs?v=4.0.0-alpha.20';
-import { previewRole } from './access-model.mjs?v=4.0.0-alpha.20';
+import { db } from './store.mjs?v=4.0.0-alpha.21';
+import { href } from './model.mjs?v=4.0.0-alpha.21';
+import { previewRole } from './access-model.mjs?v=4.0.0-alpha.21';
 import {
   reasons,
   flags,
@@ -15,8 +15,8 @@ import {
   returnRows,
   orderCases,
   iso,
-} from './return-model.mjs?v=4.0.0-alpha.20';
-import { csv } from './reports.mjs?v=4.0.0-alpha.20';
+} from './return-model.mjs?v=4.0.0-alpha.21';
+import { csv } from './reports.mjs?v=4.0.0-alpha.21';
 import {
   data,
   main,
@@ -45,7 +45,7 @@ import {
   empty,
   download,
   missing,
-} from './ui.mjs?v=4.0.0-alpha.20';
+} from './ui.mjs?v=4.0.0-alpha.21';
 
 const can = (op) => allowed(previewRole(), op, data);
 const units = (n) => n + (n === 1 ? ' unit' : ' units');
@@ -222,7 +222,7 @@ function queue() {
     ) +
     `<div class="rt-body">${summary}<section class="w-panel rt-list" aria-label="Return cases">
     <div class="rt-filters">${tabs}<div class="rt-controls">
-    <label class="rt-search">${icon('search')}<input type="search" data-return-search value="${esc(q.search)}" placeholder="Search cases" aria-label="Search cases"></label>
+    <label class="rt-search">${icon('search')}<input type="search" data-return-search value="${esc(NalikaLocale.t(q.search))}" placeholder="Search cases" aria-label="Search cases"></label>
     <select aria-label="Return stage" name="status" data-query>${options([['', 'All stages'], ...states], q.status)}</select></div></div>
     ${selected ? `<div class="rt-foot w-between">${esc(selected.name)} ${link('returns.html', 'Clear filter', 'x-lg')}</div>` : ''}
     ${q.exceptions ? '<p class="rt-caption">Flagged cases, requested items outstanding for seven days and credits waiting two days.</p>' : ''}
@@ -291,7 +291,7 @@ function details(r) {
       return `<li class="${step ? 'rt-done' : ''}"><span>${step ? icon('check-lg') : i + 1}</span><div><b>${title}</b><small>${step ? date(iso(step.at)) : 'Pending'}</small></div></li>`;
     })
     .join('')}</ol>`;
-  const history = `<ol class="rt-events">${r.steps.map((step) => `<li>${icon('clock-history')}<div><b>${esc(step.title)}</b><small>${esc(step.actor)} · ${new Date(step.at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}</small></div></li>`).join('')}</ol>`;
+  const history = `<ol class="rt-events">${r.steps.map((step) => `<li>${icon('clock-history')}<div><b>${esc(step.title)}</b><small>${esc(step.actor)} · ${new Date(step.at).toLocaleString(NalikaLocale.locale, { dateStyle: 'medium', timeStyle: 'short' })}</small></div></li>`).join('')}</ol>`;
   return (
     heading(
       'Return ' + r.id,
@@ -532,13 +532,18 @@ export function returnSubmit(op, f, v, render) {
 }
 export function returnInput(el) {
   if (el.matches('[data-return-search]')) {
-    const url = params({ search: el.value });
+    const term = NalikaLocale.canonical(el.value, [
+      ...reasons,
+      ...flags,
+      ...data.inventory.map((item) => item.name),
+    ]);
+    const url = params({ search: term });
     history.replaceState(null, '', url);
-    q.search = el.value;
+    q.search = term;
     document.getElementById('rt-results').innerHTML = list();
     for (const a of main.querySelectorAll('.rt-tabs a')) {
       const url = new URL(a.href);
-      if (el.value) url.searchParams.set('search', el.value);
+      if (el.value) url.searchParams.set('search', term);
       else url.searchParams.delete('search');
       a.href = url;
     }
