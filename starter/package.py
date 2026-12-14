@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'nalika-operations-starter'
 FILES = [
     'LICENSE.md', 'starter/README.md', 'starter/package.json', 'starter/package.py',
-    'starter/database.mjs', 'starter/identity.mjs', 'starter/schema.mjs', 'starter/operations.mjs', 'starter/orders.mjs', 'starter/server.mjs',
+    'starter/database.mjs', 'starter/rules.mjs', 'starter/identity.mjs', 'starter/schema.mjs', 'starter/operations.mjs', 'starter/orders.mjs', 'starter/server.mjs',
     'starter/public/index.html', 'starter/public/app.css', 'starter/public/app.js',
     'starter/public/theme.js', 'starter/public/views.js', 'starter/public/operations.js',
     'starter/screenshots/orders.png', 'starter/screenshots/order-phone.png',

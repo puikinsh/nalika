@@ -1,7 +1,7 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.23",
+  "version": "4.0.0-alpha.25",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",

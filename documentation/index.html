@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.23" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.25" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.23</span>
+<span class="brand-version">Documentation v4.0.0-alpha.25</span>
 </div>
 </a>
 </div>
@@ -703,6 +703,7 @@
 </div>
 <div class="nav-item">
 <a class="nav-link" data-section="examples" href="#examples"><i aria-hidden="true" class="bi bi-grid"></i> Workflow gallery</a>
+<a class="nav-link" data-section="operations" href="#operations"><i aria-hidden="true" class="bi bi-box-arrow-in-right"></i> Operations starter</a>
 <a class="nav-link" data-section="distribution" href="#distribution"><i aria-hidden="true" class="bi bi-box-seam"></i> Builds &amp; offline use</a>
 <a class="nav-link" data-section="locales" href="#locales"><i aria-hidden="true" class="bi bi-globe2"></i> Languages &amp; RTL</a>
 <a class="nav-link" data-section="returns" href="#returns"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
@@ -770,7 +771,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.23 supports Light, Dark and System across all 86 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.25 supports Light, Dark and System across all 86 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -826,7 +827,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>Download the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">standard ZIP</a> or the <a href="https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.23/nalika-bootstrap-6-alpha-2-local.zip">self-contained ZIP</a> and extract it. The corresponding source is tagged <a href="https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.23">v4.0.0-alpha.23</a>.</li>
+<li>Download the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">standard ZIP</a> or the <a href="https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.25/nalika-bootstrap-6-alpha-2-local.zip">self-contained ZIP</a> and extract it. The corresponding source is tagged <a href="https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.25">v4.0.0-alpha.25</a>.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -897,6 +898,13 @@
 <p>The exercise records use session storage. They survive a reload in this tab. When storage is unavailable they last only on the current page. No orders, messages or account changes are sent to a service.</p>
 <h2>Refresh the screenshots</h2>
 <p>Run <code>npm run preview:gallery</code> from the project root. With Playwright and Chromium installed, use <code>npm run capture:gallery</code> in a second terminal. The captures use live English controls in both themes and switch to phone views on small screens. Edit the <a href="../nalika/js/workspace/examples.mjs">example definitions</a> and run <code>npm run sync:gallery</code> to update the entry page and README. Verify with <code>npm run test:gallery</code> in Chromium and WebKit.</p>
+</section>
+<section class="doc-section" id="operations">
+<h1>Operations starter</h1>
+<p><a href="https://nalika-demo.colorlib.com/">Open the HTTPS demo</a> and sign in with the prefilled details. Each visitor gets an isolated workspace with sample data. Signing out or reaching 30 minutes ends the demo. Use fictional data only.</p>
+<p>Choose <strong>Support → TKT-706</strong> to return one desk light. Confirm receipt with Restock and issue a $78 account credit. Follow the links to the customer's ledger and inventory. No money changes hands.</p>
+<p>Both dashboard ZIPs include the starter. You can also <a href="https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.25/nalika-operations-starter.zip">download only the starter</a>. Extract the archive and run <code>node starter/server.mjs --demo</code> from its root using Node.js 24.12 or later. Open <a href="http://127.0.0.1:54140/">the local demo</a>. Restarting clears the local demo.</p>
+<p>For private accounts, team invitations, password changes and persistent storage, follow the <a href="https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.25/starter">starter guide</a>. The static dashboard and the starter keep separate data.</p>
 </section>
 <section class="doc-section" id="distribution">
 <h1>Builds &amp; offline use</h1>

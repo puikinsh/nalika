@@ -1,4 +1,4 @@
-import { db } from './store.mjs?v=4.0.0-alpha.23';
+import { db } from './store.mjs?v=4.0.0-alpha.25';
 import {
   roles,
   editable,
@@ -14,7 +14,7 @@ import {
   invitationState,
   updateAccess,
   requireAccess,
-} from './access-model.mjs?v=4.0.0-alpha.23';
+} from './access-model.mjs?v=4.0.0-alpha.25';
 import {
   q,
   data,
@@ -32,7 +32,7 @@ import {
   flash,
   go,
   main,
-} from './ui.mjs?v=4.0.0-alpha.23';
+} from './ui.mjs?v=4.0.0-alpha.25';
 
 const tabs = {
   members: ['Members', 'people'],

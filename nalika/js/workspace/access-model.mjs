@@ -1,4 +1,4 @@
-import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.23';
+import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.25';
 // Policy and sample directory shared by the workspace and the loopback example.
 // These presets simulate access. The browser does not authenticate a user.
 export const roles = ['Admin', 'Support', 'Billing', 'Member', 'Viewer'];

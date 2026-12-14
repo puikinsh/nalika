@@ -1,5 +1,6 @@
 // English source labels map to German and Arabic. Numbered slots are filled from the original message.
 window.NalikaMessages = {
+  "Try the operations demo": ["Betriebsdemo ausprobieren", "جرّب لوحة إدارة العمليات"],
   "Workflow gallery": ["Abläufe ausprobieren", "معرض سير العمل"],
   "Try a task with sample data. Your regular workspace stays untouched.": ["Probiere eine Aufgabe mit Beispieldaten aus. Dein Arbeitsbereich bleibt unverändert.", "جرّب مهمة ببيانات تجريبية دون تغيير مساحة عملك الأساسية."],
   "{0} of {1} completed": ["{0} von {1} erledigt", "اكتمل {0} من {1}"],
@@ -635,7 +636,7 @@ window.NalikaMessages = {
   "Dark dashboard": ["Dunkles Dashboard", "لوحة داكنة"],
   "Builds & offline use": ["Pakete und Offline-Nutzung", "الحزم والاستخدام دون اتصال"],
   "Language guide": ["Sprachoptionen", "دليل اللغة"],
-  "Download alpha.23 ZIP": ["Alpha.23 als ZIP", "تنزيل alpha.23 بصيغة ZIP"],
+  "Download alpha.25 ZIP": ["Alpha.23 als ZIP", "تنزيل alpha.25 بصيغة ZIP"],
   "Self-contained ZIP": ["Offline-ZIP", "حزمة ZIP للاستخدام دون اتصال"],
   "Return walkthrough": ["Anleitung für Retouren", "شرح المرتجعات"],
   "Team guide": ["Teamleitfaden", "دليل الفريق"],

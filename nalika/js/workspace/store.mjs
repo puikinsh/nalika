@@ -1,5 +1,5 @@
-import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.23';
-import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.23';
+import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.25';
+import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.25';
 
 import {
   seedAccess,
@@ -9,9 +9,9 @@ import {
   requireAccess,
   switchRole,
   assignees,
-} from './access-model.mjs?v=4.0.0-alpha.23';
+} from './access-model.mjs?v=4.0.0-alpha.25';
 
-import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.23';
+import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.25';
 const prefix = activeExample ? examplePrefix(activeExample.key) : 'nalika.workspaces.v13.';
 const readJSON = (value) => {
   try {

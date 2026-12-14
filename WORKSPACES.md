@@ -1,8 +1,12 @@
-# Nalika 4.0.0-alpha.23
+# Nalika 4.0.0-alpha.25
 
-The `bootstrap-6-alpha-2` branch includes a workflow gallery, a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. [Open the live gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/) · [Release and checksums](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.23)
+The `bootstrap-6-alpha-2` branch includes a workflow gallery, a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. [Open the live gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/) · [Release and checksums](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.25)
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
+
+## Operations starter
+
+[Try the isolated demo](https://nalika-demo.colorlib.com/) or follow the [Node.js and SQLite setup](starter/README.md). Both main downloads include the starter. Its server manages orders, customers, stock, support, returns and internal credits separately from the browser gallery. In the hosted demo each sign-in gets a fresh 30-minute workspace. Invitations and password changes require the private starter.
 
 ## Run locally
 

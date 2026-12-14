@@ -1,6 +1,6 @@
-import { db } from './store.mjs?v=4.0.0-alpha.23';
-import { href } from './model.mjs?v=4.0.0-alpha.23';
-import { previewRole } from './access-model.mjs?v=4.0.0-alpha.23';
+import { db } from './store.mjs?v=4.0.0-alpha.25';
+import { href } from './model.mjs?v=4.0.0-alpha.25';
+import { previewRole } from './access-model.mjs?v=4.0.0-alpha.25';
 import {
   reasons,
   flags,
@@ -15,8 +15,8 @@ import {
   returnRows,
   orderCases,
   iso,
-} from './return-model.mjs?v=4.0.0-alpha.23';
-import { csv } from './reports.mjs?v=4.0.0-alpha.23';
+} from './return-model.mjs?v=4.0.0-alpha.25';
+import { csv } from './reports.mjs?v=4.0.0-alpha.25';
 import {
   data,
   main,
@@ -45,7 +45,7 @@ import {
   empty,
   download,
   missing,
-} from './ui.mjs?v=4.0.0-alpha.23';
+} from './ui.mjs?v=4.0.0-alpha.25';
 
 const can = (op) => allowed(previewRole(), op, data);
 const units = (n) => n + (n === 1 ? ' unit' : ' units');

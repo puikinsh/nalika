@@ -1,6 +1,5 @@
 import { ensureLabels, links, movement } from './operations.mjs';
-import { check, text, record } from './database.mjs';
-import { allow } from './identity.mjs';
+import { check, text, record, allow } from './rules.mjs';
 
 const transitions = {
   Processing: ['Ready', 'Cancelled'],

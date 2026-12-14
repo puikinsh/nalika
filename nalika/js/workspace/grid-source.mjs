@@ -1,6 +1,6 @@
-import { assignees } from './access-model.mjs?v=4.0.0-alpha.23';
-import { db } from './store.mjs?v=4.0.0-alpha.23';
-import { gridSource, sampleSource, workspaceRows } from './grid-model.mjs?v=4.0.0-alpha.23';
+import { assignees } from './access-model.mjs?v=4.0.0-alpha.25';
+import { db } from './store.mjs?v=4.0.0-alpha.25';
+import { gridSource, sampleSource, workspaceRows } from './grid-model.mjs?v=4.0.0-alpha.25';
 
 export function connected(kind) {
   const operation = {

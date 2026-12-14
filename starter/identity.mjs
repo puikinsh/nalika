@@ -1,4 +1,6 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { allow } from './rules.mjs';
+export { allow };
 import { promisify } from 'node:util';
 import { check, text, transaction, record } from './database.mjs';
 import { can } from '../nalika/js/workspace/access-model.mjs';
@@ -48,10 +50,6 @@ function device(agent = '') {
 export function grants(user) {
   return { orders: can(user.role, 'orders'), admin: can(user.role, 'admin') };
 }
-export function allow(user, capability) {
-  check(can(user.role, capability), 403, 'Your role cannot perform this action.');
-}
-
 async function passwordHash(value, salt) {
   const key = await derive(value, salt, 64, { N: 131072, r: 8, p: 1, maxmem: 192 * 1024 * 1024 });
   return 'scrypt-v1:' + salt + ':' + key.toString('hex');

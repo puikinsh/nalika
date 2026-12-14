@@ -1,4 +1,4 @@
-import { day } from './model.mjs?v=4.0.0-alpha.23';
+import { day } from './model.mjs?v=4.0.0-alpha.25';
 
 export const reports = {
   fulfillment: ['Orders placed', 'Ready to ship', 'Fulfilled', 'Cancelled'],

@@ -1,3 +1,58 @@
+import { day, fixtures } from '../nalika/js/workspace/model.mjs';
+
+export function initializeTables(db, sample) {
+  db.exec(`
+        CREATE TABLE users (
+          id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
+          password TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('Admin','Member','Viewer')),
+          enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1))
+        ) STRICT;
+        CREATE TABLE sessions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, digest TEXT UNIQUE NOT NULL,
+          user_id INTEGER NOT NULL REFERENCES users(id), device TEXT NOT NULL,
+          created INTEGER NOT NULL, seen INTEGER NOT NULL, expires INTEGER NOT NULL
+        ) STRICT;
+        CREATE INDEX by_user ON sessions(user_id);
+        CREATE TABLE invitations (
+          id INTEGER PRIMARY KEY AUTOINCREMENT, digest TEXT UNIQUE NOT NULL,
+          email TEXT UNIQUE NOT NULL, role TEXT NOT NULL CHECK(role IN ('Admin','Member','Viewer')),
+          issuer INTEGER NOT NULL REFERENCES users(id), expires INTEGER NOT NULL
+        ) STRICT;
+        CREATE TABLE orders (
+          id INTEGER PRIMARY KEY, customer TEXT NOT NULL, product TEXT NOT NULL,
+          quantity INTEGER NOT NULL CHECK(quantity > 0), cents INTEGER NOT NULL CHECK(cents > 0),
+          status TEXT NOT NULL CHECK(status IN ('Processing','Ready','Fulfilled','Cancelled')),
+          created TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1
+        ) STRICT;
+        CREATE INDEX orders_queue ON orders(status, id);
+        CREATE TABLE history (
+          id INTEGER PRIMARY KEY, actor INTEGER NOT NULL REFERENCES users(id),
+          action TEXT NOT NULL, subject TEXT NOT NULL,
+          order_id INTEGER REFERENCES orders(id), at INTEGER NOT NULL
+        ) STRICT;
+        CREATE INDEX by_order ON history(order_id,id);
+      `);
+  const seed = sample ? fixtures(day()) : null;
+  if (seed) {
+    const { orders, customers, inventory } = seed;
+    const insert = db.prepare(
+      'INSERT INTO orders(id,customer,product,quantity,cents,status,created) VALUES (?,?,?,?,?,?,?)',
+    );
+    for (const o of orders) {
+      insert.run(
+        Number(o.id.slice(4)),
+        customers.find((c) => c.id === o.customer).name,
+        inventory.find((p) => p.id === o.product).name,
+        o.quantity,
+        o.total * 100,
+        o.status,
+        o.date,
+      );
+    }
+  }
+  upgrade(db, seed);
+}
+
 // Run inside the startup transaction. A v1 order keeps its original display strings.
 export function upgrade(db, sample) {
   db.exec(`
@@ -64,7 +119,6 @@ export function upgrade(db, sample) {
                      item_id=(SELECT id FROM items WHERE name=orders.product);
  `);
   if (sample) seedCases(db, sample);
-  db.exec('PRAGMA user_version=2');
 }
 
 function seedCases(db, data) {

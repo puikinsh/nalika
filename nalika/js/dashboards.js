@@ -1,9 +1,9 @@
-import {drawLocal} from './local-charts.js?v=4.0.0-alpha.23';
+import {drawLocal} from './local-charts.js?v=4.0.0-alpha.25';
 import { dashboardChart } from './chart-theme.js';
-import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.23';
-import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.23';
-import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.23';
-import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.23';
+import { day, href, steps } from './workspace/model.mjs?v=4.0.0-alpha.25';
+import { db, relevant } from './workspace/store.mjs?v=4.0.0-alpha.25';
+import { exception } from './workspace/return-model.mjs?v=4.0.0-alpha.25';
+import { readCatalog } from './catalog.mjs?v=4.0.0-alpha.25';
 
 const byId = id => document.getElementById(id);
 const number = n => n.toLocaleString(NalikaLocale.locale, { maximumFractionDigits: 1 });
@@ -250,7 +250,7 @@ if (byId('store-totals')) {
 }
 if (byId('analyticsAudienceChart')) monitoring();
 
-import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.23';
+import {previewRole,can} from './workspace/access-model.mjs?v=4.0.0-alpha.25';
 function projects() {
   let allowMoves=true;
   const tones = ['sky', 'iris', 'gold', 'mint'];

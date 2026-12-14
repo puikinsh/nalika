@@ -8,6 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import runpy
 import subprocess
 import tarfile
 import tempfile
@@ -31,9 +32,10 @@ def source_files(root):
         paths = subprocess.check_output(['git', 'ls-files', '-z'], cwd=root).decode().split('\0')
     else:
         paths = [p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()]
+    starter = set(runpy.run_path(str(root / 'starter/package.py'))['FILES'])
     files = {}
     for key in paths:
-        if key not in ROOT_FILES and key.partition('/')[0] not in DIRECTORIES:
+        if key not in starter and key not in ROOT_FILES and key.partition('/')[0] not in DIRECTORIES:
             continue
         if any(part.startswith('.') or part in ('__pycache__', 'node_modules') for part in key.split('/')):
             continue
@@ -41,6 +43,8 @@ def source_files(root):
         if path.is_symlink() or root not in path.resolve().parents:
             raise ValueError(f'Unexpected file {key}')
         files[key] = path.read_bytes()
+    if not starter <= files.keys():
+        raise ValueError('Missing starter files ' + str(starter - files.keys()))
     return files
 
 
@@ -90,7 +94,7 @@ def local_assets(files, cache, offline):
         for assets in pool.map(lambda name: download(name, cache, offline), LOCK):
             files.update(assets)
     for page in list(files):
-        if not page.endswith('.html') or page.startswith('tools/'):
+        if not page.endswith('.html') or page.startswith(('tools/', 'starter/')):
             continue
 
         def replace(tag):

@@ -2,13 +2,17 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Operations starter · alpha.25 preview
+## Operations starter · alpha.25
 
-[Run the Node.js and SQLite starter](https://github.com/puikinsh/nalika/tree/operations-alpha-25/starter) to manage orders, customers, stock, support tickets and returns. Open **Support → TKT-706** to follow a partial return through receipt, restocking and an admin-issued account credit. Sign-in, invitations, access checks, sessions and history run on the server. With Node.js 24.12+, run `node starter/server.mjs --demo` and open [the local demo](http://127.0.0.1:54140/). Both sign-in fields are prefilled. The demo resets on restart. The gallery below remains a browser-only demo with independent sample data.
+[Try the HTTPS demo](https://nalika-demo.colorlib.com/) · [Starter ZIP](https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.25/nalika-operations-starter.zip) · [Starter guide](starter/README.md)
 
-## Nalika 4.0.0-alpha.23
+Sign in with the prefilled details. Each visitor gets a separate sample workspace. Signing out or reaching 30 minutes clears the demo. Use fictional data only.
 
-[Download ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Self-contained ZIP](https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.23/nalika-bootstrap-6-alpha-2-local.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.23)
+[Run the Node.js and SQLite starter](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.25/starter) to manage orders, customers, stock, support tickets and returns. Open **Support → TKT-706** to follow a partial return through receipt, restocking and an admin-issued account credit. Sign-in, invitations, access checks, sessions and history run on the server. With Node.js 24.12+, run `node starter/server.mjs --demo` and open [the local demo](http://127.0.0.1:54140/). Both sign-in fields are prefilled. The demo resets on restart. The gallery below remains a browser-only demo with independent sample data.
+
+## Nalika 4.0.0-alpha.25
+
+[Download ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Self-contained ZIP](https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.25/nalika-bootstrap-6-alpha-2-local.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.25)
 
 Open the [workflow gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/). Each card opens the real task with a separate set of sample records. Enlarge any preview to inspect the controls and open its source. Use **Reset example** to discard changes to that example in this tab.
 
@@ -87,7 +91,7 @@ Choose from Light, Dark and System across all 86 preview pages. Dark is the defa
 
 ## Connected workspaces
 
-[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.23](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.25](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
 This release includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 

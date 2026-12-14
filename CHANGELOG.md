@@ -2,6 +2,13 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.25] - 2026-12-14
+
+- Added the Node.js and SQLite operations starter to both dashboard ZIPs and as a separate download. This includes the alpha.24 account, role, session and audit features.
+- Linked customers, inventory, ticket assignment, returns, receipts and partial account credits. The version 1 database upgrade preserves previous orders and leaves unknown stock uncounted.
+- Added a prefilled HTTPS demo with copyable credentials and a separate temporary workspace for each visit. The public demo clears on sign-out or after 30 minutes.
+- Kept the workflow gallery and all 86 dashboard routes available without signing in.
+
 ## [4.0.0-alpha.23] - 2026-12-14
 
 - Added a workflow gallery with direct links for fulfillment, follow-ups, support triage and retention analysis.

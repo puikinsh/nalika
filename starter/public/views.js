@@ -78,7 +78,7 @@ export function login(invitation, setup, error, credentials) {
     <div class="login${demo ? ' demo-login' : ''}">${brand}
       <section class="panel">
        <h1>${title}</h1>
-       <p>${signup ? (invitation.email ? 'Join this workspace as a ' + invitation.role + '.' : 'Set up the first administrator account.') : setup ? 'Open the private setup link from the server to create the first administrator.' : demo ? 'Sign in to try the dashboard with sample data.' : 'Sign in to your operations workspace.'}</p>
+       <p>${signup ? (invitation.email ? 'Join this workspace as a ' + invitation.role + '.' : 'Set up the first administrator account.') : setup ? 'Open the private setup link from the server to create the first administrator.' : demo?.hosted ? 'Sign in with the details below. Use sample data only.' : demo ? 'Sign in to try the dashboard with sample data.' : 'Sign in to your operations workspace.'}</p>
        ${error ? `<p role="alert" class="problem">${esc(error)}</p>` : ''}
        ${
          !signup && setup
@@ -90,7 +90,7 @@ export function login(invitation, setup, error, credentials) {
        }
        ${demo ? demoDetails(demo) : ''}
       </section>
-      <div class="secure">${demo ? icon('arrow-counterclockwise') + 'Demo resets on server restart' : icon('shield-check') + 'Access by invitation only'}</div>
+      <div class="secure">${demo ? icon('arrow-counterclockwise') + (demo.hosted ? 'Resets on sign-out or after 30 minutes' : 'Demo resets on server restart') : icon('shield-check') + 'Access by invitation only'}</div>
     </div></main>`;
 }
 export const sections = {
@@ -231,8 +231,8 @@ export function order({ order: o, next, history }, editable, related = '') {
    ${related}<h3>Order history</h3>${events(history, true)}`,
   );
 }
-export function team({ users, invitations }, me, demoId) {
-  return `${head('Team', 'Manage who can access your workspace.', button('invite', 'person-plus', 'Invite member', '', 'primary'))}
+export function team({ users, invitations }, me, demoId, hosted) {
+  return `${head('Team', hosted ? 'Try changing a sample teammate’s role. Invitations are available in the private starter.' : 'Manage who can access your workspace.', hosted ? '' : button('invite', 'person-plus', 'Invite member', '', 'primary'))}
   <section class="panel padded"><h2>Members · ${users.length}</h2>
   ${users
     .map(
@@ -266,9 +266,9 @@ export const editMember = (user) =>
 export const historyPage = (items) =>
   head('Activity', 'The latest 100 account and order events.') +
   `<section class="panel padded">${events(items)}</section>`;
-export function account(user, sessions, demoId) {
+export function account(user, sessions, demoId, hosted) {
   const demo = user.id === demoId;
-  return `${head('Account', demo ? 'The demo password resets on server restart.' : 'Manage your password and connected devices.')}
+  return `${head('Account', hosted ? 'This demo resets on sign-out or after 30 minutes.' : demo ? 'The demo password resets on server restart.' : 'Manage your password and connected devices.')}
  <section class="panel padded"><div class="item"><span class="avatar">${initials(user.name)}</span><div class="grow"><h2>${esc(user.name)}</h2><small>${esc(user.email)} · ${user.role}</small></div>${demo ? '<span class="label">Demo</span>' : button('password', 'key', 'Change password')}</div></section>
  <section class="panel padded"><h2>Active sessions</h2>
  ${sessions

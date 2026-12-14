@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "nalika-operations-demo",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../dist/hosted",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "VISITS", "class_name": "Visit"}]
+  },
+  "migrations": [{"tag":"v1","new_sqlite_classes":["Visit"]}],
+  "ratelimits": [
+    {"name":"SIGN_INS","namespace_id":"25001","simple":{"limit":12,"period":60}},
+    {"name":"API","namespace_id":"25002","simple":{"limit":240,"period":60}}
+  ]
+}

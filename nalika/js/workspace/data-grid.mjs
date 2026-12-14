@@ -1,6 +1,6 @@
-import { previewRole, permission, can, requireAccess, assignees } from './access-model.mjs?v=4.0.0-alpha.23';
-import { db } from './store.mjs?v=4.0.0-alpha.23';
-import { href } from './model.mjs?v=4.0.0-alpha.23';
+import { previewRole, permission, can, requireAccess, assignees } from './access-model.mjs?v=4.0.0-alpha.25';
+import { db } from './store.mjs?v=4.0.0-alpha.25';
+import { href } from './model.mjs?v=4.0.0-alpha.25';
 import {
   choices,
   gridColumns,
@@ -11,8 +11,8 @@ import {
   workspaceRows,
   matchingRows,
   targets,
-} from './grid-model.mjs?v=4.0.0-alpha.23';
-import { connected, orderDemo } from './grid-source.mjs?v=4.0.0-alpha.23';
+} from './grid-model.mjs?v=4.0.0-alpha.25';
+import { connected, orderDemo } from './grid-source.mjs?v=4.0.0-alpha.25';
 import {
   data,
   page,
@@ -36,7 +36,7 @@ import {
   flash,
   modal,
   main,
-} from './ui.mjs?v=4.0.0-alpha.23';
+} from './ui.mjs?v=4.0.0-alpha.25';
 
 const kind = { orders: 'orders', customers: 'customers', support: 'tickets' }[page];
 const schema = gridColumns[kind];

@@ -1,5 +1,4 @@
-import { check, text, record } from './database.mjs';
-import { allow } from './identity.mjs';
+import { check, text, record, allow } from './rules.mjs';
 import { reasons, flags, declines } from '../nalika/js/workspace/return-model.mjs';
 
 const units = (n) => n + (n === 1 ? ' unit' : ' units');

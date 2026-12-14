@@ -47,7 +47,8 @@ def validate(files, local):
     version = info['version']
     lock = json.loads(files['package-lock.json'])
     check(lock['version'] == lock['packages']['']['version'] == version, 'Inconsistent versions')
-    pages = {k: Page(v.decode()) for k, v in files.items() if k.endswith('.html') and not k.startswith('tools/')}
+    pages = {k: Page(v.decode()) for k, v in files.items() if k.endswith('.html') and not k.startswith(('tools/', 'starter/'))}
+    check(json.loads(files['starter/package.json'])['version'] == version, 'Inconsistent starter version')
     guide = 'documentation/index.html'
     check(guide in pages and 'nalika/index.html' in pages, 'Missing guide or Store overview')
     check(pages[guide].sections == pages[guide].nav, 'Broken documentation navigation')

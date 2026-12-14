@@ -4,10 +4,10 @@ import {
   completed,
   exampleUrl,
   examples,
-} from './examples.mjs?v=4.0.0-alpha.23';
-import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.23';
-import { db, relevant } from './store.mjs?v=4.0.0-alpha.23';
-import { periods } from './reports.mjs?v=4.0.0-alpha.23';
+} from './examples.mjs?v=4.0.0-alpha.25';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.25';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.25';
+import { periods } from './reports.mjs?v=4.0.0-alpha.25';
 import {
   page,
   data,
@@ -28,12 +28,12 @@ import {
   button,
   tag,
   activity,
-} from './ui.mjs?v=4.0.0-alpha.23';
-import * as insight from './insights.mjs?v=4.0.0-alpha.23';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.23';
-import * as home from './home.mjs?v=4.0.0-alpha.23';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.23';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.23';
+} from './ui.mjs?v=4.0.0-alpha.25';
+import * as insight from './insights.mjs?v=4.0.0-alpha.25';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.25';
+import * as home from './home.mjs?v=4.0.0-alpha.25';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.25';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.25';
 import {
   connectTable,
   localizedFilters,
@@ -42,12 +42,12 @@ import {
   tableAction,
   removeView,
   hideFields,
-} from './data-grid.mjs?v=4.0.0-alpha.23';
+} from './data-grid.mjs?v=4.0.0-alpha.25';
 
-import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.23';
-import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.23';
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.25';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.25';
 
-import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.23';
+import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.25';
 const screens = {
   returns: returnsPage,
   'workspace-home': home.home,

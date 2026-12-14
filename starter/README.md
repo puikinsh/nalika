@@ -6,6 +6,10 @@ Run orders, customer accounts, inventory, support and returns in one workspace o
 
 [Support queue](screenshots/support.png) · [Mobile order dialog](screenshots/order-phone.png) · [Mobile return receipt](screenshots/return-phone.png)
 
+### Hosted demo
+
+[Open the HTTPS demo](https://nalika-demo.colorlib.com/) and sign in with the prefilled details. Each sign-in creates an isolated sample workspace for up to 30 minutes. Signing out clears it. You can edit the sample teammates. To create real accounts, invite people or change passwords, use a private installation. Never enter private data in a demo.
+
 ### Quick demo
 
 From the repository or extracted ZIP root, use Node.js 24.12+ with built-in SQLite and run `node starter/server.mjs --demo`. Open [the local demo](http://127.0.0.1:54140/) and select **Sign in**.

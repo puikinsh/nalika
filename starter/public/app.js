@@ -162,9 +162,10 @@ async function loadPage() {
   if (version !== pageVersion) return;
   if (route === 'team') {
     users = data.users;
-    main.innerHTML = view.team(data, session.user.id, session.demoId);
+    main.innerHTML = view.team(data, session.user.id, session.demoId, session.hosted);
   }
-  if (route === 'account') main.innerHTML = view.account(session.user, data, session.demoId);
+  if (route === 'account')
+    main.innerHTML = view.account(session.user, data, session.demoId, session.hosted);
   if (route === 'history') main.innerHTML = view.historyPage(data);
 }
 async function list() {
@@ -330,6 +331,12 @@ async function submit(form) {
       return;
     }
     case 'login':
+      if (
+        session.demo?.hosted &&
+        (fields.email !== session.demo.email || fields.password !== session.demo.password)
+      )
+        throw Error('Use Restore to sign in with the demo credentials.');
+    // fall through
     case 'enroll':
     case 'password':
       await api(action, { ...fields, key });

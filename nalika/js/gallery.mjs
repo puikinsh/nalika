@@ -1,4 +1,4 @@
-import { examples, examplePrefix } from './workspace/examples.mjs?v=4.0.0-alpha.23';
+import { examples, examplePrefix } from './workspace/examples.mjs?v=4.0.0-alpha.25';
 
 const $ = (selector) => document.querySelector(selector);
 const { t, number, rtl } = window.NalikaLocale;
@@ -53,7 +53,7 @@ function select(position) {
   $('.g-image').replaceChildren(image);
   viewer.scrollTop = 0;
   $('#g-source').href =
-    'https://github.com/puikinsh/nalika/blob/v4.0.0-alpha.23/nalika/js/workspace/' + item.source;
+    'https://github.com/puikinsh/nalika/blob/v4.0.0-alpha.25/nalika/js/workspace/' + item.source;
   $('#g-viewer .g-primary').href = card.querySelector('.g-launch').href;
 }
 for (const [i, card] of cards.entries()) {
