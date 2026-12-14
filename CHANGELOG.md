@@ -2,7 +2,7 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.23] - Preview
+## [4.0.0-alpha.23] - 2026-12-14
 
 - Added a workflow gallery with direct links for fulfillment, follow-ups, support triage and retention analysis.
 - Captured real light and dark screenshots for desktop and phone layouts. Added a keyboard-accessible preview with links to the source.

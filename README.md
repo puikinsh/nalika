@@ -2,30 +2,32 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.23 preview
+## Nalika 4.0.0-alpha.23
 
-Run `npm run preview:gallery` with Node.js 22+ and open the [workflow gallery](http://127.0.0.1:54110/). Each card opens the real task with a separate set of sample records. Enlarge any preview to inspect the controls and open its source. Use **Reset example** to discard changes to that example in this tab.
+[Download ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Self-contained ZIP](https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.23/nalika-bootstrap-6-alpha-2-local.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.23)
+
+Open the [workflow gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/). Each card opens the real task with a separate set of sample records. Enlarge any preview to inspect the controls and open its source. Use **Reset example** to discard changes to that example in this tab.
 
 <!-- gallery -->
 
 | Orders and support | Customers and reports |
 | --- | --- |
-| [![Order fulfillment](nalika/img/examples/fulfillment-dark.png)](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4201&example=fulfillment)<br>**[Order fulfillment](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4201&example=fulfillment)** · [Source](nalika/js/workspace/insights.mjs)<br>Ship a studio monitor to Northline Studio. | [![Customer follow-up](nalika/img/examples/follow-up-dark.png)](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207&example=follow-up)<br>**[Customer follow-up](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207&example=follow-up)** · [Source](nalika/js/workspace/relationships.mjs)<br>Schedule a check-in with Slate Logistics. |
-| [![Support triage](nalika/img/examples/triage-dark.png)](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-703&example=triage)<br>**[Support triage](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-703&example=triage)** · [Source](nalika/js/workspace/relationships.mjs)<br>Assign an export issue and start work on it. | [![Retention analysis](nalika/img/examples/retention-dark.png)](http://127.0.0.1:54110/nalika/reports.html?report=revenue&metric=retention&example=retention)<br>**[Retention analysis](http://127.0.0.1:54110/nalika/reports.html?report=revenue&metric=retention&example=retention)** · [Source](nalika/js/workspace/reports.mjs)<br>Compare retained accounts across two periods. |
+| [![Order fulfillment](nalika/img/examples/fulfillment-dark.png)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/order-detail.html?id=ORD-4201&example=fulfillment)<br>**[Order fulfillment](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/order-detail.html?id=ORD-4201&example=fulfillment)** · [Source](nalika/js/workspace/insights.mjs)<br>Ship a studio monitor to Northline Studio. | [![Customer follow-up](nalika/img/examples/follow-up-dark.png)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207&example=follow-up)<br>**[Customer follow-up](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207&example=follow-up)** · [Source](nalika/js/workspace/relationships.mjs)<br>Schedule a check-in with Slate Logistics. |
+| [![Support triage](nalika/img/examples/triage-dark.png)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/ticket.html?id=TKT-703&example=triage)<br>**[Support triage](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/ticket.html?id=TKT-703&example=triage)** · [Source](nalika/js/workspace/relationships.mjs)<br>Assign an export issue and start work on it. | [![Retention analysis](nalika/img/examples/retention-dark.png)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html?report=revenue&metric=retention&example=retention)<br>**[Retention analysis](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html?report=revenue&metric=retention&example=retention)** · [Source](nalika/js/workspace/reports.mjs)<br>Compare retained accounts across two periods. |
 
 <!-- /gallery -->
 
-[Walkthroughs and expected results](WORKSPACES.md#workflow-gallery) · [Light gallery](http://127.0.0.1:54110/?theme=light) · [Arabic gallery](http://127.0.0.1:54110/?lang=ar)
+[Walkthroughs and expected results](WORKSPACES.md#workflow-gallery) · [Light gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/?theme=light) · [Arabic gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/?lang=ar)
 
 ### Distribution and offline use
 
-[Build the local edition](DEPENDENCIES.md) to run all 86 dashboard pages without third-party requests. Use `npm run build` for the standard ZIP or `npm run build:local` for the self-contained ZIP. Extract into a fresh directory, start `python3 tools/preview.py` there and open [Builds and offline use](http://127.0.0.1:54110/documentation/index.html#distribution). Use HTTP for ES modules.
+[Build the local edition](DEPENDENCIES.md) to run all 86 dashboard pages without third-party requests. Use `npm run build` for the standard ZIP or `npm run build:local` for the self-contained ZIP. Extract into a fresh directory, start `python3 tools/preview.py` there and open [the local gallery](http://127.0.0.1:54110/). For the 10,000-order HTTP example, use `npm run preview:tables` with Node.js 22+. The hosted sample runs in the browser. [Builds and offline use](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/index.html#distribution).
 
 `npm run test:release` builds twice, compares SHA-256 hashes, opens the extracted packages with external hosts blocked and checks user journeys. The dependency list includes setup and verification instructions.
 
 ### Languages and reading direction
 
-Run `npm run preview:locale` with Node.js 22+ and open [Arabic reports](http://127.0.0.1:54110/nalika/reports.html?lang=ar&report=revenue), [German orders](http://127.0.0.1:54110/nalika/orders.html?lang=de) or [English workspace home](http://127.0.0.1:54110/nalika/workspace-home.html?lang=en). Use the globe in the toolbar to switch languages. Arabic opens right to left. You can also choose the reading direction independently.
+Open [Arabic reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html?lang=ar&report=revenue), [German orders](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/orders.html?lang=de) or [English workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html?lang=en). Use the globe in the toolbar to switch languages. Arabic opens right to left. You can also choose the reading direction independently.
 
 Try saving a filtered view in Orders, then switch languages and reopen it. The same records and USD totals appear with local formatting. [Read about language settings, CSVs and tests](WORKSPACES.md#languages-and-reading-direction).
 
@@ -33,17 +35,17 @@ Try saving a filtered view in Orders, then switch languages and reopen it. The s
 
 ### Returns and credits
 
-Run `npm run preview:returns` with Node.js 22+ and open [ticket TKT-706](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-706). Slate Logistics wants to return one of two desk lights. Choose **Start return**, keep one unit and select **Create return**. Receive the light, restock it and issue a $78 account credit. Follow the links to the order, inventory and customer timeline. All changes stay in this browser. No refund or email is sent.
+Open [ticket TKT-706](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/ticket.html?id=TKT-706). Slate Logistics wants to return one of two desk lights. Choose **Start return**, keep one unit and select **Create return**. Receive the light, restock it and issue a $78 account credit. Follow the links to the order, inventory and customer timeline. All changes stay in this browser. No refund or email is sent.
 
-[Returns & credits](http://127.0.0.1:54110/nalika/returns.html) · [Exceptions](http://127.0.0.1:54110/nalika/returns.html?exceptions=1) · [Returns report](http://127.0.0.1:54110/nalika/reports.html?report=returns&metric=issued) · [Walkthrough and tests](WORKSPACES.md#returns-and-credits)
+[Returns & credits](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/returns.html) · [Exceptions](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/returns.html?exceptions=1) · [Returns report](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html?report=returns&metric=issued) · [Walkthrough and tests](WORKSPACES.md#returns-and-credits)
 
 ![Nalika returns with pending receipts, account credits and exceptions](screenshots/nalika-returns.png)
 
 ### Team and access
 
-On the same server, open [Team & access](http://127.0.0.1:54110/nalika/team.html). Review a member, create a sample invitation and simulate acceptance. Assign a ticket to the new teammate. Use **Preview as** to compare Support and Billing on the same [customer profile](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207).
+Open [Team & access](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/team.html). Review a member, create a sample invitation and simulate acceptance. Assign a ticket to the new teammate. Use **Preview as** to compare Support and Billing on the same [customer profile](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207).
 
-[Invitations](http://127.0.0.1:54110/nalika/team.html?tab=invitations) · [Permissions](http://127.0.0.1:54110/nalika/team.html?tab=roles) · [Sessions](http://127.0.0.1:54110/nalika/team.html?tab=sessions) · [Change history](http://127.0.0.1:54110/nalika/team.html?tab=history) · [Guide](WORKSPACES.md#team-and-access)
+[Invitations](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/team.html?tab=invitations) · [Permissions](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/team.html?tab=roles) · [Sessions](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/team.html?tab=sessions) · [Change history](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/team.html?tab=history) · [Guide](WORKSPACES.md#team-and-access)
 
 The preview simulates roles and devices. No invitation email is sent. The optional HTTP example shows an allow or deny response for a selected role. It provides no authentication or production access control.
 
@@ -51,21 +53,19 @@ The preview simulates roles and devices. No invitation email is sent. The option
 
 ### Data tables
 
-Use the same server to open the [10,000-order demo](http://127.0.0.1:54110/nalika/orders.html?source=demo). Filter by Ready, select a page, then choose all matching orders. Uncheck a few, export the selection or review a fulfillment change. **Reset sample** restores the order book. The sample is separate from workspace data.
+Open the [10,000-order demo](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/orders.html?source=demo). Filter by Ready, select a page, then choose all matching orders. Uncheck a few, export the selection or review a fulfillment change. **Reset sample** restores the order book. The sample is separate from workspace data.
 
-[Workspace orders](http://127.0.0.1:54110/nalika/orders.html) · [Customer ownership](http://127.0.0.1:54110/nalika/customers.html) · [Ticket assignments](http://127.0.0.1:54110/nalika/support.html) · [Table guide and API](WORKSPACES.md#data-tables)
+[Workspace orders](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/orders.html) · [Customer ownership](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customers.html) · [Ticket assignments](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/support.html) · [Table guide and API](WORKSPACES.md#data-tables)
 
 ![Nalika Orders showing the 10,000-order demo with ten records selected](screenshots/nalika-orders.png)
 
 ### Layout builder and component recipes
 
-Use the same server or run `python3 tools/preview.py` from this branch. Open [Layout builder](http://127.0.0.1:54110/nalika/layout-builder.html). Choose a layout, try all three screens, then export an offline project. The [component library](http://127.0.0.1:54110/nalika/components.html) includes five standalone recipes with copyable markup. [Read the builder guide](WORKSPACES.md#layout-builder).
+Open [Layout builder](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/layout-builder.html). Choose a layout, try all three screens, then export an offline project. The [component library](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/components.html) includes five standalone recipes with copyable markup. [Read the builder guide](WORKSPACES.md#layout-builder).
 
 ![Nalika layout builder with navigation settings and live store preview](screenshots/nalika-layout-builder.png)
 
-## Published release · 4.0.0-alpha.16
-
-[Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.16) · [Quick start](#quick-start)
+## Dashboard examples
 
 Open [Store overview](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index.html) and switch from monthly sales to quarterly orders. The CSV follows both choices. Compare [Analytics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-1.html), then move a task on the [Project dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-3.html) and check it on the [board](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html).
 
@@ -83,9 +83,9 @@ Choose from Light, Dark and System across all 86 preview pages. Dark is the defa
 
 ## Connected workspaces
 
-[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.23](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
-The alpha.23 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
+This release includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 

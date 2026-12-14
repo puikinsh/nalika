@@ -1,6 +1,6 @@
-# Nalika 4.0.0-alpha.23 preview
+# Nalika 4.0.0-alpha.23
 
-The `showcase-alpha-23` branch includes a workflow gallery, a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
+The `bootstrap-6-alpha-2` branch includes a workflow gallery, a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. [Open the live gallery](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/) · [Release and checksums](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.23)
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 

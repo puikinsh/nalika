@@ -53,7 +53,7 @@ function select(position) {
   $('.g-image').replaceChildren(image);
   viewer.scrollTop = 0;
   $('#g-source').href =
-    'https://github.com/puikinsh/nalika/blob/showcase-alpha-23/nalika/js/workspace/' + item.source;
+    'https://github.com/puikinsh/nalika/blob/v4.0.0-alpha.23/nalika/js/workspace/' + item.source;
   $('#g-viewer .g-primary').href = card.querySelector('.g-launch').href;
 }
 for (const [i, card] of cards.entries()) {

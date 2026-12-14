@@ -24,10 +24,10 @@ const cards = examples
   })
   .join('\n');
 
-const local = 'http://127.0.0.1:54110/nalika/';
+const preview = 'https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/';
 const github = examples.map(
   (e) =>
-    `[![${e.title}](nalika/img/examples/${e.key}-dark.png)](${local}${exampleUrl(e)})<br>**[${e.title}](${local}${exampleUrl(e)})** · [Source](nalika/js/workspace/${e.source})<br>${e.task}`,
+    `[![${e.title}](nalika/img/examples/${e.key}-dark.png)](${preview}${exampleUrl(e)})<br>**[${e.title}](${preview}${exampleUrl(e)})** · [Source](nalika/js/workspace/${e.source})<br>${e.task}`,
 );
 async function sync(file, mark, content) {
   const path = new URL('../' + file, import.meta.url);
