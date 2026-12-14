@@ -76,7 +76,8 @@ async function test(engine, width) {
     await action('snooze');
     await go('orders.html');
     await select('status', 'Ready');
-    await click('main th a[href*="sort=total"]');
+    if (width < 700) await get('main [data-sort]').selectOption('total.asc');
+    else await click('main th a[href*="sort=total"]');
     await action('columns');
     await get('#workspace-dialog [name="channel"]').uncheck();
     await submit('columns');
@@ -85,7 +86,7 @@ async function test(engine, width) {
     await submit('save-view');
     await go('orders.html');
     await get('#w-views').selectOption('0');
-    assert.equal(await p.locator('main th').count(), 5);
+    assert.equal(await p.locator('main th[data-key]').count(), 5);
     assert.equal(await get('main [name="status"]').inputValue(), 'Ready');
     assert.ok(p.url().includes('sort=total'));
     const view = p.url();
@@ -94,7 +95,7 @@ async function test(engine, width) {
     await visible('Fulfilled');
     await p.goBack();
     assert.equal(p.url(), view);
-    assert.equal(await p.locator('main th').count(), 5);
+    assert.equal(await p.locator('main th[data-key]').count(), 5);
     for (const [file, filter, value] of [
       ['support', 'priority', 'Urgent'],
       ['customers', 'plan', 'Scale'],

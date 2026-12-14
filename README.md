@@ -2,9 +2,17 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.17 preview
+## Nalika 4.0.0-alpha.18 preview
 
-Run `python3 tools/preview.py` from this branch and open [Layout builder](http://127.0.0.1:54110/nalika/layout-builder.html). Choose a layout, try all three screens, then export an offline project. The [component library](http://127.0.0.1:54110/nalika/components.html) includes five standalone recipes with copyable markup. [Read the builder guide](WORKSPACES.md#layout-builder).
+Run `npm run preview:tables` with Node.js 22 or newer and open the [10,000-order demo](http://127.0.0.1:54110/nalika/orders.html?source=demo). Filter by Ready, select a page, then choose all matching orders. Uncheck a few, export the selection or review a fulfillment change. **Reset sample** restores the order book. The sample is separate from workspace data.
+
+[Workspace orders](http://127.0.0.1:54110/nalika/orders.html) · [Customer ownership](http://127.0.0.1:54110/nalika/customers.html) · [Ticket assignments](http://127.0.0.1:54110/nalika/support.html) · [Table guide and API](WORKSPACES.md#data-tables)
+
+![Nalika Orders showing the 10,000-order demo with ten records selected](screenshots/nalika-orders.png)
+
+### Layout builder and component recipes
+
+Use the same server or run `python3 tools/preview.py` from this branch. Open [Layout builder](http://127.0.0.1:54110/nalika/layout-builder.html). Choose a layout, try all three screens, then export an offline project. The [component library](http://127.0.0.1:54110/nalika/components.html) includes five standalone recipes with copyable markup. [Read the builder guide](WORKSPACES.md#layout-builder).
 
 ![Nalika layout builder with navigation settings and live store preview](screenshots/nalika-layout-builder.png)
 

@@ -2,11 +2,12 @@ import { day, steps, stages } from './model.mjs';
 import { db, relevant } from './store.mjs';
 import { periods } from './reports.mjs';
 import { page, data, main, modal, refresh, params, show, form, flash, record, esc } from './ui.mjs';
-import * as insight from './insights.mjs';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.17';
-import * as home from './home.mjs?v=4.0.0-alpha.17';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.17';
-import { restoreView, saveView, exportRows, tableAction, removeView, hideFields } from './tables.mjs';
+import * as insight from './insights.mjs?v=4.0.0-alpha.18';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.18';
+import * as home from './home.mjs?v=4.0.0-alpha.18';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.18';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.18';
+import { connectTable, restoreView, saveView, tableAction, removeView, hideFields } from './data-grid.mjs?v=4.0.0-alpha.18';
 
 const screens = {
   'workspace-home': home.home,
@@ -154,7 +155,7 @@ function submit(f) {
   const v = values(f),
     { id, form: type } = f.dataset;
   for (const key of ['name', 'body', 'email'])
-    if (key in v) {
+    if (type !== 'filter' && key in v) {
       if (!v[key].trim()) throw Error('Enter a non-empty value.');
       v[key] = v[key].trim();
     }
@@ -318,5 +319,6 @@ if (['action-inbox', 'workspace-home'].includes(page))
   setInterval(() => {
     if (!modal.open) render();
   }, 30000);
+connectTable(navigate, render);
 home.applyLayout();
 render();

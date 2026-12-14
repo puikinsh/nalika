@@ -1,5 +1,5 @@
 // An isolated sample catalog. Customer data, reviews and payment details never enter this store.
-import { money } from './demo-cart.mjs?v=4.0.0-alpha.17';
+import { money } from './demo-cart.mjs?v=4.0.0-alpha.18';
 
 const key = 'nalika.catalog.v1';
 const seed = [

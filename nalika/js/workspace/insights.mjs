@@ -30,7 +30,8 @@ import {
   tag,
   empty,
 } from './ui.mjs';
-import { table, dataTable, exportRows } from './tables.mjs';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.18';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.18';
 
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>
@@ -195,7 +196,7 @@ export function commerce() {
 }
 export const orders = () =>
   heading('Orders', 'Track orders across sales channels.', go('commerce.html', 'Commerce', 'bag')) +
-  panel('Order history', dataTable('orders'));
+  dataTable();
 export function orderPage() {
   const r = q.id ? record('orders', q.id) : data.orders[0];
   if (!r) return missing('orders', 'orders');
@@ -361,7 +362,7 @@ export const customers = () =>
     'Customers',
     'Find an account to see billing, conversations and next steps.',
     go('saas.html', 'SaaS & Billing', 'wallet2'),
-  ) + panel('Accounts', dataTable('customers'));
+  ) + dataTable();
 export const invoices = () =>
   heading(
     'Invoices',

@@ -32,7 +32,8 @@ import {
   options,
   filtered,
 } from './ui.mjs';
-import { table, dataTable } from './tables.mjs';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.18';
+import { table } from './tables.mjs?v=4.0.0-alpha.18';
 
 const owners = ['Unassigned', ...people];
 const showTicket = (t) =>
@@ -224,7 +225,7 @@ export function support() {
         'support.html?status=Resolved',
       ],
     ]) +
-    panel(q.open ? 'Unresolved tickets' : 'Ticket queue', dataTable('tickets'))
+    dataTable()
   );
 }
 export function ticket() {

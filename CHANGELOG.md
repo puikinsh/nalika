@@ -2,7 +2,15 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.17] - Unreleased
+## [4.0.0-alpha.18] - Unreleased
+
+- Added selection across pages, exclusions, bulk review, progress, conflict reporting and retryable updates to Orders, Customers and Support.
+- Added responsive record cards, mobile sorting, adjustable page sizes and CSV export for selected or filtered records. Saved views remember the source and page size.
+- Added a separate 10,000-order example with optional HTTP paging and a browser fallback for static hosting.
+- Added unit and browser tests for filtering, exports, stale responses, cross-tab edits, failed writes and interrupted bulk operations.
+- Fixed customer keyword searches when the optional name filter is blank.
+
+## [4.0.0-alpha.17] - Preview
 
 - Added Layout builder with live Store overview, Orders and Settings pages. Preview sidebar or horizontal navigation, theme, accent, corners, content width and spacing.
 - Added local JSON import and export and an offline starter ZIP with three pages, a blank starter, five recipes, styles, JavaScript and licenses.

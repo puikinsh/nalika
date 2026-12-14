@@ -1,10 +1,12 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.17",
+  "version": "4.0.0-alpha.18",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "preview:tables": "node tools/table-preview.mjs",
+    "test:tables": "node tests/tables.cjs",
     "preview": "python3 tools/preview.py",
     "test:browser": "node tests/layout.cjs && node tests/regression.cjs && node tests/journeys.cjs && node tests/theme.cjs",
     "test:charts": "node tests/theme-charts.cjs",

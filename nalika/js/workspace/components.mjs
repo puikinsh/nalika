@@ -16,7 +16,7 @@ import {
   show,
   form,
 } from './ui.mjs';
-import { table } from './tables.mjs';
+import { table } from './tables.mjs?v=4.0.0-alpha.18';
 import { data } from './ui.mjs';
 
 function examples() {

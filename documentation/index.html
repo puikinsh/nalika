@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.17" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.18" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.17</span>
+<span class="brand-version">Documentation v4.0.0-alpha.18</span>
 </div>
 </a>
 </div>
@@ -700,6 +700,9 @@
 <a class="nav-link active" data-section="welcome" href="#welcome">
 <i aria-hidden="true" class="bi bi-house-door"></i> Welcome
                 </a>
+</div>
+<div class="nav-item">
+<a class="nav-link" data-section="tables" href="#tables"><i aria-hidden="true" class="bi bi-table"></i> Data tables</a>
 </div>
 <div class="nav-item">
 <a class="nav-link" data-section="builder" href="#builder"><i aria-hidden="true" class="bi bi-columns-gap"></i> Layout builder</a>
@@ -760,7 +763,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.17 supports Light, Dark and System across all 85 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.18 supports Light, Dark and System across all 85 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -816,7 +819,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.17 preview, use the <code>layout-builder-alpha-17</code> source branch.</li>
+<li>For the alpha.18 preview, use the <code>data-tables-alpha-18</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -872,6 +875,22 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="tables">
+<h1>Data tables</h1>
+<p class="lead">Review and update orders, customer accounts and support tickets across multiple pages.</p>
+<h2>Try a bulk update</h2>
+<ol>
+<li>Open the <a href="../nalika/orders.html?source=demo">10,000-order demo</a>. Choose Ready in the status filter. Sort by Total using the column heading or mobile sort menu.</li>
+<li>Check the page, choose all matching results, then uncheck one order. Choose <strong>Export selected</strong> to download just these records. <strong>Export CSV</strong> includes every filtered result. Both keep your sort order, IDs and visible columns.</li>
+<li>Choose <strong>Update status</strong>. Review the counts and confirm Fulfilled. The excluded order stays in the Ready list. Use <strong>Reset sample</strong> to start over.</li>
+</ol>
+<h2>Connected records</h2>
+<p><a href="../nalika/orders.html">Workspace orders</a> can move from Processing to Ready, then to Fulfilled. Change the owner of active or trial accounts in <a href="../nalika/customers.html">Customers</a> or assign unresolved tickets in <a href="../nalika/support.html">Support</a>. Check the customer profile and activity log after saving.</p>
+<p>The review skips ineligible records. Each batch rechecks the status and owner. If a record changed or could not be saved, its ID appears in the results. After a lost connection, retry the unfinished batch. Successful changes remain in place.</p>
+<h2>Views and storage</h2>
+<p>Choose 10, 25, 50 or 100 rows per page. In longer lists, enter a page number and choose <strong>Go</strong>. Save a view to keep the data source, filters, visible columns, sort order and page size in this browser. Selections last across pages and clear when filters or sources change.</p>
+<p>On static hosting, the browser generates the separate sample and discards edits on reload. For server paging, run <code>npm run preview:tables</code> from the source branch with Node.js 22 or newer. Open the loopback link printed by the server. Sessions are temporary and unauthenticated. Use synthetic data only. See <code>WORKSPACES.md</code> for the request format and tests.</p>
+</section>
 <section class="doc-section" id="builder">
 <h1>Layout builder</h1>
 <p class="lead">Design a small store dashboard and download the complete starter project. The builder runs in your browser.</p>

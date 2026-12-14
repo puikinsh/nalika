@@ -1,12 +1,48 @@
-# Nalika 4.0.0-alpha.17 preview
+# Nalika 4.0.0-alpha.18 preview
 
-Use the `layout-builder-alpha-17` branch for the builder and standalone recipes. The latest published version is alpha.16.
+The `data-tables-alpha-18` branch includes the data tables, layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
-For this preview, run `python3 tools/preview.py` from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Data tables
+
+Open [Orders](http://127.0.0.1:54110/nalika/orders.html), [Customers](http://127.0.0.1:54110/nalika/customers.html) or [Support](http://127.0.0.1:54110/nalika/support.html). Workspace changes use the same local activity log as individual record edits. Check the linked customer profile after reassigning a ticket.
+
+1. Pick a status or enter a keyword. Open **Column filters** to narrow results by other fields. Use ISO dates such as `2026-12` to match a month. Sort with the column headings or the mobile sort menu.
+2. Choose 10, 25, 50 or 100 rows per page. For more than seven pages, type a page number and choose **Go**. **Columns** controls the visible fields. **Save view** stores filters, sort order, columns, page size and order source in this browser. Reusing the name replaces that view. Restoring it starts on page one. The selection is temporary.
+3. Select individual rows, a page, or all results in the current filter. Uncheck any exceptions. The selection survives sorting, page changes, changing page size and hiding columns. Changing the filters or source clears it.
+4. **Export CSV** includes all filtered rows. **Export selected** includes just the selection across pages. Both follow the sort order and include the record ID plus visible fields. Dates use ISO format and totals are numeric.
+5. Review the eligible count, exceptions and example IDs, then confirm. Processing orders can become Ready and Ready orders can become Fulfilled. Customer ownership skips churned accounts. Ticket assignment skips resolved tickets. Assignments that already match are skipped. Status or owner conflicts and failed writes are listed by ID. Successful updates remain in place.
+
+### Separate order sample
+
+Open the [10,000-order demo](http://127.0.0.1:54110/nalika/orders.html?source=demo) or choose **10K demo** in Orders. Open an ID for sample details. Try filtering by Ready, selecting all matches and excluding one before fulfilling the rest. The Ready filter should return that one order. **Reset sample** restores all 10,000 sample orders. Workspace orders, reports and activity stay separate.
+
+- **HTTP demo** uses `node tools/table-preview.mjs` on 127.0.0.1. Pass a different port with `npm run preview:tables -- 54128`. The sample server holds up to 16 sessions in memory. Tab session storage keeps the demo ID through reloads when available. Reset, eviction or a server restart clears edits.
+- **Browser demo** uses the same query and bulk operations locally on ordinary static hosting. Reloading or leaving the page discards sample edits. Saved views can restore the query later.
+- This example uses synthetic data. The local server has no accounts, durable database or authorization layer. Keep it on loopback. A production integration needs authenticated requests, record-level authorization, durable operation receipts and atomic checks at write time.
+
+### Source interface and checks
+
+`nalika/js/workspace/data-grid.mjs` renders all three tables. `grid-source.mjs` connects the workspace and optional HTTP demo. `grid-model.mjs` supplies the shared query and update logic. The loopback server advertises `X-Nalika-Orders: 1` on the Orders page and accepts same-origin JSON POST requests at `/__nalika/orders`. The client supplies a session UUID and an `op`. A typical page request looks like this.
+
+```json
+{"session":"52881c22-44a7-45bc-a397-b6a479e55fbe","op":"page","q":{"status":"Ready","sort":"total","dir":"desc","p":"1","size":"25","hide":"channel"}}
+```
+
+| Operation | Input and result |
+| --- | --- |
+| `page` | String-valued `q` fields match URL parameters. Returns `rows`, `total`, `page`, `pages`, `start` and `size`. |
+| `export` | Pass `q` and optional `selection`. Returns CSV `text` and `count`. |
+| `preview` | Pass `q`, `target` and `selection`. A selection of `{"all":false,"ids":["DEMO-20000"]}` includes the ID. With `all:true`, listed IDs are exclusions. Returns a review token, counts and example IDs. |
+| `apply` | Pass the token and numeric `offset` starting at 0. Follow `next` until the eligible count is reached. Each batch checks up to 250 reviewed records and returns `updated` and `failures`. Retry the same token and offset after a lost response. Reviews last five minutes and the latest eight are retained per source. Reopen review after expiry. |
+| `reset` | Replaces the sample session with its starting state. |
+
+Run `npm ci` and `npx playwright install chromium webkit` once. Run `npm test` for the data model. With `npm run preview:tables` running, use `npm run test:tables` for the browser checks. Set `BASE` to another HTTP demo URL ending in `/nalika/` if needed. Set `STATIC_BASE` to a second static server's `/nalika/` URL to add the narrow-screen fallback journey.
 
 ## Layout builder
 

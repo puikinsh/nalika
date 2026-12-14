@@ -1,9 +1,8 @@
-import { db } from './store.mjs';
+import { gridColumns } from './grid-model.mjs';
 import { href, day } from './model.mjs';
 import { csv } from './reports.mjs';
 import {
   data,
-  page,
   q,
   esc,
   link,
@@ -15,22 +14,11 @@ import {
   money,
   state,
   empty,
-  field,
-  select,
-  form,
-  tools,
-  button,
-  options,
   download,
-  show,
-  icon,
-  filtered,
 } from './ui.mjs';
 
 const schemas = {
-  orders: ['id', 'customer', 'date', 'channel', 'status', 'total'],
-  customers: ['name', 'contact', 'plan', 'status', 'owner', 'seats', 'start', 'end'],
-  tickets: ['subject', 'priority', 'status', 'owner', 'date', 'customer'],
+  ...gridColumns,
   invoices: ['id', 'customer', 'date', 'due', 'plan', 'status', 'amount'],
   inventory: ['name', 'stock', 'min', 'price', 'status'],
   deals: ['name', 'customer', 'owner', 'stage', 'date', 'amount'],
@@ -57,7 +45,6 @@ const dates = {
   tasks: 'Due',
   followups: 'Due',
 };
-const choice = ['status', 'channel', 'owner', 'priority', 'plan', 'stage', 'project'];
 const label = (kind, key) =>
   key === schemas[kind][0]
     ? titles[kind]
@@ -93,10 +80,6 @@ function cell(kind, r, key) {
   if (['date', 'start', 'end', 'due'].includes(key)) return date(val);
   return esc(val);
 }
-function columns(kind) {
-  const hidden = (q.hide || '').split(',');
-  return schemas[kind].filter((key, i) => !i || !hidden.includes(key));
-}
 export function table(kind, rows, keys = schemas[kind], sortable = false) {
   if (!rows.length) return empty();
   const head = keys
@@ -117,122 +100,4 @@ export function exportRows(kind, rows, name, keys = schemas[kind]) {
       rows.map((r) => fields.map((k) => value(kind, r, k))),
     ),
   );
-}
-export function matching(kind) {
-  const keys = schemas[kind];
-  let rows = data[kind].filter((r) =>
-    keys.every(
-      (key) =>
-        !q[key] ||
-        (choice.includes(key)
-          ? value(kind, r, key) === q[key]
-          : String(value(kind, r, key))
-              .toLowerCase()
-              .includes(q[key].toLowerCase())),
-    ),
-  );
-  if (kind === 'tickets' && q.open) rows = rows.filter((r) => r.status !== 'Resolved');
-  if (q.search)
-    rows = rows.filter(
-      (r) => filtered([{ ...r, company: r.customer ? customer(r.customer).name : '' }], q.search).length,
-    );
-  if (keys.includes(q.sort)) {
-    const sort = (r) => String(value(kind, r, q.sort));
-    rows.sort(
-      (a, b) => sort(a).localeCompare(sort(b), 'en', { numeric: true }) * (q.dir === 'desc' ? -1 : 1),
-    );
-  }
-  return rows;
-}
-export const tableKind = () => ({ orders: 'orders', customers: 'customers', support: 'tickets' })[page];
-const views = () => db.read('views.' + page, []);
-export const restoreView = (index) => params(views()[index]?.query || {}, {});
-export function saveView(name) {
-  if (!name.trim()) throw Error('Enter a view name.');
-  const list = views().filter((v) => v.name !== name.trim());
-  db.save('views.' + page, [...list, { name: name.trim(), query: { ...q, p: '' } }]);
-}
-export function tableAction(action) {
-  const kind = tableKind();
-  if (action === 'export-table') exportRows(kind, matching(kind), page, columns(kind));
-  if (action === 'columns')
-    show(
-      'Visible columns',
-      form(
-        'columns',
-        schemas[kind]
-          .slice(1)
-          .map(
-            (k) =>
-              `<label class="w-check"><input type="checkbox" name="${k}" ${columns(kind).includes(k) ? 'checked' : ''}>${label(kind, k)}</label>`,
-          )
-          .join(''),
-        'Apply columns',
-      ),
-    );
-  if (action === 'save-view')
-    show(
-      'Save this view',
-      form(
-        'save-view',
-        field('View name', 'name', '', 'text', 'required maxlength="45"') +
-          '<p>Filters, sorting and columns will be saved in this browser. Reusing a name updates that view.</p>',
-        'Save view',
-      ),
-    );
-  if (action === 'delete-view')
-    show(
-      'Manage views',
-      form(
-        'delete-view',
-        select(
-          'Remove saved view',
-          'view',
-          views().map((v, i) => [i, v.name]),
-        ),
-        'Remove view',
-      ),
-    );
-}
-export const removeView = (index) =>
-  db.save(
-    'views.' + page,
-    views().filter((_, i) => i !== +index),
-  );
-export const hideFields = (fields) =>
-  schemas[tableKind()]
-    .slice(1)
-    .filter((k) => !fields[k])
-    .join(',');
-export function dataTable(kind) {
-  const rows = matching(kind),
-    keys = schemas[kind],
-    visible = columns(kind);
-  const pages = Math.max(1, Math.ceil(rows.length / 10)),
-    n = Math.min(pages, Math.max(1, parseInt(q.p) || 1));
-  const filter = (key) =>
-    choice.includes(key)
-      ? select(
-          label(kind, key),
-          key,
-          [['', 'All'], ...new Set(data[kind].map((r) => value(kind, r, key)))],
-          q[key],
-          'data-query',
-        )
-      : field(label(kind, key), key, q[key]);
-  const primary = keys.filter((k) => choice.includes(k)),
-    other = keys.filter((k) => !choice.includes(k));
-  return `<div class="w-stack"><div class="w-between"><p>${rows.length} matching records</p>${tools(
-    views().length
-      ? `<select aria-label="Saved views" id="w-views"><option value="">Saved views</option>${options(views().map((v, i) => [i, v.name]))}</select>` +
-          button('delete-view', 'Manage')
-      : '',
-    button('save-view', 'Save view', 'bookmark'),
-    button('columns', 'Columns', 'layout-three-columns'),
-    button('export-table', 'Export CSV', 'download'),
-  )}</div><form class="w-filter" data-form="filter">${field('Search ' + kind, 'search', q.search, 'search', 'placeholder="Name, ID or keyword"')}${primary.map(filter).join('')}
-  <details ${other.some((k) => q[k]) ? 'open' : ''}><summary>Column filters</summary><div class="w-filter">${other.map(filter).join('')}</div></details>
-  <button class="w-btn" type="submit">Apply filters</button>${link(page + '.html', 'Clear filters')}</form>
-  ${table(kind, rows.slice(10 * n - 10, 10 * n), visible, true)}
-  <div class="w-between"><small>Page ${n} of ${pages}</small>${tools(n > 1 ? link(params({ p: n - 1 }), 'Previous', 'chevron-left', 'w-btn') : '', n < pages ? link(params({ p: n + 1 }), 'Next', 'chevron-right', 'w-btn') : '')}</div></div>`;
 }
