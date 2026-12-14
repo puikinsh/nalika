@@ -1,5 +1,6 @@
-import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.22';
-import { compare } from './reports.mjs?v=4.0.0-alpha.22';
+import { activeExample } from './examples.mjs?v=4.0.0-alpha.23';
+import { day, channels, href, plans } from './model.mjs?v=4.0.0-alpha.23';
+import { compare } from './reports.mjs?v=4.0.0-alpha.23';
 import {
   data,
   q,
@@ -30,11 +31,11 @@ import {
   field,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.22';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.22';
-import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.22';
+} from './ui.mjs?v=4.0.0-alpha.23';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.23';
+import { table, exportRows } from './tables.mjs?v=4.0.0-alpha.23';
 
-import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.22';
+import { orderReturns, inventoryReturns, returnCsv } from './returns.mjs?v=4.0.0-alpha.23';
 const currency = (n) => money(n);
 const format = ({ value, unit }) =>
   value == null
@@ -53,7 +54,7 @@ export function reportPage() {
   const reportUrl = (changes) =>
     params(
       { report, metric: selected.id, from: ranges.current.from, to: ranges.current.to, period, ...changes },
-      {},
+      activeExample ? { example: activeExample.key } : {},
     );
   const cards = current.map((c, i) => {
     const old = previous[i],

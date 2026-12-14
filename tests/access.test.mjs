@@ -9,7 +9,7 @@ import {
   findRecord,
   updateAccess,
   switchRole,
-} from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.22';
+} from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.23';
 
 class Memory {
   getItem(k) {

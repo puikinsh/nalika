@@ -70,7 +70,7 @@ def serve(source):
 
 
 def run_browser(source, edition, workers):
-    suites = ['distribution', 'analytics', 'journeys', 'tables', 'access', 'returns', 'locale',
+    suites = ['distribution', 'analytics', 'gallery', 'journeys', 'tables', 'access', 'returns', 'locale',
               'builder', 'theme', 'layout', 'polish']
     with serve(source) as base:
         env = dict(os.environ, BASE=base, EDITION=edition, NALIKA_OFFLINE='1',
@@ -107,6 +107,7 @@ def main():
     subprocess.run([sys.executable, '-B', 'tools/sync-shell.py', '--check'], cwd=ROOT, check=True)
     subprocess.run(['node', '--test', *sorted(str(p) for p in (ROOT / 'tests').glob('*.test.mjs'))],
                    cwd=ROOT, check=True)
+    subprocess.run(['node', 'tools/sync-examples.mjs', '--check'], cwd=ROOT, check=True)
     local_only = any(k.startswith('vendor/optional/') for k in files)
     with tempfile.TemporaryDirectory(prefix='nalika-release-') as tmp:
         stage = Path(tmp)

@@ -5,7 +5,7 @@ import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sampleOrders, sampleSource } from '../nalika/js/workspace/grid-model.mjs';
 
-import { can, roles } from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.22';
+import { can, roles } from '../nalika/js/workspace/access-model.mjs?v=4.0.0-alpha.23';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.argv[2] || 54110);

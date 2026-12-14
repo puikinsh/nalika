@@ -1,6 +1,8 @@
-import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.22';
+import { activeExample, completed } from './examples.mjs?v=4.0.0-alpha.23';
+import { day, href, people, stages, plans, steps } from './model.mjs?v=4.0.0-alpha.23';
 import {
   data,
+  activity,
   q,
   page,
   esc,
@@ -31,12 +33,12 @@ import {
   customer,
   options,
   filtered,
-} from './ui.mjs?v=4.0.0-alpha.22';
-import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.22';
-import { table } from './tables.mjs?v=4.0.0-alpha.22';
+} from './ui.mjs?v=4.0.0-alpha.23';
+import { dataTable } from './data-grid.mjs?v=4.0.0-alpha.23';
+import { table } from './tables.mjs?v=4.0.0-alpha.23';
 
-import { assignees } from './access-model.mjs?v=4.0.0-alpha.22';
-import { ticketOrders, customerCredits } from './returns.mjs?v=4.0.0-alpha.22';
+import { assignees } from './access-model.mjs?v=4.0.0-alpha.23';
+import { ticketOrders, customerCredits } from './returns.mjs?v=4.0.0-alpha.23';
 function owners(current, allowUnassigned = false) {
   const active = assignees(data);
   if (allowUnassigned) active.unshift('Unassigned');
@@ -53,12 +55,15 @@ export function profile() {
   const c = customer(q.id || 'CUS-207');
   if (!c) return missing('customers', 'customers');
   const rows = (kind) => data[kind].filter((r) => r.customer === c.id);
+  const guided = activeExample?.key === 'follow-up';
+  const followups = rows('followups');
+  const draft = guided && !completed(activeExample, data, q, activity);
   const due = rows('invoices').filter((r) => r.status !== 'Paid');
   return (
     heading(
       c.name,
       c.id + ' · ' + c.contact + ' · ' + c.email,
-      tools(go('customers.html', 'Customers', 'people'), newFollow(c.id)),
+      tools(go('customers.html', 'Customers', 'people'), draft ? '' : newFollow(c.id)),
     ) +
     stats([
       ['Subscription', c.plan, 'layers', state(c) + ' · ' + c.used + ' of ' + c.seats + ' seats'],
@@ -77,6 +82,9 @@ export function profile() {
         'Account owner · ' + c.owner,
       ],
     ]) +
+    (guided
+      ? panel('CRM follow-ups', (draft ? followForm(c.id, true) : '') + followups.map(showFollow).join(''))
+      : '') +
     customerCredits(c) +
     grid([
       panel(
@@ -89,7 +97,7 @@ export function profile() {
           .join('') || empty('No invoices yet.'),
         button('plan', 'Edit plan', 'pencil', c.id),
       ),
-      `<div class="w-stack">${panel('Support tickets', rows('tickets').map(showTicket).join('') || empty('No tickets.'))}${panel('CRM follow-ups', rows('followups').map(showFollow).join('') || empty('No follow-ups scheduled.'))}${panel('Opportunities', table('deals', rows('deals'), ['name', 'stage', 'amount']))}</div>`,
+      `<div class="w-stack">${panel('Support tickets', rows('tickets').map(showTicket).join('') || empty('No tickets.'))}${guided ? '' : panel('CRM follow-ups', followups.map(showFollow).join('') || empty('No follow-ups scheduled.'))}${panel('Opportunities', table('deals', rows('deals'), ['name', 'stage', 'amount']))}</div>`,
     ]) +
     panel('Orders', table('orders', rows('orders'), ['id', 'date', 'channel', 'status', 'total']))
   );
@@ -130,19 +138,29 @@ export const planForm = (c) =>
   );
 export const assignForm = (t) =>
   form('assign', select('Assignee', 'owner', owners(t.owner, true), t.owner), 'Save assignment', t.id);
-export const followForm = (id) =>
+export const followForm = (id, guided = false) =>
   form(
     'follow',
-    select(
-      'Account',
-      'customer',
-      data.customers.map((c) => [c.id, c.name]),
-      id,
-    ) +
-      field('Next step', 'name', '', 'text', 'required maxlength="120"') +
+    (guided
+      ? `<input type="hidden" name="customer" value="${esc(id)}">`
+      : select(
+          'Account',
+          'customer',
+          data.customers.map((c) => [c.id, c.name]),
+          id,
+        )) +
+      field(
+        'Next step',
+        'name',
+        guided ? NalikaLocale.t('Confirm the desk light return') : '',
+        'text',
+        'required maxlength="120"',
+      ) +
       select('Owner', 'owner', owners(), customer(id)?.owner) +
       dateField('Due date', 'date', day(1)),
     'Create follow-up',
+    '',
+    guided ? 'w-filter ex-form' : 'w-form',
   );
 export function followups() {
   const rows = data.followups.filter(
@@ -224,7 +242,7 @@ export function ticket() {
       t.id + ' · Opened ' + date(t.date),
       tools(go('support.html', 'Support desk', 'arrow-left'), profileLink(c)),
     ) +
-    ticketOrders(t) +
+    (activeExample ? '' : ticketOrders(t)) +
     grid(
       [
         panel(
@@ -256,8 +274,9 @@ export function ticket() {
           tag(t.status),
         ),
       ],
-      'w-wide',
-    )
+      activeExample ? 'w-wide ex-triage' : 'w-wide',
+    ) +
+    (activeExample ? ticketOrders(t) : '')
   );
 }
 function board(kind, rows, key, lanes) {

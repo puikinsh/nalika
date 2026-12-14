@@ -1,4 +1,4 @@
-import { drawSpark } from './local-charts.js?v=4.0.0-alpha.22';
+import { drawSpark } from './local-charts.js?v=4.0.0-alpha.23';
 import { dashboardChart } from './chart-theme.js';
 import { Popover, Tooltip } from '../../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js';
 'use strict';

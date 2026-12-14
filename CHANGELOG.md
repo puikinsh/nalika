@@ -2,7 +2,14 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## [4.0.0-alpha.22] - Unreleased
+## [4.0.0-alpha.23] - Preview
+
+- Added a workflow gallery with direct links for fulfillment, follow-ups, support triage and retention analysis.
+- Captured real light and dark screenshots for desktop and phone layouts. Added a keyboard-accessible preview with links to the source.
+- Kept each example in its own tab-scoped storage with completion feedback, progress and a confirmed reset.
+- Added German and Arabic gallery labels and offline browser checks for both ZIPs.
+
+## [4.0.0-alpha.22] - Preview
 
 - Added standard and local asset builds, locked browser dependencies, per-package licenses, ZIP checksums and extracted-package verification.
 - Removed unused scripts and styles. Added native product sorting and notifications, offline dashboard charts, a calendar agenda and form fallbacks.

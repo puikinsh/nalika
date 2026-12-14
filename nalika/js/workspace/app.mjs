@@ -1,6 +1,13 @@
-import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.22';
-import { db, relevant } from './store.mjs?v=4.0.0-alpha.22';
-import { periods } from './reports.mjs?v=4.0.0-alpha.22';
+import {
+  activeExample,
+  examplePrefix,
+  completed,
+  exampleUrl,
+  examples,
+} from './examples.mjs?v=4.0.0-alpha.23';
+import { day, steps, stages } from './model.mjs?v=4.0.0-alpha.23';
+import { db, relevant } from './store.mjs?v=4.0.0-alpha.23';
+import { periods } from './reports.mjs?v=4.0.0-alpha.23';
 import {
   page,
   data,
@@ -8,17 +15,25 @@ import {
   modal,
   refresh,
   params,
+  q,
   show,
   form,
   flash,
   record,
   esc,
-} from './ui.mjs?v=4.0.0-alpha.22';
-import * as insight from './insights.mjs?v=4.0.0-alpha.22';
-import * as accounts from './relationships.mjs?v=4.0.0-alpha.22';
-import * as home from './home.mjs?v=4.0.0-alpha.22';
-import { components, markup } from './components.mjs?v=4.0.0-alpha.22';
-import { exportRows } from './tables.mjs?v=4.0.0-alpha.22';
+  icon,
+  tools,
+  link,
+  go,
+  button,
+  tag,
+  activity,
+} from './ui.mjs?v=4.0.0-alpha.23';
+import * as insight from './insights.mjs?v=4.0.0-alpha.23';
+import * as accounts from './relationships.mjs?v=4.0.0-alpha.23';
+import * as home from './home.mjs?v=4.0.0-alpha.23';
+import { components, markup } from './components.mjs?v=4.0.0-alpha.23';
+import { exportRows } from './tables.mjs?v=4.0.0-alpha.23';
 import {
   connectTable,
   localizedFilters,
@@ -27,12 +42,12 @@ import {
   tableAction,
   removeView,
   hideFields,
-} from './data-grid.mjs?v=4.0.0-alpha.22';
+} from './data-grid.mjs?v=4.0.0-alpha.23';
 
-import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.22';
-import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.22';
+import { team, teamAction, teamSubmit, teamChange } from './team.mjs?v=4.0.0-alpha.23';
+import { previewRole, switchRole, can, requireAccess } from './access-model.mjs?v=4.0.0-alpha.23';
 
-import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.22';
+import { returnsPage, returnAction, returnSubmit, returnInput } from './returns.mjs?v=4.0.0-alpha.23';
 const screens = {
   returns: returnsPage,
   'workspace-home': home.home,
@@ -109,14 +124,21 @@ function restrict(root) {
 }
 function render() {
   refresh();
+  const wasIncomplete = activeExample && main.querySelector('.ex-guide[data-complete="false"]');
   const role = previewRole();
   const banner =
     role === 'Admin'
       ? ''
       : `<div class="w-between w-preview"><div><strong>${role} preview</strong><small>${role === 'Viewer' ? 'Read-only access to workspace records.' : 'Simulated permissions for this tab.'}</small></div>
     <div class="w-tools">${page === 'team' ? '<a href="subscriptions.html">Billing</a><a href="support.html">Support</a>' : '<a href="team.html?tab=roles">Permissions</a><button type="button" class="w-btn" data-action="exit-preview">Exit preview</button>'}</div></div>`;
-  main.innerHTML = banner + screens[page]();
+  main.innerHTML = banner + (activeExample ? exampleGuide(activeExample) : '') + screens[page]();
   restrict(main);
+  // On a phone the action may be several screens below the result.
+  if (wasIncomplete && main.querySelector('.ex-guide[data-complete="true"]')) {
+    const guide = main.querySelector('.ex-guide');
+    guide.focus({ preventScroll: true });
+    if (guide.getBoundingClientRect().top < 64) guide.scrollIntoView({ block: 'start' });
+  }
   document.dispatchEvent(new Event('workspace-change'));
 }
 function navigate(url) {
@@ -153,6 +175,17 @@ function action(name, id) {
   if (name.startsWith('team-')) return teamAction(name.slice(5), id);
   if (writeScopes[name]) requireAccess(previewRole(), writeScopes[name], db.load().data);
   switch (name) {
+    case 'reset-example':
+      if (!activeExample) return;
+      return show(
+        'Reset this example?',
+        form(
+          'reset-example',
+          '<p>Discard changes to this example in this tab? Other examples and workspace records stay as they are.</p>' +
+            button('close', 'Cancel'),
+          'Reset example',
+        ),
+      );
     case 'close':
       return modal.close();
     case 'invoice':
@@ -244,6 +277,11 @@ function submit(f) {
   if (type.startsWith('team-')) return teamSubmit(type.slice(5), id, v, navigate);
   if (writeScopes[type]) requireAccess(previewRole(), writeScopes[type], db.load().data);
   switch (type) {
+    case 'reset-example':
+      if (!activeExample) return;
+      db.reset();
+      location.replace(exampleUrl(activeExample));
+      return;
     case 'filter':
       return navigate(params({ ...localizedFilters(v), p: '' }));
     case 'dates':
@@ -421,3 +459,33 @@ addEventListener('pageshow', (e) => {
 connectTable(navigate, render);
 home.applyLayout();
 render();
+
+// Render a short guide above the real workspace. Other routes still use their normal store.
+function exampleGuide(item) {
+  const prior = db.read('complete', false);
+  const success = (item.key === 'retention' && prior) || completed(item, data, q, activity);
+  let progressSaved = true;
+  try {
+    if (success !== prior) db.save('complete', success);
+    progressSaved = !!sessionStorage.getItem(examplePrefix(item.key) + 'start');
+  } catch {
+    progressSaved = false;
+  }
+  const cancelled = item.key === 'fulfillment' && record('orders', q.id).status === 'Cancelled';
+  const offMetric = item.key === 'retention' && (q.report !== 'revenue' || q.metric !== 'retention');
+  const next = examples[examples.indexOf(item) + 1];
+  const note = cancelled
+    ? 'This order was cancelled. Reset the example to ship it.'
+    : success
+      ? item.result
+      : item.hint;
+  const destination = !success
+    ? ''
+    : next
+      ? go(exampleUrl(next), 'Next example', 'arrow-right', true)
+      : go('../index.html#examples', 'Workflow gallery', 'grid', true);
+  return `<aside class="ex-guide" tabindex="-1" aria-label="Guided example" data-complete="${success}">
+    <div><div class="ex-title">${link('../index.html#' + item.key, 'Gallery', 'grid')}${icon('chevron-right')}<b>${esc(item.title)}</b>${success ? tag('Done') : ''}</div>
+    <p>${esc(note)}</p>${progressSaved ? '' : '<small>Storage unavailable. Progress lasts until you leave this page.</small>'}</div>
+    ${tools(button('reset-example', 'Reset example', 'arrow-counterclockwise'), offMetric ? go(exampleUrl(item), 'Retention', 'bar-chart-line') : '', destination)}</aside>`;
+}

@@ -1,4 +1,5 @@
-import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.22';
+import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.23';
+import { day, fixtures, routes } from './model.mjs?v=4.0.0-alpha.23';
 
 import {
   seedAccess,
@@ -8,10 +9,10 @@ import {
   requireAccess,
   switchRole,
   assignees,
-} from './access-model.mjs?v=4.0.0-alpha.22';
+} from './access-model.mjs?v=4.0.0-alpha.23';
 
-import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.22';
-const prefix = 'nalika.workspaces.v13.';
+import { allowed, applyReturn } from './return-model.mjs?v=4.0.0-alpha.23';
+const prefix = activeExample ? examplePrefix(activeExample.key) : 'nalika.workspaces.v13.';
 const readJSON = (value) => {
   try {
     return JSON.parse(value);
@@ -145,15 +146,32 @@ export function workspace(storage) {
   function reset() {
     requireAccess(previewRole(), 'admin');
     for (const k of keys()) storage.removeItem(k);
-    switchRole('Admin');
+    if (!activeExample) switchRole('Admin');
   }
   return { load, change, read, save, reset, postReturn };
 }
 let storage;
 try {
-  if (typeof window !== 'undefined') storage = window.localStorage;
+  if (typeof window !== 'undefined') storage = activeExample ? window.sessionStorage : window.localStorage;
+  if (activeExample) {
+    storage.setItem(prefix + 'probe', '1');
+    storage.removeItem(prefix + 'probe');
+  }
 } catch {
-  /* blocked by browser */
+  // Storage-disabled visitors can still complete an exercise on the current page.
+  if (activeExample) {
+    storage = Object.create({
+      getItem(key) {
+        return this[key];
+      },
+      setItem(key, value) {
+        this[key] = value;
+      },
+      removeItem(key) {
+        delete this[key];
+      },
+    });
+  }
 }
 export const db = workspace(storage);
-export const relevant = (e) => !e.key || e.key.startsWith(prefix);
+export const relevant = (e) => !activeExample && (!e.key || e.key.startsWith(prefix));

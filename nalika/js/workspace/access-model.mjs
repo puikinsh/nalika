@@ -1,3 +1,4 @@
+import { activeExample, examplePrefix } from './examples.mjs?v=4.0.0-alpha.23';
 // Policy and sample directory shared by the workspace and the loopback example.
 // These presets simulate access. The browser does not authenticate a user.
 export const roles = ['Admin', 'Support', 'Billing', 'Member', 'Viewer'];
@@ -18,7 +19,9 @@ export const presets = {
   Billing: ['billing'],
   Member: ['sales', 'orders', 'projects'],
 };
-export const previewKey = 'nalika.demo.previewRole';
+export const previewKey = activeExample
+  ? examplePrefix(activeExample.key) + 'role'
+  : 'nalika.demo.previewRole';
 let memoryRole = 'Admin';
 export function previewRole() {
   let role;

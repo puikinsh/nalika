@@ -1,10 +1,14 @@
 {
   "name": "nalika",
   "private": true,
-  "version": "4.0.0-alpha.22",
+  "version": "4.0.0-alpha.23",
   "bootstrap": "6.0.0-alpha.2",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "preview:gallery": "node tools/table-preview.mjs",
+    "sync:gallery": "node tools/sync-examples.mjs",
+    "capture:gallery": "node tools/capture-examples.mjs",
+    "test:gallery": "node tools/sync-examples.mjs --check && node tests/gallery.cjs",
     "preview:locale": "node tools/table-preview.mjs",
     "preview:returns": "node tools/table-preview.mjs",
     "test:locale": "node tests/locale.cjs",

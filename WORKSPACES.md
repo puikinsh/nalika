@@ -1,12 +1,27 @@
-# Nalika 4.0.0-alpha.22 preview
+# Nalika 4.0.0-alpha.23 preview
 
-The `distribution-alpha-22` branch includes a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
+The `showcase-alpha-23` branch includes a workflow gallery, a reproducible local asset build, Arabic and German localization, product returns, team management, data tables, the layout builder and standalone recipes. The latest published version is alpha.16.
 
 Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
 Run `npm run preview:tables` with Node.js 22+ for the HTTP example or `python3 tools/preview.py` for a static preview from the repository root and open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). Serve the complete project over HTTP so the ES modules and shared styles can load.
+
+## Workflow gallery
+
+Start `npm run preview:gallery` and open [the gallery](http://127.0.0.1:54110/) or use the gallery links on Store overview and Workspace home. The expand button opens an English screenshot in the selected theme. Use the arrows, keyboard or Escape. Each card opens its task directly. [Read the guide](http://127.0.0.1:54110/documentation/index.html#examples).
+
+| Task | Action | Expected result | Source |
+| --- | --- | --- | --- |
+| [Order fulfillment](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4201&example=fulfillment) | Update ORD-4201 to Fulfilled. | The order becomes eligible for a return. | [Order details](nalika/js/workspace/insights.mjs) |
+| [Customer follow-up](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207&example=follow-up) | Set a next step, owner and due date. | The Slate Logistics profile shows a new follow-up. | [CRM](nalika/js/workspace/relationships.mjs) |
+| [Support triage](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-703&example=triage) | Assign TKT-703 and set In progress. | The ticket retains the new owner and status. | [Support](nalika/js/workspace/relationships.mjs) |
+| [Retention analysis](http://127.0.0.1:54110/nalika/reports.html?report=revenue&metric=retention&example=retention) | Compare retention and choose Previous period. | The table and CSV contain that period’s accounts. | [Calculations](nalika/js/workspace/reports.mjs) and [report UI](nalika/js/workspace/insights.mjs) |
+
+**Reset example** asks before discarding only the current example in this tab. Gallery progress survives reloads. Ordinary links outside the exercise open normal workspace records. The four session storage prefixes `nalika.examples.v1.<key>.` are separate from regular records and the normal role preview. Without storage the exercise works in memory until navigation. Theme and language remain global preferences. No transaction or email is sent.
+
+The [definitions](nalika/js/workspace/examples.mjs) supply the links and success conditions. After edits run `npm run sync:gallery`. Recreate the 16 screenshots using `npm run capture:gallery` with the preview running and Playwright Chromium installed. Desktop previews use the main task panels and phone enlargements use the responsive forms. Run `npm run test:gallery` with Chromium and WebKit installed. Set `BASE` to a loopback URL ending in `/nalika/` to change ports. The release suite checks both extracted editions.
 
 ## Distribution
 

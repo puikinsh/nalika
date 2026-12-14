@@ -2,51 +2,177 @@
 <html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
-<script src="nalika/js/theme.js"></script>
-<script src="nalika/js/messages.js?v=4.0.0-alpha.22"></script>
-<script src="nalika/js/locale.js?v=4.0.0-alpha.22"></script>
+  <script src="nalika/js/theme.js"></script>
+  <script src="nalika/js/messages.js?v=4.0.0-alpha.23"></script>
+  <script src="nalika/js/locale.js?v=4.0.0-alpha.23"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="generator" content="Nalika 4.0.0-alpha.22">
-  <meta name="description" content="Preview and download the Nalika admin dashboard for Bootstrap 6 Alpha 2.">
-  <title>Nalika — Bootstrap 6 Alpha 2</title>
+  <meta name="generator" content="Nalika 4.0.0-alpha.23">
+  <meta name="description" content="Try order fulfillment, customer follow-ups, support triage and retention analysis in Nalika’s Bootstrap 6 admin dashboard.">
+  <title>Workflow gallery · Nalika</title>
+  <link rel="icon" href="nalika/img/favicon.ico">
   <link rel="stylesheet" href="vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css">
   <link rel="stylesheet" href="vendor/bootstrap-icons/1.13.1/bootstrap-icons.css">
-  <link rel="stylesheet" href="nalika/shell.css?v=4.0.0-alpha.22">
-  <link rel="stylesheet" href="nalika/refresh.css?v=4.0.0-alpha.22">
-
-<link href="nalika/theme.css" rel="stylesheet">
-<link href="nalika/components.css?v=4.0.0-alpha.22" rel="stylesheet">
-<link href="nalika/locale.css?v=4.0.0-alpha.22" rel="stylesheet">
+  <link rel="stylesheet" href="nalika/shell.css?v=4.0.0-alpha.23">
+  <link rel="stylesheet" href="nalika/theme.css">
+  <link rel="stylesheet" href="nalika/locale.css?v=4.0.0-alpha.23">
+  <link rel="stylesheet" href="nalika/gallery.css?v=4.0.0-alpha.23">
 </head>
-<body class="nalika-refresh">
-  <main class="container py-5" style="max-width: 48rem">
-    <p class="fg-warning fw-semibold mb-2">Bootstrap 6 Alpha 2</p>
-    <h1 class="display-4 fw-semibold">Nalika admin dashboard</h1>
-    <p class="lead mb-4">Explore connected sales, billing, project and support workspaces. Compare reports, save table views and try the component library.</p>
-    <div class="d-flex flex-wrap gap-2 mb-4">
-      <a class="nk-action nk-action-primary" href="nalika/workspace-home.html">Open workspaces</a>
-      <a class="nk-action" href="nalika/reports.html?lang=ar&amp;report=revenue"><i class="bi bi-globe2" aria-hidden="true"></i> Arabic reports</a>
-      <a class="nk-action" href="nalika/orders.html?lang=de">German orders</a>
-      <a class="nk-action" href="nalika/returns.html">Returns &amp; credits</a>
-      <a class="nk-action" href="nalika/team.html">Team &amp; access</a>
-      <a class="nk-action" href="nalika/orders.html?source=demo">10,000-order demo</a>
-      <a class="nk-action" href="nalika/layout-builder.html">Layout builder</a>
-      <a class="nk-action" href="nalika/components.html">Component recipes</a>
-      <a class="nk-action" href="nalika/index.html?theme=light"><i class="bi bi-sun" aria-hidden="true"></i> Light dashboard</a>
-      <a class="nk-action" href="nalika/index.html?theme=dark"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark dashboard</a>
+<body class="nalika-refresh gallery">
+  <a class="nk-skip-link" href="#examples">Skip to content</a>
+  <header class="g-top">
+    <div class="g-wrap">
+      <a class="g-brand" href="index.html"><img src="nalika/img/logo/logosn.png" alt="" width="42" height="48">Nalika</a>
+      <span class="g-version" dir="ltr">Bootstrap 6 Alpha 2</span>
+      <nav aria-label="Resources">
+        <a class="g-docs" href="documentation/index.html#examples"><i class="bi bi-book" aria-hidden="true"></i> Guide</a>
+        <a class="nk-icon-button g-github" href="https://github.com/puikinsh/nalika/tree/showcase-alpha-23" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+        <span class="g-pickers"></span>
+        <a class="g-primary" href="nalika/index.html"><span>Open dashboard</span><i class="bi bi-speedometer2" aria-hidden="true"></i></a>
+      </nav>
     </div>
-    <div class="d-flex flex-wrap gap-2 mb-4">
-      <a class="nk-action" href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">Download published alpha.16 ZIP</a>
-      <a class="nk-action" href="documentation/index.html#distribution">Builds &amp; offline use</a>
-      <a class="nk-action" href="documentation/index.html#locales">Language guide</a>
-      <a class="nk-action" href="documentation/index.html#returns">Return walkthrough</a>
-      <a class="nk-action" href="documentation/index.html#access">Team guide</a>
-      <a class="nk-action" href="documentation/index.html#tables">Data table guide</a>
-      <a class="nk-action" href="documentation/index.html#builder">Read the builder guide</a>
+  </header>
+  <main class="g-wrap" id="examples" tabindex="-1">
+    <header class="g-intro">
+      <div>
+        <h1>Workflow gallery</h1>
+        <p>Try a task with sample data. Your regular workspace stays untouched.</p>
+      </div>
+      <div class="g-progress" role="status">
+        <span id="g-count"></span>
+        <span class="g-meter" aria-hidden="true"></span>
+      </div>
+    </header>
+    <div id="g-grid">
+      <!-- cards -->
+      <article class="g-card" id="fulfillment">
+        <a class="g-launch" href="nalika/order-detail.html?id=ORD-4201&amp;example=fulfillment">
+          <div class="g-mat"><span class="g-shot">
+            <img class="dark" src="nalika/img/examples/fulfillment-dark.png" alt="">
+            <img class="light" src="nalika/img/examples/fulfillment-light.png" alt="">
+          </span></div>
+          <div class="g-caption">
+            <span class="g-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
+            <div>
+              <h2>Order fulfillment <span class="g-done" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span class="visually-hidden">Completed</span></span><i class="bi bi-arrow-right g-go" aria-hidden="true"></i></h2>
+              <p>Ship a studio monitor to Northline Studio.</p>
+            </div>
+          </div>
+        </a>
+        <button type="button" class="nk-icon-button g-zoom" aria-label="Enlarge Order fulfillment" aria-haspopup="dialog" aria-controls="g-viewer"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+      </article>
+      <article class="g-card" id="follow-up">
+        <a class="g-launch" href="nalika/customer-profile.html?id=CUS-207&amp;example=follow-up">
+          <div class="g-mat"><span class="g-shot">
+            <img class="dark" src="nalika/img/examples/follow-up-dark.png" alt="">
+            <img class="light" src="nalika/img/examples/follow-up-light.png" alt="">
+          </span></div>
+          <div class="g-caption">
+            <span class="g-icon"><i class="bi bi-person-check" aria-hidden="true"></i></span>
+            <div>
+              <h2>Customer follow-up <span class="g-done" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span class="visually-hidden">Completed</span></span><i class="bi bi-arrow-right g-go" aria-hidden="true"></i></h2>
+              <p>Schedule a check-in with Slate Logistics.</p>
+            </div>
+          </div>
+        </a>
+        <button type="button" class="nk-icon-button g-zoom" aria-label="Enlarge Customer follow-up" aria-haspopup="dialog" aria-controls="g-viewer"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+      </article>
+      <article class="g-card" id="triage">
+        <a class="g-launch" href="nalika/ticket.html?id=TKT-703&amp;example=triage">
+          <div class="g-mat"><span class="g-shot">
+            <img class="dark" src="nalika/img/examples/triage-dark.png" alt="">
+            <img class="light" src="nalika/img/examples/triage-light.png" alt="">
+          </span></div>
+          <div class="g-caption">
+            <span class="g-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+            <div>
+              <h2>Support triage <span class="g-done" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span class="visually-hidden">Completed</span></span><i class="bi bi-arrow-right g-go" aria-hidden="true"></i></h2>
+              <p>Assign an export issue and start work on it.</p>
+            </div>
+          </div>
+        </a>
+        <button type="button" class="nk-icon-button g-zoom" aria-label="Enlarge Support triage" aria-haspopup="dialog" aria-controls="g-viewer"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+      </article>
+      <article class="g-card" id="retention">
+        <a class="g-launch" href="nalika/reports.html?report=revenue&amp;metric=retention&amp;example=retention">
+          <div class="g-mat"><span class="g-shot">
+            <img class="dark" src="nalika/img/examples/retention-dark.png" alt="">
+            <img class="light" src="nalika/img/examples/retention-light.png" alt="">
+          </span></div>
+          <div class="g-caption">
+            <span class="g-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+            <div>
+              <h2>Retention analysis <span class="g-done" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span class="visually-hidden">Completed</span></span><i class="bi bi-arrow-right g-go" aria-hidden="true"></i></h2>
+              <p>Compare retained accounts across two periods.</p>
+            </div>
+          </div>
+        </a>
+        <button type="button" class="nk-icon-button g-zoom" aria-label="Enlarge Retention analysis" aria-haspopup="dialog" aria-controls="g-viewer"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></button>
+      </article>
+      <!-- /cards -->
     </div>
-    <p class="fg-2 mb-4"><a href="nalika/index-1.html">Analytics overview</a> · <a href="nalika/index-3.html">Project dashboard</a> · <a href="documentation/index.html#classic">Explore the classic examples</a></p>
-    <p class="fg-2 mb-0">Nalika 4.0.0-alpha.22 preview · MIT license · <a href="https://colorlib.com/polygon/nalika/">Stable Bootstrap 5.3.9 demo</a></p>
+    <div class="g-note"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+      <span>Progress stays in this tab. Use Reset example to start a task over.</span>
+      <a href="documentation/index.html#examples">Example guide</a>
+    </div>
+    <section class="g-more" aria-labelledby="more">
+      <h2 id="more">More from Nalika</h2>
+      <div>
+        <section>
+          <h3><i class="bi bi-layout-sidebar" aria-hidden="true"></i> Dashboards</h3>
+          <a href="nalika/workspace-home.html">Open workspaces</a>
+          <a href="nalika/index.html?theme=light">Light dashboard</a>
+          <a href="nalika/index.html?theme=dark">Dark dashboard</a>
+          <a href="nalika/index-1.html">Analytics overview</a>
+          <a href="nalika/index-3.html">Project dashboard</a>
+        </section>
+        <section>
+          <h3><i class="bi bi-grid" aria-hidden="true"></i> Workspaces</h3>
+          <a href="nalika/returns.html">Returns &amp; credits</a>
+          <a href="nalika/team.html">Team &amp; access</a>
+          <a href="nalika/orders.html?source=demo">10,000-order demo</a>
+          <a href="nalika/reports.html?lang=ar&amp;report=revenue">Arabic reports</a>
+          <a href="nalika/orders.html?lang=de">German orders</a>
+        </section>
+        <section>
+          <h3><i class="bi bi-code-slash" aria-hidden="true"></i> Toolkit</h3>
+          <a href="nalika/layout-builder.html">Layout builder</a>
+          <a href="nalika/components.html">Component recipes</a>
+          <a href="documentation/index.html#classic">Explore the classic examples</a>
+          <a href="documentation/index.html#builder">Read the builder guide</a>
+          <a href="documentation/index.html#distribution">Builds &amp; offline use</a>
+        </section>
+        <section>
+          <h3><i class="bi bi-journal-text" aria-hidden="true"></i> Guides</h3>
+          <a href="documentation/index.html#locales">Language guide</a>
+          <a href="documentation/index.html#returns">Return walkthrough</a>
+          <a href="documentation/index.html#access">Team guide</a>
+          <a href="documentation/index.html#tables">Data table guide</a>
+          <a href="https://github.com/puikinsh/nalika/tree/showcase-alpha-23">GitHub</a>
+        </section>
+      </div>
+    </section>
   </main>
+  <footer class="g-wrap">
+    <span dir="ltr">Nalika 4.0.0-alpha.23 · MIT</span>
+    <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">Download published alpha.16 ZIP</a>
+    <a href="https://colorlib.com/polygon/nalika/">Stable Bootstrap 5.3.9 demo</a>
+  </footer>
+  <dialog id="g-viewer" aria-labelledby="g-title" aria-describedby="g-description">
+    <header>
+      <h2 id="g-title"></h2>
+      <button class="nk-icon-button" type="button" aria-label="Close" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </header>
+    <div class="g-image" role="region" aria-label="Screenshot"></div>
+    <p id="g-description"></p>
+    <footer>
+      <button type="button" class="nk-icon-button" data-step="-1" aria-label="Previous example"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+      <span id="g-position" aria-live="polite"></span>
+      <button type="button" class="nk-icon-button" data-step="1" aria-label="Next example"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+      <a id="g-source"><i class="bi bi-code-slash" aria-hidden="true"></i> Source code</a>
+      <a class="g-primary"><span>Open example</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </footer>
+  </dialog>
   <script type="module" src="vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="nalika/js/gallery.mjs?v=4.0.0-alpha.23"></script>
 </body>
 </html>

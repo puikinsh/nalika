@@ -1,5 +1,5 @@
 // An accepted event drives the case, inventory movement and credit ledger together.
-import { can } from './access-model.mjs?v=4.0.0-alpha.22';
+import { can } from './access-model.mjs?v=4.0.0-alpha.23';
 
 export const reasons = [
   'No longer needed',

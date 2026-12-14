@@ -1,5 +1,5 @@
-import { db } from './store.mjs?v=4.0.0-alpha.22';
-import { queue, href, day } from './model.mjs?v=4.0.0-alpha.22';
+import { db } from './store.mjs?v=4.0.0-alpha.23';
+import { queue, href, day } from './model.mjs?v=4.0.0-alpha.23';
 import {
   data,
   activity,
@@ -19,7 +19,7 @@ import {
   icon,
   tag,
   empty,
-} from './ui.mjs?v=4.0.0-alpha.22';
+} from './ui.mjs?v=4.0.0-alpha.23';
 export const inbox = () => queue(data, db.read('flags', {}));
 const sections = [
   ['commerce', 'Commerce', 'bag', 'Track sales and fulfill orders.'],
@@ -46,6 +46,7 @@ export function home() {
       'Workspace home',
       'Your team’s accounts, tasks and decisions in one place.',
       tools(
+        go('../index.html#examples', 'Workflow gallery', 'grid'),
         go('activity-center.html', 'Activity', 'clock-history'),
         go('action-inbox.html', 'Action inbox', 'bell', true),
       ),

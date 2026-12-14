@@ -656,3 +656,41 @@ body[data-workspace] :is(.nk-brand, .nk-navigation-links a, .nk-topbar-brand, .n
 .w-root .w-form :disabled{opacity:.68}
 .w-root .w-restricted {color:var(--nk-muted)}
 .w-root [draggable=false]{cursor:default}
+
+/* Scoped gallery exercises use the same controls as the normal workspace. */
+.ex-guide, .ex-title, .ex-title a {
+  display:flex;
+  align-items:center;
+  gap:.625rem;
+  flex-wrap:wrap;
+}
+.ex-guide {
+  scroll-margin-block-start:5rem;
+  padding: .9rem 1.15rem;
+  gap: .85rem;
+  justify-content:space-between;
+  background:color-mix(in srgb, var(--nk-blue) 6%, var(--nk-surface));
+  border:1px solid color-mix(in srgb, var(--nk-blue) 28%, var(--nk-line));
+  border-radius:var(--nk-panel-radius);
+}
+.ex-guide[data-complete=true] {
+  background:color-mix(in srgb,var(--nk-teal) 7%,var(--nk-surface));
+  border-color:color-mix(in srgb,var(--nk-teal) 42%,var(--nk-line));
+}
+.ex-title a {font-weight:650; gap:.45rem; text-decoration:none;}
+.ex-title a:hover {text-decoration:underline;}
+.ex-title .bi-chevron-right {font-size:.72rem;color:var(--nk-muted);}
+.ex-guide p {margin-block-start:.25rem;}
+.ex-guide + .w-head {margin-block-start:.45rem;}
+.ex-form {margin-block:.75rem 1rem;}
+.ex-form label:first-of-type {flex:2 1 14rem;}
+[dir=rtl] .ex-guide :is(.bi-chevron-right,.bi-arrow-right)::before {transform:scaleX(-1);}
+@media (max-width:1100px) {
+  .ex-triage > :last-child {grid-row:1;}
+}
+@media (max-width:500px) {
+  .ex-guide {padding:.9rem;}
+  .ex-guide .w-tools {width:100%;}
+  .ex-guide .w-tools > *, .ex-form button {flex-grow:1;}
+  .ex-form label:first-of-type {flex-basis:100%;}
+}

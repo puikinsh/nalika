@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.22" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.23" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.22</span>
+<span class="brand-version">Documentation v4.0.0-alpha.23</span>
 </div>
 </a>
 </div>
@@ -702,6 +702,7 @@
                 </a>
 </div>
 <div class="nav-item">
+<a class="nav-link" data-section="examples" href="#examples"><i aria-hidden="true" class="bi bi-grid"></i> Workflow gallery</a>
 <a class="nav-link" data-section="distribution" href="#distribution"><i aria-hidden="true" class="bi bi-box-seam"></i> Builds &amp; offline use</a>
 <a class="nav-link" data-section="locales" href="#locales"><i aria-hidden="true" class="bi bi-globe2"></i> Languages &amp; RTL</a>
 <a class="nav-link" data-section="returns" href="#returns"><i aria-hidden="true" class="bi bi-arrow-return-left"></i> Returns &amp; credits</a>
@@ -769,7 +770,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.22 supports Light, Dark and System across all 86 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.23 supports Light, Dark and System across all 86 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -825,7 +826,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>For the alpha.22 preview, use the <code>distribution-alpha-22</code> source branch.</li>
+<li>For the alpha.23 preview, use the <code>showcase-alpha-23</code> source branch.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -881,6 +882,22 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="examples">
+<h1>Workflow gallery</h1>
+<p class="lead">Choose a task in the <a href="../index.html#examples">gallery</a>. Each opens a working screen with its own sample records. Choose the expand icon to inspect the screenshot, step between previews or read the source.</p>
+<h2>Try the four examples</h2>
+<ol>
+<li><a href="../nalika/order-detail.html?id=ORD-4201&amp;example=fulfillment">Order fulfillment</a>. Leave <strong>Fulfilled</strong> selected and update order ORD-4201. The studio monitor becomes eligible for a return. <a href="../nalika/js/workspace/insights.mjs">Order screen</a></li>
+<li><a href="../nalika/customer-profile.html?id=CUS-207&amp;example=follow-up">Customer follow-up</a>. Review the owner and due date on Slate Logistics, edit the suggested next step and create the follow-up. The new item appears in CRM follow-ups. <a href="../nalika/js/workspace/relationships.mjs">Profile and form</a></li>
+<li><a href="../nalika/ticket.html?id=TKT-703&amp;example=triage">Support triage</a>. Choose an assignee, set the status to <strong>In progress</strong> and save. The ticket now shows the selected owner. <a href="../nalika/js/workspace/relationships.mjs">Ticket screen</a></li>
+<li><a href="../nalika/reports.html?report=revenue&amp;metric=retention&amp;example=retention">Retention analysis</a>. Compare the two bars and choose <strong>Previous period</strong> under Retention. Inspect the accounts below and export the selected cohort as CSV. <a href="../nalika/js/workspace/reports.mjs">Retention calculation</a></li>
+</ol>
+<h2>Start over safely</h2>
+<p>Choose <strong>Gallery</strong> to return to the same card. Choose <strong>Reset example</strong> and confirm to discard only this example’s changes in this tab. The other three examples, your usual records, role preview and saved views stay intact. Ordinary workspace links leave the exercise. Your language and appearance choices apply across Nalika.</p>
+<p>The exercise records use session storage. They survive a reload in this tab. When storage is unavailable they last only on the current page. No orders, messages or account changes are sent to a service.</p>
+<h2>Refresh the screenshots</h2>
+<p>Run <code>npm run preview:gallery</code> from the project root. With Playwright and Chromium installed, use <code>npm run capture:gallery</code> in a second terminal. The captures use live English controls in both themes and switch to phone views on small screens. Edit the <a href="../nalika/js/workspace/examples.mjs">example definitions</a> and run <code>npm run sync:gallery</code> to update the entry page and README. Verify with <code>npm run test:gallery</code> in Chromium and WebKit.</p>
+</section>
 <section class="doc-section" id="distribution">
 <h1>Builds &amp; offline use</h1>
 <p class="lead">Both editions include Bootstrap, icons and all connected workspaces. Choose the local edition for a private network, a classroom or a demonstration without internet access.</p>

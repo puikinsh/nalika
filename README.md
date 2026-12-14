@@ -2,7 +2,22 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.22 preview
+## Nalika 4.0.0-alpha.23 preview
+
+Run `npm run preview:gallery` with Node.js 22+ and open the [workflow gallery](http://127.0.0.1:54110/). Each card opens the real task with a separate set of sample records. Enlarge any preview to inspect the controls and open its source. Use **Reset example** to discard changes to that example in this tab.
+
+<!-- gallery -->
+
+| Orders and support | Customers and reports |
+| --- | --- |
+| [![Order fulfillment](nalika/img/examples/fulfillment-dark.png)](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4201&example=fulfillment)<br>**[Order fulfillment](http://127.0.0.1:54110/nalika/order-detail.html?id=ORD-4201&example=fulfillment)** · [Source](nalika/js/workspace/insights.mjs)<br>Ship a studio monitor to Northline Studio. | [![Customer follow-up](nalika/img/examples/follow-up-dark.png)](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207&example=follow-up)<br>**[Customer follow-up](http://127.0.0.1:54110/nalika/customer-profile.html?id=CUS-207&example=follow-up)** · [Source](nalika/js/workspace/relationships.mjs)<br>Schedule a check-in with Slate Logistics. |
+| [![Support triage](nalika/img/examples/triage-dark.png)](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-703&example=triage)<br>**[Support triage](http://127.0.0.1:54110/nalika/ticket.html?id=TKT-703&example=triage)** · [Source](nalika/js/workspace/relationships.mjs)<br>Assign an export issue and start work on it. | [![Retention analysis](nalika/img/examples/retention-dark.png)](http://127.0.0.1:54110/nalika/reports.html?report=revenue&metric=retention&example=retention)<br>**[Retention analysis](http://127.0.0.1:54110/nalika/reports.html?report=revenue&metric=retention&example=retention)** · [Source](nalika/js/workspace/reports.mjs)<br>Compare retained accounts across two periods. |
+
+<!-- /gallery -->
+
+[Walkthroughs and expected results](WORKSPACES.md#workflow-gallery) · [Light gallery](http://127.0.0.1:54110/?theme=light) · [Arabic gallery](http://127.0.0.1:54110/?lang=ar)
+
+### Distribution and offline use
 
 [Build the local edition](DEPENDENCIES.md) to run all 86 dashboard pages without third-party requests. Use `npm run build` for the standard ZIP or `npm run build:local` for the self-contained ZIP. Extract into a fresh directory, start `python3 tools/preview.py` there and open [Builds and offline use](http://127.0.0.1:54110/documentation/index.html#distribution). Use HTTP for ES modules.
 
@@ -70,7 +85,7 @@ Choose from Light, Dark and System across all 86 preview pages. Dark is the defa
 
 [Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
-The alpha.22 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
+The alpha.23 branch includes 32 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
 No build step is required. [Explore the workspaces and run the tests](WORKSPACES.md).
 
