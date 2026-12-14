@@ -1,3 +1,4 @@
+import { upgrade } from './schema.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, realpathSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
@@ -58,7 +59,8 @@ export function openStore(directory, sample) {
     db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
     transaction(db, () => {
       const version = db.prepare('PRAGMA user_version').get().user_version;
-      if (version === 1) return;
+      if (version === 2) return;
+      if (version === 1) return upgrade(db);
       if (version) throw Error('Unsupported database version.');
       db.exec(`
         CREATE TABLE users (
@@ -92,8 +94,9 @@ export function openStore(directory, sample) {
         CREATE INDEX by_order ON history(order_id,id);
         PRAGMA user_version = 1;
       `);
-      if (sample) {
-        const { orders, customers, inventory } = fixtures(day());
+      const seed = sample ? fixtures(day()) : null;
+      if (seed) {
+        const { orders, customers, inventory } = seed;
         const insert = db.prepare(
           'INSERT INTO orders(id,customer,product,quantity,cents,status,created) VALUES (?,?,?,?,?,?,?)',
         );
@@ -109,6 +112,7 @@ export function openStore(directory, sample) {
           );
         }
       }
+      upgrade(db, seed);
     });
     return db;
   } catch (error) {

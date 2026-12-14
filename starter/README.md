@@ -1,10 +1,10 @@
-# Nalika Operations Starter
+# Nalika Operations Starter · 4.0.0-alpha.25
 
-A runnable, single-workspace order desk for Node.js and SQLite. The starter uses Nalika’s Bootstrap 6 Alpha 2 stylesheet, icon font, theme tokens, role presets and sample order model. The dashboard, accounts and API are all served from one origin. There are no runtime npm packages or third-party requests.
+Run orders, customer accounts, inventory, support and returns in one workspace on Node.js and SQLite. The starter uses Nalika’s Bootstrap 6 Alpha 2 stylesheet, icon font, theme tokens, role presets and sample order model. The dashboard, accounts and API are all served from one origin. There are no runtime npm packages or third-party requests.
 
 [![The starter with sample orders in dark mode](screenshots/orders.png)](screenshots/orders.png)
 
-[View the mobile order dialog](screenshots/order-phone.png)
+[Support queue](screenshots/support.png) · [Mobile order dialog](screenshots/order-phone.png) · [Mobile return receipt](screenshots/return-phone.png)
 
 ### Start locally
 
@@ -12,24 +12,47 @@ Use Node.js 24.12+ with built-in SQLite. From the repository or the extracted ZI
 
 | Start with | Command | Default directory |
 | --- | --- | --- |
-| 234 example orders | `node starter/server.mjs --sample` | `~/.local/share/nalika-sample` |
-| Empty order book | `node starter/server.mjs` | `~/.local/share/nalika` |
+| Linked sample records | `node starter/server.mjs --sample` | `~/.local/share/nalika-sample` |
+| Empty workspace | `node starter/server.mjs` | `~/.local/share/nalika` |
 
 1. On a new database the terminal prints a private setup link. Open it within 30 minutes and create the first administrator. If it expires, restart the process for a new link. A second account cannot claim that link.
 2. On subsequent visits sign in at [127.0.0.1:54138](http://127.0.0.1:54138/). Keep the whole directory together. Only the server’s allowlisted assets are public.
-3. Choose **New order**, enter a customer, product, quantity and the total in USD for the entire order. Open the order, move it from Processing to Ready, then to Fulfilled. Processing and Ready can also transition to Cancelled. Both final states are closed.
+3. Choose **New order**, select an existing customer and product or enter new names. Enter the quantity and the total in USD for the entire order. Open the order, move it from Processing to Ready, then to Fulfilled. Processing and Ready can also transition to Cancelled. Both final states are closed.
 4. Open **Team** and create an invitation. Copy the link into a separate private window to try another role. Deliver it privately to the intended recipient. Anyone with the link can claim that role until it is used, revoked or expires in 24 hours. Email delivery and ownership verification are outside this example.
-5. Check **Activity** for the last 100 account and order events. Open **Account** to change your password or sign out another device. Restart the server to confirm the same accounts and orders persist.
+5. Check **Activity** for the last 100 workspace events. Open **Account** to change your password or sign out another device. Restart the server to confirm the same accounts and orders persist.
 
 Sample rows are inserted only when creating the sample database. `NALIKA_DATA_DIR` overrides **both** default paths, so use separate directories for sample and business data. Keep the directory private, outside this project, and on a local disk. The server requires mode 0700 on Unix. Dates use UTC calendar days. The browser only stores the color preference in local storage.
+
+### Try a return with the sample records
+
+A fresh sample starts with 234 orders, 16 customers, 10 inventory items, 53 tickets and 9 returns. The sample counts are opening balances. Existing events are already reflected in those balances.
+
+1. Open **Support** and search for **TKT-706**. Slate Logistics wants to return one of two desk lights on **ORD-4183**. Assign the ticket to yourself, add a note and save.
+2. Choose **Request return**, select one unit and enter a reason. The order remains fulfilled. The ticket moves to **In progress**.
+3. Choose **Restock** and confirm receipt. Stock for **SKU-108** rises from 38 to 39. The ticket moves to **Waiting** and the return to **Credit due**. **Write-off** instead leaves the count unchanged.
+4. As an administrator, choose **Issue $78.00 credit**. Follow the customer link to see the new ledger entry. Search **Support** again for **TKT-706** to see it resolved. Credits are internal entries only. No money changes hands.
+
+[![Support tickets with priority, assignment and status](screenshots/support.png)](screenshots/support.png)
+
+### Working with real counts and existing orders
+
+- **Customers** shows contact details, orders, tickets, returns and issued credits. Each distinct customer or item name identifies one record. Case and spelling matter. New order names create records automatically. Use the suggestions to avoid duplicates.
+- **Inventory** tracks physical counts, a low-stock threshold, the latest 50 movements and the latest 20 orders for an item. Products created in Orders are uncounted. Enter an opening count to start tracking. Fulfillment deducts units once from counted items and fails if stock is insufficient. Uncounted products can still be fulfilled. Before restocking an uncounted product, count its stock excluding the incoming return.
+- **Support** tracks assignments, priority, status and internal notes. All workspace users can read those notes. Start a case from the customer or order to link it automatically. Tickets can be assigned only to active members and administrators.
+- **Returns** accepts one open request per fulfilled order. Start from an eligible ticket, or let the starter create a matching ticket. A flag blocks receipt and credit until cleared. Decline is available only before receipt. A decline frees the units for a future request. Partial credits use the cumulative share of the order total in whole cents, with any remainder on the last units. A ticket with an open return cannot be resolved manually.
+
+### Upgrading from alpha.24
+
+Stop the old server and back up the entire private data directory before starting alpha.25. Try the upgrade on a separate copy first. Startup upgrades schema version 1 to 2 in a transaction. It links matching names, preserves order history and leaves stock uncounted. It never replays old fulfillments or injects sample cases into an existing workspace. Even with `--sample`, use a fresh `NALIKA_DATA_DIR` for the walkthrough above. To revert, stop the new server and restore the old directory from backup before running alpha.24.
 
 ### Permissions
 
 | Action | Viewer | Member | Admin |
 | --- | --- | --- | --- |
-| View orders, totals and order histories | Yes | Yes | Yes |
+| Read all five queues, notes, histories and credit balances | Yes | Yes | Yes |
 | Manage own password and sessions | Yes | Yes | Yes |
-| Create orders and update fulfillment | — | Yes | Yes |
+| Manage orders, contacts, inventory, tickets and return receipts | — | Yes | Yes |
+| Issue account credits | — | — | Yes |
 | Manage other users, revoke invitations, see workspace activity | — | — | Yes |
 
 Roles are resolved from SQLite for each request. The starter uses a subset of the gallery’s presets. No role selector or client-supplied actor is trusted. Editing access signs the affected account out on every device and cancels invitations issued by that account. An administrator cannot edit their own role. Keep a second authorized administrator available. There is no self-service password recovery or MFA in this starter.
@@ -48,11 +71,18 @@ The browser client in `starter/public/app.js` demonstrates the request lifecycle
 | POST `/api/invitations`, `/api/invitations/:id` | Create or revoke an invitation |
 | GET `/api/orders?q=&status=Ready&sort=value&page=1` | Ten rows per page plus counts across matching statuses. Omit sort for newest first |
 | POST `/api/orders` | Create with customer, product, quantity and integer cents |
-| GET `/api/orders/:id` | Current order, allowed next states and order history |
+| GET `/api/catalog` | Customer names and product names with counts for the order form (member or admin) |
+| GET `/api/orders/:id` | Order, allowed next states, history, item, related tickets, returns and eligible units |
 | POST `/api/orders/:id` | Submit the next status and the version that was read. Reload after a 409 conflict |
+| GET `/api/customers`, `/api/inventory`, `/api/tickets`, `/api/returns` | Search with `q`, `page` and `status`. Use the returned count labels as filters. Append `/:id` for a record with its related data |
+| POST `/api/customers` or `/api/customers/:id` | Create a named customer or edit contact name and email |
+| POST `/api/inventory` or `/api/inventory/:id` | Create an item or set a physical count and minimum. Give a reason for changes |
+| POST `/api/tickets` or `/api/tickets/:id` | Open a case with `customerId` or `orderId`, or set owner, status, priority and optional note |
+| POST `/api/returns` | Supply `orderId`, `quantity`, `reason` and optional matching `ticketId` |
+| POST `/api/returns/:id` | Set `op` to `flag`, `clear`, `decline`, `receive` or `credit`. Include a reason for flag or decline and a disposition for receipt |
 | GET `/api/history` | Recent workspace audit events |
 
-Writes and history are committed together. A fulfilled order updates the local record only. This starter has no payment, stock or shipping integration. It is independent of the static gallery and its browser storage.
+Use numeric IDs without prefixes in the API. Include the last read `version` on updates to these records. On a 409 conflict, reopen the record before retrying. Each operation commits its related changes and history together. This starter has no payment processor, external warehouse or shipping integration. It is independent of the static gallery and its browser storage.
 
 ### Before deployment
 

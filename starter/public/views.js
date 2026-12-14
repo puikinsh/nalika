@@ -42,7 +42,7 @@ const themeButton = () =>
 const tag = (status) => `<span class="status ${status}">${status}</span>`;
 const compact = (n) => Number(n).toLocaleString('en-US');
 const roleHelp =
-  '<small>Viewers read orders. Members can also process them. Admins manage the team and see account activity.</small>';
+  '<small>Viewers can read workspace records. Members manage orders, customers, stock, support and returns. Admins also issue credit and manage access.</small>';
 const head = (title, subtitle, action = '') =>
   `<div class="heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
 export function login(invitation, setup, error) {
@@ -76,8 +76,12 @@ export function login(invitation, setup, error) {
       <div class="secure">${icon('shield-check')}Access by invitation only</div>
     </div></main>`;
 }
-const sections = {
+export const sections = {
   orders: ['bag', 'Orders'],
+  customers: ['person-lines-fill', 'Customers'],
+  inventory: ['boxes', 'Inventory'],
+  tickets: ['headset', 'Support'],
+  returns: ['arrow-return-left', 'Returns'],
   team: ['people', 'Team'],
   history: ['clock-history', 'Activity'],
   account: ['person-circle', 'Account'],
@@ -85,7 +89,7 @@ const sections = {
 export function shell(session, route) {
   const { user, grants } = session;
   const links = Object.entries(sections).filter(
-    ([id]) => grants.admin || ['account', 'orders'].includes(id),
+    ([id]) => grants.admin || !['team', 'history'].includes(id),
   );
   return `<div class="workspace">
    <aside>
@@ -155,15 +159,26 @@ export function rows({ rows, total, page, last, size }, filtered) {
 }
 export const modal = (title, body) =>
   `<div class="modal-top"><h2 id="modal-heading">${title}</h2><button class="control square" type="button" data-action="close" aria-label="Close dialog">${icon('x-lg')}</button></div>${body}`;
-export const create = () =>
+export const create = ({ customers, items }) =>
   modal(
     'New order',
     `<form method="post" data-form="create">
-  ${input('Customer', 'customer', 'maxlength="100"')}${input('Product', 'product', 'maxlength="100"')}
+  ${input('Customer', 'customer', 'maxlength="100" autocomplete="off" list="customer-options"')}
+  <datalist id="customer-options">${customers.map((c) => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
+  ${input('Product', 'product', 'maxlength="100" autocomplete="off" list="product-options"')}
+  <datalist id="product-options">${items.map((i) => `<option value="${esc(i.name)}">${i.stock === null ? 'Uncounted' : i.stock + ' on hand'}</option>`).join('')}</datalist>
   <div class="pair">${input('Quantity', 'quantity', 'type="number" step="1" min="1" max="9999" value="1"')}
   ${input('Total (USD)', 'amount', 'inputmode="decimal" placeholder="0.00" maxlength="10"')}</div>
-  <small>Enter the total for all units. The new order starts in Processing.</small>${submit('Create order', 'plus-lg')}</form>`,
+  <small>Choose existing names or type new ones to create records. New products start uncounted. Enter the total for all units.</small>${submit('Create order', 'plus-lg')}</form>`,
   );
+const eventTarget = (subject) => {
+  const matched = /^(ORD|SKU|CUS|RET|TKT)-(\d+)$/.exec(subject);
+  if (!matched) return `<span>${esc(subject)}</span>`;
+  const route = { ORD: 'order', SKU: 'inventory', CUS: 'customers', RET: 'returns', TKT: 'tickets' }[
+    matched[1]
+  ];
+  return `<button data-action="${route}" data-id="${matched[2]}" class="text-btn">${esc(subject)}</button>`;
+};
 const events = (items, compact = false) =>
   items.length
     ? `<ol class="events">${items
@@ -171,11 +186,11 @@ const events = (items, compact = false) =>
           (
             e,
           ) => `<li><div><strong>${esc(e.action)}</strong><small>${esc(e.name)} · ${when(e.at)}</small></div>
- ${compact ? '' : e.orderId ? `<button data-action="order" data-id="${e.orderId}" class="text-btn">${esc(e.subject)}</button>` : `<span>${esc(e.subject)}</span>`}</li>`,
+ ${compact ? '' : eventTarget(e.subject)}</li>`,
         )
         .join('')}</ol>`
     : '<p>No changes recorded yet.</p>';
-export function order({ order: o, next, history }, editable) {
+export function order({ order: o, next, history }, editable, related = '') {
   return modal(
     'ORD-' + o.id,
     `<div class="order-summary"><strong>${esc(o.customer)}</strong>${tag(o.status)}</div>
@@ -196,7 +211,7 @@ export function order({ order: o, next, history }, editable) {
      ${submit('Update order', 'check-lg')}</form>`
        : ''
    }
-   <h3>Order history</h3>${events(history, true)}`,
+   ${related}<h3>Order history</h3>${events(history, true)}`,
   );
 }
 export function team({ users, invitations }, me) {
@@ -252,3 +267,5 @@ export const changePassword = () =>
     'Change password',
     `<form method="post" data-form="password">${pass(true, 'current')}${pass()}<small>Other sessions will be signed out.</small>${submit('Update password', 'check-lg')}</form>`,
   );
+
+export { money, when, date, submit, input, button, head, empty, events };

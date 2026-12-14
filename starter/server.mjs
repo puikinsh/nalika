@@ -1,3 +1,4 @@
+import { queue, read, write } from './operations.mjs';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -7,10 +8,13 @@ import { openStore, transaction, check, Problem } from './database.mjs';
 import { identity, grants, allow } from './identity.mjs';
 import { orders, detail, activity, createOrder, updateOrder } from './orders.mjs';
 
+const resource = /^\/api\/(customers|inventory|tickets|returns)(?:\/([1-9]\d{0,14}))?$/;
+
 // Deliberately separate from the static demo. Never expose a filesystem root.
 const assets = new Map([
   ['/', ['text/html', './public/index.html']],
   ['/app.js', ['text/javascript', './public/app.js']],
+  ['/operations.js', ['text/javascript', './public/operations.js']],
   ['/views.js', ['text/javascript', './public/views.js']],
   ['/theme.js', ['text/javascript', './public/theme.js']],
   ['/app.css', ['text/css', './public/app.css']],
@@ -108,6 +112,8 @@ export async function start({ directory, port = 54138, publicOrigin, sample = fa
             res.setHeader('Set-Cookie', auth.logout(actor));
             return;
           }
+          const endpoint = path.match(resource);
+          if (endpoint) return write(db, actor, endpoint[1], Number(endpoint[2] || 0), body);
           if (path === '/api/orders') return createOrder(db, actor, body);
           if (path === '/api/invitations') return auth.invite(actor, body);
           const match = path.match(/^\/api\/(orders|users|invitations|sessions)\/([1-9]\d{0,14})$/);
@@ -148,6 +154,20 @@ export async function start({ directory, port = 54138, publicOrigin, sample = fa
         return send(activity(db));
       }
       allow(actor, 'browse');
+      const endpoint = path.match(resource);
+      if (endpoint)
+        return send(
+          endpoint[2]
+            ? read(db, endpoint[1], Number(endpoint[2]))
+            : queue(db, endpoint[1], url.searchParams),
+        );
+      if (path === '/api/catalog') {
+        allow(actor, 'orders');
+        return send({
+          customers: db.prepare('SELECT id,name FROM customers ORDER BY name COLLATE NOCASE').all(),
+          items: db.prepare('SELECT name,stock FROM items ORDER BY name COLLATE NOCASE').all(),
+        });
+      }
       if (path === '/api/orders') return send(orders(db, url.searchParams));
       const match = path.match(/^\/api\/orders\/([1-9]\d{0,14})$/);
       if (match) return send(detail(db, Number(match[1])));

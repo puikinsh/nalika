@@ -1,3 +1,4 @@
+import { ensureLabels, links, movement } from './operations.mjs';
 import { check, text, record } from './database.mjs';
 import { allow } from './identity.mjs';
 
@@ -50,7 +51,7 @@ export function activity(db, id = null) {
 export function detail(db, id) {
   const order = db.prepare('SELECT * FROM orders WHERE id=?').get(id);
   check(order, 404, 'Order not found.');
-  return { order, next: transitions[order.status], history: activity(db, id) };
+  return { order, next: transitions[order.status], history: activity(db, id), ...links(db, order) };
 }
 export function createOrder(db, user, body) {
   allow(user, 'orders');
@@ -63,24 +64,35 @@ export function createOrder(db, user, body) {
     'Enter a quantity from 1 to 9,999.',
   );
   check(Number.isSafeInteger(cents) && cents > 0 && cents <= 999999999, 400, 'Enter a valid order total.');
+  const [customerId, itemId] = ensureLabels(db, customer, product);
   const id = db
     .prepare(
-      `INSERT INTO orders(customer,product,quantity,cents,status,created)
-    VALUES (?,?,?,?,'Processing',?)`,
+      `INSERT INTO orders(customer,product,quantity,cents,status,created,customer_id,item_id)
+    VALUES (?,?,?,?,'Processing',?,?,?)`,
     )
-    .run(customer, product, quantity, cents, new Date().toISOString().slice(0, 10)).lastInsertRowid;
+    .run(
+      customer,
+      product,
+      quantity,
+      cents,
+      new Date().toISOString().slice(0, 10),
+      customerId,
+      itemId,
+    ).lastInsertRowid;
   record(db, user.id, 'Created order', 'ORD-' + id, id);
   return { id };
 }
 export function updateOrder(db, user, id, body) {
   allow(user, 'orders');
-  const { order, next } = detail(db, id);
+  const { order, next, item } = detail(db, id);
   check(
     order.version === body.version,
     409,
     'Someone updated this order. Reopen it to see the latest status.',
   );
   check(next.includes(body.status), 409, 'This status change is unavailable.');
+  if (body.status === 'Fulfilled' && item.stock !== null)
+    movement(db, user, item, -order.quantity, 'Fulfilled order', id);
   db.prepare('UPDATE orders SET status=?,version=version+1 WHERE id=?').run(body.status, id);
   record(db, user.id, order.status + ' → ' + body.status, 'ORD-' + id, id);
   return { id };

@@ -1,3 +1,4 @@
+import * as ops from './operations.js';
 import * as view from './views.js';
 
 const $ = (s) => document.querySelector(s);
@@ -12,7 +13,10 @@ let session,
   searchTimer,
   noticeTimer;
 const updates = 'BroadcastChannel' in window ? new BroadcastChannel('nalika-identity') : null;
-const query = { status: '', q: '', sort: 'latest', page: 1 };
+const fresh = () => ({ status: '', q: '', sort: 'latest', page: 1 });
+let query = fresh();
+let queues = {};
+let modalVersion = 0;
 let key;
 function notice(text) {
   clearTimeout(noticeTimer);
@@ -63,7 +67,10 @@ function show(html) {
   modal.innerHTML = html;
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
-  (modal.querySelector('input:not([type=hidden]),select') || modal.querySelector('button'))?.focus();
+  const control = [...modal.querySelectorAll('input:not([type=hidden]),select')].find(
+    (el) => el.getClientRects().length,
+  );
+  (control || modal.querySelector('button'))?.focus({ preventScroll: true });
 }
 function resetScreen() {
   ++pageVersion;
@@ -80,7 +87,8 @@ function signedOut(error = '') {
   session = null;
   key = null;
   history.replaceState(null, '', '/');
-  Object.assign(query, { status: '', q: '', sort: 'latest', page: 1 });
+  queues = {};
+  query = fresh();
   document.title = 'Sign in · Nalika';
   app.innerHTML = view.login(null, false, error);
 }
@@ -93,8 +101,7 @@ async function start() {
     const info = await api('session');
     if (version !== pageVersion) return;
     session = info;
-    if (previousUser !== info.user?.id)
-      Object.assign(query, { status: '', q: '', sort: 'latest', page: 1 });
+    if (previousUser !== info.user?.id) queues = {};
     if (fragment.startsWith('join/')) {
       key = fragment.slice(5);
       history.replaceState(null, '', '/');
@@ -118,9 +125,12 @@ async function start() {
       app.innerHTML = view.login(null, info.setup);
       return;
     }
-    route = ['orders', 'account', ...(info.grants.admin ? ['team', 'history'] : [])].includes(fragment)
-      ? fragment
-      : 'orders';
+    route =
+      Object.hasOwn(view.sections, fragment) &&
+      (info.grants.admin || !['team', 'history'].includes(fragment))
+        ? fragment
+        : 'orders';
+    query = queues[route] ??= fresh();
     history.replaceState(null, '', '/#' + route);
     app.innerHTML = view.shell(info, route);
     await loadPage();
@@ -139,10 +149,10 @@ async function start() {
 async function loadPage() {
   const version = pageVersion;
   const main = $('main');
-  if (route === 'orders') {
-    main.innerHTML = view.orderPage(session);
+  if (route === 'orders' || ops.isQueue(route)) {
+    main.innerHTML = route === 'orders' ? view.orderPage(session) : ops.page(route, session.grants);
     $('input[name=q]').value = query.q;
-    $('select[name=sort]').value = query.sort;
+    if (route === 'orders') $('select[name=sort]').value = query.sort;
     await list();
     return;
   }
@@ -160,13 +170,15 @@ async function list() {
   const rows = $('#rows');
   rows.setAttribute('aria-busy', 'true');
   try {
-    const data = await api('orders?' + new URLSearchParams(query));
+    const data = await api(route + '?' + new URLSearchParams(query));
     if (requestVersion !== version || !rows.isConnected) return;
     query.page = data.page;
-    const queue = $('.queue');
+    const queue = $('.queue,.pills');
     const active = queue.contains(document.activeElement);
-    queue.innerHTML = view.filters(data.counts, query.status);
-    rows.innerHTML = view.rows(data, Boolean(query.q || query.status));
+    queue.innerHTML =
+      route === 'orders' ? view.filters(data.counts, query.status) : ops.pills(data.counts, query.status);
+    const filtered = Boolean(query.q || query.status);
+    rows.innerHTML = route === 'orders' ? view.rows(data, filtered) : ops.list(route, data, filtered);
     if (active) queue.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
   } finally {
     if (requestVersion === version) rows.removeAttribute('aria-busy');
@@ -179,7 +191,22 @@ function filter(fields) {
 }
 async function handle(action, id, el) {
   const version = pageVersion;
+  const dialogRequest = ++modalVersion;
   switch (action) {
+    case 'create':
+    case 'customer-order': {
+      const catalog = await api('catalog');
+      if (version === pageVersion && dialogRequest === modalVersion) {
+        show(view.create(catalog));
+        if (action === 'customer-order') {
+          modal.querySelector('[name=customer]').value = catalog.customers.find(
+            (c) => c.id === Number(id),
+          ).name;
+          modal.querySelector('[name=product]').focus();
+        }
+      }
+      return;
+    }
     case 'close':
       return modal.close();
     case 'theme': {
@@ -209,11 +236,10 @@ async function handle(action, id, el) {
     case 'clear':
       $('input[name=q]').value = '';
       return filter({ status: '', q: '' });
-    case 'create':
-      return show(view.create());
     case 'order': {
       const result = await api('orders/' + id);
-      if (version === pageVersion) show(view.order(result, session.grants.orders));
+      if (version === pageVersion && dialogRequest === modalVersion)
+        show(view.order(result, session.grants.orders, ops.related(result, session.grants.orders)));
       return;
     }
     case 'invite':
@@ -240,6 +266,10 @@ async function handle(action, id, el) {
       return;
     case 'password':
       return show(view.changePassword());
+    default: {
+      const html = await ops.render(action, id, api, session.grants);
+      if (html && version === pageVersion && dialogRequest === modalVersion) show(html);
+    }
   }
 }
 async function submit(form) {
@@ -247,6 +277,27 @@ async function submit(form) {
   const { form: action, id } = form.dataset;
   const fields = Object.fromEntries(new FormData(form));
   switch (action) {
+    case 'lookup':
+      return handle('request-return', ops.orderNumber(fields.orderId) + ':');
+    case 'operation': {
+      const saved = await ops.save(form, fields, api);
+      if (version !== pageVersion) return;
+      const refresh = form.isConnected;
+      if (refresh) await handle(saved.kind, saved.id);
+      const refreshed = modal.querySelector('.modal-top');
+      if (version === pageVersion) {
+        if (route === 'orders' || ops.isQueue(route)) await list();
+        else await loadPage();
+        if (refresh && modal.open && refreshed?.isConnected) {
+          const status = document.createElement('p');
+          status.className = 'saved';
+          status.setAttribute('role', 'status');
+          status.textContent = 'Saved';
+          modal.querySelector('.modal-top').after(status);
+        }
+      }
+      return;
+    }
     case 'login':
     case 'enroll':
     case 'password':
@@ -269,6 +320,11 @@ async function submit(form) {
         cents: Math.round(Number(total) * 100),
       });
       if (version !== pageVersion) return;
+      if (route !== 'orders') {
+        if (form.isConnected) await handle('order', result.id);
+        if (version === pageVersion) await loadPage();
+        return;
+      }
       modal.close();
       Object.assign(query, { status: '', q: '', page: 1, sort: 'latest' });
       await loadPage();
@@ -326,12 +382,15 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   if (e.target.name === 'sort') filter({ sort: e.target.value }).catch((error) => fail(error));
-  if (e.target.name === 'status')
+  if (e.target.name === 'status' && modal.querySelector('[data-final]'))
     modal.querySelector('[data-final]').hidden = e.target.value !== 'Cancelled';
 });
 $('#skip').addEventListener('click', () => $('main')?.focus());
 modal.addEventListener('close', () => {
-  if (!modal.open) modal.replaceChildren();
+  if (!modal.open) {
+    ++modalVersion;
+    modal.replaceChildren();
+  }
 });
 window.addEventListener('hashchange', start);
 window.addEventListener('pageshow', (event) => {

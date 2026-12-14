@@ -1,3 +1,4 @@
+import { workflows } from './operations.mjs';
 import { chromium, webkit } from 'playwright';
 import { strict as assert } from 'node:assert';
 import { randomBytes } from 'node:crypto';
@@ -39,7 +40,8 @@ async function run(engine) {
           'dialog[open],button,select,.status,.stat span,.item,.pager,.heading,.tools,nav,table,.order-summary,.identity,.label',
         )) {
           if (!el.getBoundingClientRect().width) continue;
-          if (el.scrollWidth > el.clientWidth + 2) broken.push(el.className || el.tagName);
+          if (el.scrollWidth > el.clientWidth + 2)
+            broken.push((el.className || el.tagName) + ' ' + el.innerText.slice(0, 30));
         }
         for (const i of document.querySelectorAll('.bi')) {
           if (!i.getBoundingClientRect().width) continue;
@@ -162,6 +164,7 @@ async function run(engine) {
     await check(page);
     await signIn(page, account, next);
     await page.waitForSelector('tr[data-row="4202"] .Fulfilled');
+    await workflows(page, engine, check);
     assert.deepEqual(issues, []);
     console.log(
       engine.name(),

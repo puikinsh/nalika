@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes } from 'node:crypto';
 import { start } from '../server.mjs';
+import { openStore } from '../database.mjs';
 
 const pass = () => randomBytes(20).toString('hex');
 const owner = { name: 'Avery Chen', email: 'avery@example.test', password: pass() };
@@ -115,6 +116,9 @@ test('member fulfillment survives a restart and rejects a conflicting status cha
   const input = { customer: 'Rīga Studio North', product: 'Monitor', quantity: 2, cents: 21999 };
   await member.request('orders', { ...input, cents: 10.1 }, 400);
   const { id } = await member.request('orders', { ...input, status: 'Fulfilled', role: 'Admin' });
+  const catalog = await member.request('catalog');
+  assert.equal(catalog.customers[0].name, input.customer);
+  assert.deepEqual(catalog.items, [{ name: input.product, stock: null }]);
   const row = 'orders/' + id;
   await member.request(row, { status: 'Fulfilled', version: 1 }, 409);
   await member.request(row, { status: 'Ready', version: 1 });
@@ -268,4 +272,167 @@ test('HTTPS proxy configuration enforces the public host and sets a secure sessi
   assert.match(cookie, /; Secure/);
   assert.match(cookie, /; Path=\//);
   assert.doesNotMatch(cookie, /Domain=/i);
+});
+
+test('customer, ticket, order, quantity, restock and admin credit share one transaction per transition', async (t) => {
+  const { admin, add, stop, boot, client } = await setup(t, { sample: true });
+  const member = await add('Member', 'support@example.test');
+  const submit = { orderId: 4183, ticketId: 706, quantity: 1, reason: 'Ordered by mistake' };
+  const before = await admin.request('inventory/108');
+  const startBalance = (await admin.request('customers/207')).customer.balance;
+  await member.request('returns', { ...submit, orderId: 4201 }, 409);
+  await member.request('returns', { ...submit, ticketId: 701 }, 409);
+  await member.request('returns', { ...submit, quantity: 3 }, 409);
+  const { id } = await member.request('returns', submit);
+  await member.request('returns', submit, 409);
+  const path = 'returns/' + id;
+  const readCase = async () => (await admin.request(path)).entry;
+  assert.equal((await readCase()).cents, 7800);
+  const ticket = (await member.request('tickets/706')).ticket;
+  assert.equal(ticket.return_id, id);
+  await member.request('tickets/706', { ...ticket, status: 'Resolved' }, 409);
+  await member.request(path, { op: 'flag', version: 1, reason: 'Quantity mismatch' });
+  await member.request(path, { op: 'receive', version: 2, disposition: 'Restock' }, 409);
+  await member.request(path, { op: 'clear', version: 2 });
+  await admin.request(path, { op: 'credit', version: 3 }, 409);
+  const receive = { op: 'receive', version: 3, disposition: 'Restock' };
+  await member.request(path, receive);
+  await member.request(path, receive, 409);
+  await member.request(path, { op: 'decline', version: 4, reason: 'Request withdrawn' }, 409);
+  assert.equal((await admin.request('inventory/108')).item.stock, before.item.stock + 1);
+  const credit = { op: 'credit', version: 4, cents: 1 };
+  await member.request(path, credit, 403);
+  assert.equal((await readCase()).status, 'Credit due');
+  await admin.request(path, credit);
+  await admin.request(path, credit, 409);
+  assert.equal((await admin.request('tickets/706')).ticket.status, 'Resolved');
+  assert.equal((await admin.request('orders/4183')).options.available, 1);
+  await stop();
+  await boot();
+  const fresh = client();
+  await fresh.request('login', owner);
+  const customer = await fresh.request('customers/207');
+  assert.equal(customer.customer.balance, startBalance + 7800);
+  assert.equal(customer.credits.filter((c) => c.return_id === id).length, 1);
+  const item = await fresh.request('inventory/108');
+  assert.equal(item.movements.filter((m) => m.return_id === id).length, 1);
+  assert.equal(item.item.stock, before.item.stock + 1);
+  assert.equal((await fresh.request(path)).entry.status, 'Credited');
+});
+test('physical counts guard fulfillment and partial credits add up to the exact order total', async (t) => {
+  const { admin } = await setup(t);
+  const { id: item } = await admin.request('inventory', { name: 'Cable', stock: 2, minimum: 1 });
+  const { id: customer } = await admin.request('customers', {
+    name: 'Studio',
+    contact: 'Sam',
+    email: 'sam@example.test',
+  });
+  const { id } = await admin.request('orders', {
+    customer: 'Studio',
+    product: 'Cable',
+    quantity: 3,
+    cents: 1000,
+  });
+  const order = 'orders/' + id;
+  await admin.request(order, { status: 'Ready', version: 1 });
+  await admin.request(order, { status: 'Fulfilled', version: 2 }, 409);
+  assert.equal((await admin.request(order)).order.status, 'Ready');
+  const count = { stock: 5, minimum: 1, version: 2, reason: 'Count after delivery' };
+  await admin.request('inventory/' + item, count);
+  await admin.request(order, { status: 'Fulfilled', version: 2 });
+  await admin.request('inventory/' + item, count, 409);
+  const currentStock = async () => (await admin.request('inventory/' + item)).item.stock;
+  assert.equal(await currentStock(), 2);
+  const request = async () =>
+    (await admin.request('returns', { orderId: id, reason: 'Wrong item', quantity: 1 })).id;
+  const declined = await request();
+  await admin.request('returns/' + declined, { op: 'decline', version: 1, reason: 'Request withdrawn' });
+  assert.equal((await admin.request(order)).options.available, 3);
+  for (let i = 0; i < 3; i++) {
+    const path = 'returns/' + (await request());
+    await admin.request(path, { op: 'receive', version: 1, disposition: 'Write-off' });
+    await admin.request(path, { op: 'credit', version: 2 });
+  }
+  assert.equal(await currentStock(), 2);
+  const result = await admin.request('customers/' + customer);
+  assert.equal(result.customer.balance, 1000);
+  assert.deepEqual(
+    result.credits.map((c) => c.cents),
+    [334, 333, 333],
+  );
+  await admin.request('returns', { orderId: id, reason: 'Wrong item', quantity: 1 }, 409);
+  assert.equal((await admin.request('returns?status=Credited')).total, 3);
+});
+test('support notes, contact edits and new endpoints respect ownership, roles and revisions', async (t) => {
+  const { admin, add, client } = await setup(t, { sample: true });
+  const viewer = await add('Viewer', 'v@example.test');
+  await viewer.request('catalog', null, 403);
+  for (const name of ['customers', 'inventory', 'tickets', 'returns']) {
+    await client().request(name, null, 401);
+    await viewer.request(name, { role: 'Admin' }, 403);
+    await viewer.request(name + '/1', {}, 403);
+    assert.ok((await viewer.request(name)).rows.length);
+  }
+  await admin.request('customers/207', { contact: 'New contact', email: 'desk@example.test', version: 1 });
+  await admin.request('customers/207', { contact: 'Stale', email: 'stale@example.test', version: 1 }, 409);
+  const ticket = { subject: 'Delivery', request: 'Please check', priority: 'High', orderId: 4183 };
+  await admin.request('tickets', { ...ticket, customerId: 201 }, 409);
+  const { id } = await admin.request('tickets', ticket);
+  const path = 'tickets/' + id;
+  const edit = {
+    status: 'In progress',
+    priority: 'Urgent',
+    owner: 1,
+    version: 1,
+    note: 'Checking\nwith dispatch',
+  };
+  await admin.request(path, { ...edit, owner: viewer.id }, 409);
+  await admin.request(path, edit);
+  await admin.request(path, edit, 409);
+  const { ticket: saved, notes } = await admin.request(path);
+  assert.equal(saved.assignee, owner.name);
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].body, edit.note);
+  const results = await admin.request('tickets?status=Urgent&q=Delivery');
+  assert(results.rows.some((t) => t.id === id));
+  assert.equal((await admin.request('customers?q=desk%40example.test')).rows[0].id, 207);
+});
+
+test('existing v1 orders keep their identity on upgrade without replaying stock or adding samples', (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'nalika-migration-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const db = new DatabaseSync(join(directory, 'nalika.sqlite'));
+  db.exec(`
+   CREATE TABLE users(id INTEGER PRIMARY KEY);
+   CREATE TABLE orders(id INTEGER PRIMARY KEY,customer TEXT,product TEXT,quantity INTEGER,
+    cents INTEGER,status TEXT,created TEXT,version INTEGER);
+   INSERT INTO orders VALUES
+     (10,'Team A','Monitor',2,4465,'Fulfilled','2026-03-10',3),
+     (11,'Team A','Monitor',1,2350,'Ready','2026-03-11',2),
+     (12,'Team B','monitor',1,1265,'Cancelled','2026-03-12',2);
+   PRAGMA user_version=1;
+ `);
+  const rows = db.prepare('SELECT * FROM orders ORDER BY id').all();
+  db.close();
+  for (let i = 0; i < 2; i++) {
+    const upgraded = openStore(directory, true);
+    try {
+      assert.equal(upgraded.prepare('PRAGMA user_version').get().user_version, 2);
+      assert.deepEqual(upgraded.prepare('PRAGMA foreign_key_check').all(), []);
+      assert.deepEqual(
+        upgraded
+          .prepare(
+            `SELECT o.id,c.name AS customer,i.name AS product,o.quantity,o.cents,o.status,o.created,o.version
+    FROM orders o JOIN customers c ON o.customer_id=c.id JOIN items i ON o.item_id=i.id ORDER BY o.id`,
+          )
+          .all(),
+        rows,
+      );
+      assert.equal(upgraded.prepare('SELECT count(*) n FROM items WHERE stock IS NULL').get().n, 2);
+      assert.equal(upgraded.prepare('SELECT count(*) n FROM tickets').get().n, 0);
+      assert.equal(upgraded.prepare('SELECT count(*) n FROM movements').get().n, 0);
+    } finally {
+      upgraded.close();
+    }
+  }
 });

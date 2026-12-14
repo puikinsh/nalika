@@ -928,3 +928,277 @@ dialog .events {
     min-width: 65%;
   }
 }
+/* Linked operations queues */
+textarea {
+  min-width: 0;
+  resize: vertical;
+  min-height: 5rem;
+  font: inherit;
+  font-weight: 450;
+  font-size: 1rem;
+  color: var(--nk-text);
+  border: 1px solid var(--nk-control-line);
+  background: var(--nk-inset);
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--nk-control-radius);
+  width: 100%;
+}
+details {
+  border-top: 1px solid var(--nk-line);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+summary {
+  font-weight: 620;
+  color: var(--nk-blue);
+  cursor: pointer;
+}
+summary:focus-visible {
+  outline: 2px solid currentColor;
+}
+.memo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.saved {
+  margin: 0.5rem 0;
+  color: var(--nk-teal);
+  font-weight: 600;
+}
+.related ul {
+  list-style: none;
+  padding-inline: 0;
+  margin: 0;
+}
+.related li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.65rem 0;
+}
+.related li + li {
+  border-top: 1px solid var(--nk-line);
+}
+.related li > div:first-child {
+  min-width: 0;
+}
+.related li > div + div {
+  flex: none;
+  text-align: end;
+}
+.related .text-btn {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+dialog .actions .control {
+  flex: 1 0 auto;
+  min-width: max-content;
+}
+dialog .order-summary {
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+dialog dd button {
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+dialog .pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pills button {
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-control-radius);
+  color: var(--nk-muted);
+  font-size: 0.84rem;
+  font-weight: 570;
+  min-height: 2.5rem;
+  padding: 0.42rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+}
+.pills span {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+}
+.pills button:hover {
+  background: var(--nk-raised);
+}
+.pills button[aria-pressed='true'] {
+  color: var(--nk-accent);
+  background: color-mix(in srgb, var(--nk-gold) 8%, var(--nk-surface));
+  border-color: var(--nk-accent);
+}
+.records .tools {
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+.records .query {
+  max-width: 20rem;
+  flex: 1 1 14rem;
+}
+.records .query i {
+  pointer-events: none;
+}
+.record {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(7rem, 0.88fr) 1rem;
+  gap: 0.8rem;
+  align-items: center;
+  text-align: start;
+  width: 100%;
+  padding: 1.12rem 1.3rem;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--nk-line);
+}
+.record span {
+  min-width: 0;
+}
+.record .bi-chevron-right {
+  color: var(--nk-muted);
+  font-size: 0.88rem;
+}
+.record.labels {
+  font-size: 0.8rem;
+  color: var(--nk-muted);
+  font-weight: 580;
+  background: var(--nk-inset);
+  padding-block: 0.85rem;
+}
+.record strong {
+  font-weight: 630;
+  letter-spacing: -0.012em;
+}
+.record small {
+  margin-top: 0.15rem;
+}
+.record:hover:not(.labels) {
+  background: color-mix(in srgb, var(--nk-raised) 55%, transparent);
+}
+.record:focus-visible {
+  outline-offset: -3px !important;
+}
+.record:last-of-type {
+  border-bottom: 1px solid var(--nk-line);
+}
+.narrow-only {
+  display: none;
+}
+.status {
+  --ink: var(--nk-blue);
+}
+.status:is(.Ready, .badge-Credit-due, .badge-Waiting, .badge-Low-stock) {
+  --ink: var(--nk-accent);
+}
+.status:is(.Fulfilled, .badge-Credited, .badge-Resolved, .badge-In-stock) {
+  --ink: var(--nk-teal);
+}
+.status:is(.Cancelled, .badge-Flagged, .badge-Declined) {
+  --ink: var(--nk-danger);
+}
+.status.badge-Uncounted {
+  --ink: var(--nk-muted);
+}
+@media (max-width: 1139px) {
+  aside nav {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  aside nav a {
+    flex-direction: column;
+    gap: 0.22rem;
+    padding: 0.5rem 0.1rem;
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 740px) {
+  aside nav {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.15rem;
+  }
+  aside nav:has(a:last-child:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  aside nav a {
+    font-size: clamp(0.72rem, 2.4vw, 0.8rem);
+    padding: 0.38rem 0;
+    letter-spacing: -0.02em;
+  }
+  .record {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem 0.65rem;
+    padding: 1rem;
+    align-items: start;
+  }
+  .record.labels,
+  .record > .bi {
+    display: none;
+  }
+  .record > span:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+    align-self: start;
+    font-weight: 610;
+  }
+  .record > span:nth-child(2),
+  .record > span:nth-child(3) {
+    font-size: 0.83rem;
+    color: var(--nk-muted);
+  }
+  .record > span:nth-child(3) {
+    text-align: end;
+    max-width: 8rem;
+  }
+  .narrow-only {
+    display: inline;
+  }
+  .wide-only {
+    display: none;
+  }
+  .records .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+  .records .query {
+    max-width: none;
+  }
+  .pills button {
+    font-size: 0.8rem;
+    min-height: 2.3rem;
+    gap: 0.5rem;
+    padding: 0.35rem 0.5rem;
+  }
+}
+@media (max-width: 390px) {
+  .record {
+    padding: 0.9rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 6.45rem);
+  }
+  .record .status {
+    font-size: 0.75rem;
+    gap: 0.26rem;
+    padding: 0.29rem 0.46rem;
+  }
+  .related li {
+    gap: 0.45rem;
+  }
+  dialog .pair:has(select) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .records .pills button {
+    flex: 1 0 42%;
+    justify-content: space-between;
+  }
+}

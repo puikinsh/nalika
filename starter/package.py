@@ -7,11 +7,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'nalika-operations-starter'
 FILES = [
     'LICENSE.md', 'starter/README.md', 'starter/package.json', 'starter/package.py',
-    'starter/database.mjs', 'starter/identity.mjs', 'starter/orders.mjs', 'starter/server.mjs',
+    'starter/database.mjs', 'starter/identity.mjs', 'starter/schema.mjs', 'starter/operations.mjs', 'starter/orders.mjs', 'starter/server.mjs',
     'starter/public/index.html', 'starter/public/app.css', 'starter/public/app.js',
-    'starter/public/theme.js', 'starter/public/views.js',
+    'starter/public/theme.js', 'starter/public/views.js', 'starter/public/operations.js',
     'starter/screenshots/orders.png', 'starter/screenshots/order-phone.png',
-    'starter/tests/api.test.mjs', 'starter/tests/browser.mjs',
+    'starter/screenshots/support.png', 'starter/screenshots/return-phone.png',
+    'starter/tests/api.test.mjs', 'starter/tests/browser.mjs', 'starter/tests/operations.mjs',
     'nalika/shell.css', 'nalika/img/logo/logosn.png',
     'nalika/js/workspace/access-model.mjs', 'nalika/js/workspace/examples.mjs',
     'nalika/js/workspace/model.mjs', 'nalika/js/workspace/return-model.mjs',
