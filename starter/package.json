@@ -1,0 +1,14 @@
+{
+  "name": "nalika-operations-starter",
+  "version": "4.0.0-alpha.24",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12" },
+  "scripts": {
+    "start": "node server.mjs",
+    "sample": "node server.mjs --sample",
+    "test": "node --test tests/api.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "build": "python3 package.py"
+  }
+}

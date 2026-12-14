@@ -2,6 +2,10 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
+## Operations starter · alpha.24 preview
+
+[Run the Node.js and SQLite starter](https://github.com/puikinsh/nalika/tree/production-starter-alpha-24/starter) with real sign-in, one-use invitations, persistent orders, server-side roles, active sessions and change history. From this branch, run `node starter/server.mjs --sample` with Node.js 24.12+ and open the private first-run link in your terminal. The gallery below remains a browser-only demo with independent sample data.
+
 ## Nalika 4.0.0-alpha.23
 
 [Download ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Self-contained ZIP](https://github.com/puikinsh/nalika/releases/download/v4.0.0-alpha.23/nalika-bootstrap-6-alpha-2-local.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.23)
