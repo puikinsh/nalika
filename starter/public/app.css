@@ -307,7 +307,7 @@ form[aria-busy='true'] .primary::after {
   margin-top: 1rem;
 }
 .login form .problem[hidden] + button {
-  margin-top: -0.6rem;
+  margin-top: 0;
 }
 .secure {
   font-size: 0.84rem;
@@ -1200,5 +1200,103 @@ dialog .pair {
   .records .pills button {
     flex: 1 0 42%;
     justify-content: space-between;
+  }
+}
+
+/* Only the disposable demo displays sign-in details. */
+.demo-login {
+  width: min(28rem, 100%);
+}
+.demo-login .brand {
+  margin-bottom: 1.25rem;
+}
+.demo-login .panel {
+  padding: clamp(1.05rem, 4vw, 1.8rem);
+}
+.demo-login .secure {
+  margin-top: 1rem;
+}
+.demo-details {
+  margin-top: 1.3rem;
+  padding: 0.7rem 1rem 0.35rem;
+  background: var(--nk-inset);
+  border: 1px solid var(--nk-line);
+  border-radius: var(--nk-inset-radius);
+}
+.demo-heading,
+.demo-heading h2,
+.demo-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.demo-heading {
+  min-height: 1.8rem;
+}
+.demo-heading h2 {
+  font-size: 0.91rem;
+  letter-spacing: -0.01em;
+}
+.demo-heading .bi {
+  color: var(--nk-accent);
+  font-size: 1.15rem;
+}
+.demo-heading button {
+  font-weight: 600;
+  color: var(--nk-blue);
+  font-size: 0.81rem;
+  padding: 0;
+}
+.demo-value {
+  padding: 0.52rem 0;
+}
+.demo-value + .demo-value {
+  border-top: 1px solid var(--nk-line);
+}
+.demo-value > div {
+  min-width: 0;
+}
+.demo-value small {
+  display: block;
+  font-size: 0.78rem;
+}
+.demo-value code {
+  display: block;
+  line-height: 1.5;
+  color: var(--nk-text);
+  font-size: clamp(0.79rem, 3.8vw, 0.9rem);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  -webkit-user-select: all;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.demo-value .square {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+.copy-feedback,
+.demo-value .bi-check-lg {
+  color: var(--nk-teal);
+}
+@media (max-width: 370px) {
+  .demo-details {
+    padding-inline: 0.65rem;
+  }
+  .demo-value .square {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+@media (max-height: 780px) {
+  .auth:has(.demo-login) {
+    padding-block: 1.4rem;
+  }
+  .demo-login .panel {
+    padding-block: 1.25rem;
+  }
+  .demo-login .brand {
+    margin-bottom: 1rem;
   }
 }

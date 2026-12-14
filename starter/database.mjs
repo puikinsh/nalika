@@ -53,7 +53,15 @@ export function openStore(directory, sample) {
   if (process.platform !== 'win32' && statSync(dir).mode & 0o077) {
     throw Error('Use a private data directory (mode 0700).');
   }
-  const db = new DatabaseSync(join(dir, 'nalika.sqlite'));
+  return initialize(new DatabaseSync(join(dir, 'nalika.sqlite')), sample);
+}
+
+// The demo process can never open or seed a file-backed workspace.
+export function openDemoStore() {
+  return initialize(new DatabaseSync(':memory:'), true);
+}
+
+function initialize(db, sample) {
   try {
     db.function('fold', { deterministic: true }, (value) => value.normalize('NFC').toLowerCase());
     db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');

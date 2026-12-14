@@ -6,9 +6,10 @@
   "engines": { "node": ">=24.12" },
   "scripts": {
     "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
     "sample": "node server.mjs --sample",
     "test": "node --test tests/api.test.mjs",
-    "test:browser": "node tests/browser.mjs",
+    "test:browser": "node tests/demo.mjs && node tests/browser.mjs",
     "build": "python3 package.py"
   }
 }

@@ -153,6 +153,9 @@ async function run(engine) {
     await page.waitForSelector('[data-action=revoke]', { state: 'hidden' });
     await copy.reload();
     await copy.waitForSelector('form[data-form=login]');
+    assert.equal(await copy.locator('[data-credential]').count(), 0);
+    assert.equal(await copy.inputValue('[name=email]'), '');
+    assert.equal(await copy.inputValue('[name=password]'), '');
     await page.click('[data-action=password]');
     await page.fill('[name=current]', pass);
     const next = randomBytes(24).toString('hex');

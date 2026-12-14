@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { request as httpRequest } from 'node:http';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -22,7 +24,7 @@ async function setup(t, options = {}) {
     await closed;
   }
   async function boot() {
-    live = await start({ port: 0, directory, ...options });
+    live = await start({ port: 0, directory: options.demo ? undefined : directory, ...options });
     return live.setup;
   }
   t.after(async () => {
@@ -61,7 +63,14 @@ async function setup(t, options = {}) {
   }
   const key = await boot();
   const admin = client();
-  await admin.request('enroll', { ...owner, key });
+  if (options.demo) {
+    const { demo, setup } = await admin.session();
+    assert.equal(setup, false);
+    await admin.request('login', demo);
+  } else {
+    assert.equal((await admin.session()).demo, undefined);
+    await admin.request('enroll', { ...owner, key });
+  }
   assert.equal((await admin.session()).user.role, 'Admin');
   async function add(role, email) {
     const invite = await admin.request('invitations', { role, email });
@@ -226,6 +235,72 @@ test('idle timeout, absolute expiry and bounded failed login attempts', async (t
     await user.request('login', { email: 'other@example.test', password: pass() }, 401);
   await user.request('login', { email: 'other@example.test', password: pass() }, 429);
 });
+test('the disposable credential is generated only for an isolated demo and cannot be changed by guests', async (t) => {
+  const { client, admin, add, stop, boot } = await setup(t, { demo: true });
+  const guest = client();
+  const { demo } = await guest.session();
+  assert.equal(demo.email, 'demo@nalika.test');
+  assert(
+    demo.password.length === 22 && [/[a-z]/, /[A-Z]/, /\d/, /[-_]/].every((re) => re.test(demo.password)),
+  );
+  assert.equal((await admin.session()).demo, undefined);
+  await guest.request('orders', null, 401);
+  await guest.request('login', { ...demo, password: pass() }, 401);
+  await guest.request('login', demo);
+  const { user, demoId } = await guest.session();
+  assert.equal(user.id, demoId);
+  assert.equal((await guest.request('orders')).total, 234);
+  await guest.request('password', { current: demo.password, password: pass() }, 403);
+  const second = await add('Admin', 'other@example.test');
+  await second.request('users/' + user.id, { role: 'Viewer', enabled: false }, 403);
+  await guest.request('logout', {});
+  assert((await guest.session()).demo.password === demo.password);
+  await stop();
+  await boot();
+  const next = client();
+  assert((await next.session()).demo.password !== demo.password);
+  await next.request('login', demo, 401);
+});
+
+test('the demo command serves prefilled access without a setup file', { timeout: 15000 }, async (t) => {
+  const child = spawn(
+    process.execPath,
+    [fileURLToPath(new URL('../server.mjs', import.meta.url)), '--demo'],
+    {
+      env: { PORT: '0' },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    },
+  );
+  const done = once(child, 'close');
+  t.after(async () => {
+    if (child.exitCode === null && !child.signalCode) child.kill();
+    await done;
+  });
+  const ready = await Promise.race([
+    once(child.stdout, 'data').then(([chunk]) => String(chunk).trim()),
+    done.then(() => {
+      throw Error('Demo exited before startup');
+    }),
+  ]);
+  assert.match(ready, /^Nalika is ready at http:\/\/127\.0\.0\.1:\d+\/$/);
+  const session = await fetch(new URL('api/session', ready.split(' ').at(-1)));
+  const state = await session.json();
+  assert.equal(state.setup, false);
+  assert.equal(state.demo.email, 'demo@nalika.test');
+  assert.equal(state.demo.password.length, 22);
+});
+
+test('demo startup rejects persistent data and production configuration', async () => {
+  for (const options of [
+    { directory: 'not-a-demo' },
+    { production: true },
+    { publicOrigin: 'https://example.test' },
+    { sample: true },
+  ]) {
+    await assert.rejects(start({ port: 0, demo: true, ...options }), /disposable demo/);
+  }
+});
+
 test('production requires an explicit HTTPS site and refuses sample seeding', async () => {
   await assert.rejects(start({ production: true }), /HTTPS/);
   await assert.rejects(start({ production: true, publicOrigin: 'http://example.test' }), /HTTPS/);

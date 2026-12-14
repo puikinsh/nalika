@@ -12,7 +12,7 @@ FILES = [
     'starter/public/theme.js', 'starter/public/views.js', 'starter/public/operations.js',
     'starter/screenshots/orders.png', 'starter/screenshots/order-phone.png',
     'starter/screenshots/support.png', 'starter/screenshots/return-phone.png',
-    'starter/tests/api.test.mjs', 'starter/tests/browser.mjs', 'starter/tests/operations.mjs',
+    'starter/tests/api.test.mjs', 'starter/tests/browser.mjs', 'starter/tests/operations.mjs', 'starter/tests/demo.mjs',
     'nalika/shell.css', 'nalika/img/logo/logosn.png',
     'nalika/js/workspace/access-model.mjs', 'nalika/js/workspace/examples.mjs',
     'nalika/js/workspace/model.mjs', 'nalika/js/workspace/return-model.mjs',

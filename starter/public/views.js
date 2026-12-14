@@ -45,35 +45,52 @@ const roleHelp =
   '<small>Viewers can read workspace records. Members manage orders, customers, stock, support and returns. Admins also issue credit and manage access.</small>';
 const head = (title, subtitle, action = '') =>
   `<div class="heading"><div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`;
-export function login(invitation, setup, error) {
+function demoDetails(demo) {
+  const credential = (name, label) => `<div class="demo-value">
+    <div><small>${label}<span role="status" class="copy-feedback"></span></small><code data-credential="${name}">${esc(demo[name])}</code></div>
+    <button class="control square" type="button" data-action="copy-credential" data-id="${name}"
+      aria-label="Copy demo ${name}" title="Copy ${name}">${icon('copy')}</button>
+  </div>`;
+  return `<section class="demo-details" aria-label="Demo credentials">
+   <div class="demo-heading"><h2>${icon('key')} Demo credentials</h2>
+   <button type="button" data-action="restore-credentials" hidden>Restore</button></div>
+   ${credential('email', 'Email address')}${credential('password', 'Password')}
+  </section>`;
+}
+
+export function login(invitation, setup, error, credentials) {
+  const demo = !invitation && !setup && credentials;
   const signup = !!invitation;
   const title = signup
     ? invitation.email
       ? 'Accept invitation'
       : 'Create your workspace'
-    : 'Welcome back';
+    : demo
+      ? 'Explore Nalika'
+      : 'Welcome back';
   const email = input(
     'Email address',
     'email',
-    `type="email" autocomplete="username" maxlength="254" ${invitation?.email ? 'readonly value="' + esc(invitation.email) + '"' : ''}`,
+    `type="email" autocomplete="username" maxlength="254" ${demo ? 'value="' + esc(demo.email) + '"' : invitation?.email ? 'readonly value="' + esc(invitation.email) + '"' : ''}`,
   );
   return `<main class="auth" tabindex="-1">
     <div class="mode">${themeButton()}</div>
-    <div class="login">${brand}
+    <div class="login${demo ? ' demo-login' : ''}">${brand}
       <section class="panel">
        <h1>${title}</h1>
-       <p>${signup ? (invitation.email ? 'Join this workspace as a ' + invitation.role + '.' : 'Set up the first administrator account.') : setup ? 'Open the private setup link from the server to create the first administrator.' : 'Sign in to your operations workspace.'}</p>
+       <p>${signup ? (invitation.email ? 'Join this workspace as a ' + invitation.role + '.' : 'Set up the first administrator account.') : setup ? 'Open the private setup link from the server to create the first administrator.' : demo ? 'Sign in to try the dashboard with sample data.' : 'Sign in to your operations workspace.'}</p>
        ${error ? `<p role="alert" class="problem">${esc(error)}</p>` : ''}
        ${
          !signup && setup
            ? button('reload', 'arrow-clockwise', 'Check setup')
            : `<form method="post" data-form="${signup ? 'enroll' : 'login'}">
          ${signup ? input('Full name', 'name', 'autocomplete="name" maxlength="70"') : ''}
-         ${email}${pass(!signup)}${submit(signup ? (invitation.email ? 'Join workspace' : 'Create workspace') : 'Sign in')}
+         ${email}${demo ? input('Password', 'password', `type="password" maxlength="256" autocomplete="current-password" value="${esc(demo.password)}"`) : pass(!signup)}${submit(signup ? (invitation.email ? 'Join workspace' : 'Create workspace') : 'Sign in')}
        </form>`
        }
+       ${demo ? demoDetails(demo) : ''}
       </section>
-      <div class="secure">${icon('shield-check')}Access by invitation only</div>
+      <div class="secure">${demo ? icon('arrow-counterclockwise') + 'Demo resets on server restart' : icon('shield-check') + 'Access by invitation only'}</div>
     </div></main>`;
 }
 export const sections = {
@@ -214,7 +231,7 @@ export function order({ order: o, next, history }, editable, related = '') {
    ${related}<h3>Order history</h3>${events(history, true)}`,
   );
 }
-export function team({ users, invitations }, me) {
+export function team({ users, invitations }, me, demoId) {
   return `${head('Team', 'Manage who can access your workspace.', button('invite', 'person-plus', 'Invite member', '', 'primary'))}
   <section class="panel padded"><h2>Members · ${users.length}</h2>
   ${users
@@ -223,7 +240,7 @@ export function team({ users, invitations }, me) {
         u,
       ) => `<div class="item"><span class="avatar">${initials(u.name)}</span><div class="grow"><strong>${esc(u.name)}${u.id === me ? ' (you)' : ''}</strong><small>${esc(u.email)}</small></div>
    <span class="label">${u.enabled ? u.role : 'Suspended'}</span>
-   ${u.id === me ? '' : button('member', 'pencil', 'Edit', u.id)}</div>`,
+   ${u.id === me || u.id === demoId ? '' : button('member', 'pencil', 'Edit', u.id)}</div>`,
     )
     .join('')}</section>
   <section class="panel padded"><h2>Pending invitations</h2>${invitations.length ? invitations.map((i) => `<div class="item"><div class="grow"><strong>${esc(i.email)}</strong><small>${i.role} · Expires ${when(i.expires)}</small></div>${button('withdraw', 'x-lg', 'Revoke', i.id)}</div>`).join('') : '<p>No outstanding invitations.</p>'}</section>`;
@@ -249,9 +266,10 @@ export const editMember = (user) =>
 export const historyPage = (items) =>
   head('Activity', 'The latest 100 account and order events.') +
   `<section class="panel padded">${events(items)}</section>`;
-export function account(user, sessions) {
-  return `${head('Account', 'Manage your password and connected devices.')}
- <section class="panel padded"><div class="item"><span class="avatar">${initials(user.name)}</span><div class="grow"><h2>${esc(user.name)}</h2><small>${esc(user.email)} · ${user.role}</small></div>${button('password', 'key', 'Change password')}</div></section>
+export function account(user, sessions, demoId) {
+  const demo = user.id === demoId;
+  return `${head('Account', demo ? 'The demo password resets on server restart.' : 'Manage your password and connected devices.')}
+ <section class="panel padded"><div class="item"><span class="avatar">${initials(user.name)}</span><div class="grow"><h2>${esc(user.name)}</h2><small>${esc(user.email)} · ${user.role}</small></div>${demo ? '<span class="label">Demo</span>' : button('password', 'key', 'Change password')}</div></section>
  <section class="panel padded"><h2>Active sessions</h2>
  ${sessions
    .map(

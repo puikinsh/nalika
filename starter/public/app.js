@@ -83,6 +83,7 @@ function resetScreen() {
   notice('');
 }
 function signedOut(error = '') {
+  const demo = !!session?.demoId;
   resetScreen();
   session = null;
   key = null;
@@ -90,9 +91,10 @@ function signedOut(error = '') {
   queues = {};
   query = fresh();
   document.title = 'Sign in · Nalika';
+  if (demo) return start(error);
   app.innerHTML = view.login(null, false, error);
 }
-async function start() {
+async function start(signInMessage = '') {
   resetScreen();
   const version = pageVersion;
   const fragment = location.hash.slice(1);
@@ -114,7 +116,7 @@ async function start() {
       } catch (error) {
         key = null;
         if (!info.user) {
-          app.innerHTML = view.login(null, info.setup, error.message);
+          app.innerHTML = view.login(null, info.setup, error.message, info.demo);
           return;
         }
         notice(error.message);
@@ -122,7 +124,7 @@ async function start() {
     }
     if (!info.user) {
       document.title = 'Sign in · Nalika';
-      app.innerHTML = view.login(null, info.setup);
+      app.innerHTML = view.login(null, info.setup, signInMessage, info.demo);
       return;
     }
     route =
@@ -160,9 +162,9 @@ async function loadPage() {
   if (version !== pageVersion) return;
   if (route === 'team') {
     users = data.users;
-    main.innerHTML = view.team(data, session.user.id);
+    main.innerHTML = view.team(data, session.user.id, session.demoId);
   }
-  if (route === 'account') main.innerHTML = view.account(session.user, data);
+  if (route === 'account') main.innerHTML = view.account(session.user, data, session.demoId);
   if (route === 'history') main.innerHTML = view.historyPage(data);
 }
 async function list() {
@@ -244,6 +246,35 @@ async function handle(action, id, el) {
     }
     case 'invite':
       return show(view.invite());
+    case 'restore-credentials': {
+      const form = $('form[data-form=login]');
+      form.elements.email.value = session.demo.email;
+      form.elements.password.value = session.demo.password;
+      form.querySelector('.problem').hidden = true;
+      el.hidden = true;
+      form.querySelector('[type=submit]').focus();
+      return;
+    }
+    case 'copy-credential': {
+      const row = el.closest('.demo-value');
+      const field = row.querySelector('[data-credential]');
+      const feedback = row.querySelector('.copy-feedback');
+      clearTimeout(el.copyTimer);
+      try {
+        await navigator.clipboard.writeText(field.textContent);
+        el.innerHTML = view.icon('check-lg');
+        feedback.textContent = ' · Copied';
+      } catch {
+        el.innerHTML = view.icon('copy');
+        window.getSelection()?.selectAllChildren(field);
+        feedback.textContent = ' · Use Copy';
+      }
+      el.copyTimer = setTimeout(() => {
+        el.innerHTML = view.icon('copy');
+        feedback.textContent = '';
+      }, 2400);
+      return;
+    }
     case 'copy': {
       const field = modal.querySelector('[name=link]');
       try {
@@ -363,6 +394,13 @@ document.addEventListener('submit', async (e) => {
   try {
     await submit(form);
   } catch (error) {
+    // A restart replaces the demo account. Refresh stale values without retrying sign-in.
+    if (error.status === 401 && form.isConnected && form.dataset.form === 'login' && session?.demo) {
+      const latest = await api('session').catch(() => null);
+      if (form.isConnected && latest?.demo && latest.demo.password !== session.demo.password) {
+        return start('The demo restarted. Sign in with the updated details below.');
+      }
+    }
     fail(error, form);
   } finally {
     form.removeAttribute('aria-busy');
@@ -374,6 +412,11 @@ document.addEventListener('click', (e) => {
   handle(el.dataset.action || 'order', el.dataset.id || el.dataset.row, el).catch((error) => fail(error));
 });
 document.addEventListener('input', (e) => {
+  const restore = $('[data-action=restore-credentials]');
+  if (restore && session?.demo && e.target.form?.dataset.form === 'login') {
+    const { email, password } = e.target.form.elements;
+    restore.hidden = email.value === session.demo.email && password.value === session.demo.password;
+  }
   if (e.target.name !== 'q') return;
   clearTimeout(searchTimer);
   query.q = e.target.value;
@@ -392,7 +435,7 @@ modal.addEventListener('close', () => {
     modal.replaceChildren();
   }
 });
-window.addEventListener('hashchange', start);
+window.addEventListener('hashchange', () => start());
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) start();
 });

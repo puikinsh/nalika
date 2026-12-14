@@ -4,7 +4,7 @@
 
 ## Operations starter · alpha.25 preview
 
-[Run the Node.js and SQLite starter](https://github.com/puikinsh/nalika/tree/operations-alpha-25/starter) to manage orders, customers, stock, support tickets and returns. Open **Support → TKT-706** to follow a partial return through receipt, restocking and an admin-issued account credit. Sign-in, invitations, access checks, sessions and history run on the server. From this branch, run `node starter/server.mjs --sample` with Node.js 24.12+ and open the private first-run link in your terminal. The gallery below remains a browser-only demo with independent sample data.
+[Run the Node.js and SQLite starter](https://github.com/puikinsh/nalika/tree/operations-alpha-25/starter) to manage orders, customers, stock, support tickets and returns. Open **Support → TKT-706** to follow a partial return through receipt, restocking and an admin-issued account credit. Sign-in, invitations, access checks, sessions and history run on the server. With Node.js 24.12+, run `node starter/server.mjs --demo` and open [the local demo](http://127.0.0.1:54140/). Both sign-in fields are prefilled. The demo resets on restart. The gallery below remains a browser-only demo with independent sample data.
 
 ## Nalika 4.0.0-alpha.23
 

@@ -52,7 +52,39 @@ export function allow(user, capability) {
   check(can(user.role, capability), 403, 'Your role cannot perform this action.');
 }
 
-export function identity(db, origin) {
+async function passwordHash(value, salt) {
+  const key = await derive(value, salt, 64, { N: 131072, r: 8, p: 1, maxmem: 192 * 1024 * 1024 });
+  return 'scrypt-v1:' + salt + ':' + key.toString('hex');
+}
+
+// Only called on a fresh in-memory demo. Never derive display values from a user record.
+export async function createDemoAccount(db) {
+  if (
+    db
+      .prepare('PRAGMA database_list')
+      .all()
+      .some((row) => row.file) ||
+    db.prepare('SELECT 1 FROM users LIMIT 1').get()
+  )
+    throw Error('A demo requires a new in-memory workspace.');
+  const email = 'demo@nalika.test';
+  let password;
+  do {
+    password = randomBytes(16).toString('base64url');
+  } while (
+    !/[a-z]/.test(password) ||
+    !/[A-Z]/.test(password) ||
+    !/[0-9]/.test(password) ||
+    !/[-_]/.test(password)
+  );
+  const stored = await passwordHash(password, secret());
+  const { lastInsertRowid: id } = db
+    .prepare("INSERT INTO users(name,email,password,role) VALUES('Avery Chen',?,?,'Admin')")
+    .run(email, stored);
+  return { id, credentials: { email, password } };
+}
+
+export function identity(db, origin, demoId) {
   const secure = origin.startsWith('https:');
   const cookie = secure ? '__Host-nalika' : 'nalika_' + new URL(origin).port;
   const setCookie = (value) =>
@@ -72,8 +104,7 @@ export function identity(db, origin) {
     check(active < 2, 429, 'Sign-in is busy. Please try again shortly.');
     active++;
     try {
-      const key = await derive(value, salt, 64, { N: 131072, r: 8, p: 1, maxmem: 192 * 1024 * 1024 });
-      return 'scrypt-v1:' + salt + ':' + key.toString('hex');
+      return await passwordHash(value, salt);
     } finally {
       active--;
     }
@@ -179,6 +210,7 @@ export function identity(db, origin) {
   }
   async function changePassword(req, form) {
     const actor = current(req);
+    check(actor.id !== demoId, 403, 'The demo password is fixed for this run.');
     throttle(actor.email);
     const before = readUser.get(actor.email).password;
     check(
@@ -258,6 +290,7 @@ export function identity(db, origin) {
   }
   function updateMember(user, id, form) {
     allow(user, 'admin');
+    check(id !== demoId, 403, 'The demo administrator must remain available.');
     check(id !== user.id, 409, 'Another administrator must change your access.');
     const member = db.prepare('SELECT * FROM users WHERE id=?').get(id);
     check(member, 404, 'Member not found.');

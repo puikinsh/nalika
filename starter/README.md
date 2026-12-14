@@ -6,9 +6,17 @@ Run orders, customer accounts, inventory, support and returns in one workspace o
 
 [Support queue](screenshots/support.png) · [Mobile order dialog](screenshots/order-phone.png) · [Mobile return receipt](screenshots/return-phone.png)
 
-### Start locally
+### Quick demo
 
-Use Node.js 24.12+ with built-in SQLite. From the repository or the extracted ZIP root, run one command.
+From the repository or extracted ZIP root, use Node.js 24.12+ with built-in SQLite and run `node starter/server.mjs --demo`. Open [the local demo](http://127.0.0.1:54140/) and select **Sign in**.
+
+Both fields are prefilled. Copy either value from **Demo credentials** or select the text manually. **Restore** appears if the values change. The demo creates a random 22-character password on every start. Restarting also discards all changes, accounts and sessions.
+
+This demo is a shared sandbox with administrator access for anyone who can reach it. Use fictional data only. It runs in memory on loopback and rejects `--sample`, a data directory, a public origin or production mode. It never uses credentials from a saved workspace.
+
+### Start a private workspace
+
+Choose one command below for a persistent database. These modes keep sign-in fields private.
 
 | Start with | Command | Default directory |
 | --- | --- | --- |
@@ -25,7 +33,7 @@ Sample rows are inserted only when creating the sample database. `NALIKA_DATA_DI
 
 ### Try a return with the sample records
 
-A fresh sample starts with 234 orders, 16 customers, 10 inventory items, 53 tickets and 9 returns. The sample counts are opening balances. Existing events are already reflected in those balances.
+A new demo or fresh sample starts with 234 orders, 16 customers, 10 inventory items, 53 tickets and 9 returns. The sample counts are opening balances. Existing events are already reflected in those balances.
 
 1. Open **Support** and search for **TKT-706**. Slate Logistics wants to return one of two desk lights on **ORD-4183**. Assign the ticket to yourself, add a note and save.
 2. Choose **Request return**, select one unit and enter a reason. The order remains fulfilled. The ticket moves to **In progress**.
@@ -43,7 +51,7 @@ A fresh sample starts with 234 orders, 16 customers, 10 inventory items, 53 tick
 
 ### Upgrading from alpha.24
 
-Stop the old server and back up the entire private data directory before starting alpha.25. Try the upgrade on a separate copy first. Startup upgrades schema version 1 to 2 in a transaction. It links matching names, preserves order history and leaves stock uncounted. It never replays old fulfillments or injects sample cases into an existing workspace. Even with `--sample`, use a fresh `NALIKA_DATA_DIR` for the walkthrough above. To revert, stop the new server and restore the old directory from backup before running alpha.24.
+Stop the old server and back up the entire private data directory before starting alpha.25. Try the upgrade on a separate copy first. Startup upgrades schema version 1 to 2 in a transaction. It links matching names, preserves order history and leaves stock uncounted. It never replays old fulfillments or injects sample cases into an existing workspace. For the walkthrough above, run `--demo` without a data directory or choose a fresh `NALIKA_DATA_DIR` with `--sample`. To revert, stop the new server and restore the old directory from backup before running alpha.24.
 
 ### Permissions
 
@@ -104,5 +112,5 @@ Use SQLite’s online backup facility, or stop the service before copying the pr
 ### Verify or rebuild
 
 - `node --test starter/tests/api.test.mjs` runs the API suite with disposable databases.
-- In the Nalika source checkout, run `npm ci` and install Playwright’s Chromium and WebKit browsers, then `node starter/tests/browser.mjs`. Browser tooling is optional and excluded from the runtime.
+- In the Nalika source checkout, run `npm ci` and install Playwright’s Chromium and WebKit browsers, then run `npm --prefix starter run test:browser` to check both demo and private sign-in flows. Browser tooling is optional and excluded from the runtime.
 - `python3 starter/package.py` produces a deterministic ZIP and SHA-256 file under `dist/`. The allowlist keeps developer data and runtime files out.

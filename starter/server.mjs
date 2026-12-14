@@ -4,8 +4,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
-import { openStore, transaction, check, Problem } from './database.mjs';
-import { identity, grants, allow } from './identity.mjs';
+import { openStore, openDemoStore, transaction, check, Problem } from './database.mjs';
+import { identity, createDemoAccount, grants, allow } from './identity.mjs';
 import { orders, detail, activity, createOrder, updateOrder } from './orders.mjs';
 
 const resource = /^\/api\/(customers|inventory|tickets|returns)(?:\/([1-9]\d{0,14}))?$/;
@@ -45,7 +45,18 @@ async function json(req) {
   return body;
 }
 
-export async function start({ directory, port = 54138, publicOrigin, sample = false, production = false }) {
+export async function start({
+  directory,
+  port = 54138,
+  publicOrigin,
+  sample = false,
+  production = false,
+  demo = false,
+}) {
+  if (demo && (production || publicOrigin || sample || directory !== undefined))
+    throw Error(
+      'Run the disposable demo separately on loopback without a data directory or production settings.',
+    );
   check(Number.isInteger(port) && port >= 0 && port <= 65535, 400, 'Choose an available port.');
   if (production && !publicOrigin) throw Error('Set NALIKA_ORIGIN to the external HTTPS origin.');
   if (publicOrigin) {
@@ -59,7 +70,14 @@ export async function start({ directory, port = 54138, publicOrigin, sample = fa
       [mime, readFileSync(new URL(source, import.meta.url))],
     ]),
   );
-  const db = openStore(directory, sample);
+  const db = demo ? openDemoStore() : openStore(directory, sample);
+  let preview;
+  try {
+    if (demo) preview = await createDemoAccount(db);
+  } catch (error) {
+    db.close();
+    throw error;
+  }
   let auth, origin;
   const server = createServer({ requestTimeout: 15000, headersTimeout: 10000 }, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -142,8 +160,9 @@ export async function start({ directory, port = 54138, publicOrigin, sample = fa
                 user: { id: user.id, name: user.name, email: user.email, role: user.role },
                 grants: grants(user),
                 csrf: user.csrf,
+                ...(preview ? { demoId: preview.id } : {}),
               }
-            : { user: null, setup: auth.firstRun() },
+            : { user: null, setup: auth.firstRun(), ...(preview ? { demo: preview.credentials } : {}) },
         );
       }
       const actor = auth.current(req);
@@ -187,28 +206,31 @@ export async function start({ directory, port = 54138, publicOrigin, sample = fa
     throw error;
   }
   origin = publicOrigin || 'http://127.0.0.1:' + server.address().port;
-  auth = identity(db, origin);
+  auth = identity(db, origin, preview?.id);
   return { server, origin, setup: auth.setup };
 }
 
 if (import.meta.main) {
   process.umask(0o077);
   const sample = process.argv.includes('--sample');
+  const demo = process.argv.includes('--demo');
   const directory =
-    process.env.NALIKA_DATA_DIR || join(homedir(), '.local', 'share', sample ? 'nalika-sample' : 'nalika');
+    process.env.NALIKA_DATA_DIR ||
+    (demo ? undefined : join(homedir(), '.local', 'share', sample ? 'nalika-sample' : 'nalika'));
   const { origin, setup } = await start({
     directory,
-    port: Number(process.env.PORT || 54138),
+    demo,
+    port: Number(process.env.PORT || (demo ? 54140 : 54138)),
     publicOrigin: process.env.NALIKA_ORIGIN,
     production: process.env.NODE_ENV === 'production',
     sample,
   });
   console.log('Nalika is ready at ' + origin + '/');
-  const file = join(directory, 'nalika-setup-' + Date.now() + '.txt');
   if (setup) {
     const link = origin + '/#join/' + setup;
     // Avoid printing enrollment credentials in service logs.
     if (process.env.NALIKA_ORIGIN) {
+      const file = join(directory, 'nalika-setup-' + Date.now() + '.txt');
       writeFileSync(file, link + '\n', { flag: 'wx', mode: 0o600 });
       console.log('Private first-admin link (valid for 30 minutes) saved to ' + file);
     } else console.log('Private first-admin link (valid for 30 minutes)\n' + link);
