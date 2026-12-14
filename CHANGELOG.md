@@ -2,7 +2,7 @@
 
 All notable changes to the Nalika admin dashboard template.
 
-## 4.0.0-alpha.15 · Unreleased
+## [4.0.0-alpha.15] - 2026-12-14
 
 - Align inputs, dropdowns, action buttons and field groups in both themes. Respect textarea rows, draw clear field boundaries and improve focus and close controls.
 - Give every page a single primary heading. Connect visible labels to controls and adapt settings tabs to narrow cards.
