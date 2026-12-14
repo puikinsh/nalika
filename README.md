@@ -2,11 +2,13 @@
 
 **Nalika** is an admin dashboard template by [Colorlib](https://colorlib.com). This alpha release uses **Bootstrap 6.0.0-alpha.2** and vanilla JavaScript. [Bootstrap 6 browser requirements](https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/).
 
-## Nalika 4.0.0-alpha.15
+## Nalika 4.0.0-alpha.16
 
-[Download alpha.15](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.15) · [Quick start](#quick-start)
+[Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Release notes](https://github.com/puikinsh/nalika/releases/tag/v4.0.0-alpha.16) · [Quick start](#quick-start)
 
-Try the updated [form controls](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/basic-form-element.html), [Statistics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/analytics.html) and [Widgets](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/widgets.html). Edit the [sample catalog](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-list.html) or choose a finish in the [shopping demo](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-detail.html), add headphones to the cart and change the quantity. Demo payments stay local.
+Open [Store overview](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index.html) and switch from monthly sales to quarterly orders. The CSV follows both choices. Compare [Analytics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-1.html), then move a task on the [Project dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-3.html) and check it on the [board](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html).
+
+Explore the [inbox](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/mailbox.html), [file manager](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/file-manager.html) and [article library](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/blog.html). These are browser demos. See the [walkthrough](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/index.html#classic) and [data and test notes](WORKSPACES.md#classic-dashboards).
 
 The [component guide](WORKSPACES.md#shared-controls-and-classic-commerce) covers shared sizes, responsive behavior and browser checks.
 
@@ -20,7 +22,7 @@ Choose from Light, Dark and System across all 84 pages. Dark is the default. Cho
 
 ## Connected workspaces
 
-[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.15](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
+[Open Workspace home](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/workspace-home.html) · [Download alpha.16](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) · [Setup guide](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/documentation/)
 
 This prerelease includes 31 workspace routes and the classic examples. Review a [customer account](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/customer-profile.html?id=CUS-207), assign a support ticket, schedule a follow-up or compare periods in [Reports](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/reports.html). The dashboard uses fictional records and saves demo changes in your browser.
 
@@ -34,7 +36,7 @@ No build step is required. [Explore the workspaces and run the tests](WORKSPACES
 
 ![Nalika — Workspace home with connected dashboards and action counts](screenshots/nalika-dark-bootstrap-admin-panel.png)
 
-![Nalika — Project workspace with team progress and upcoming tasks](screenshots/nalika-dark-dashboard-template.png)
+![Nalika — Project dashboard with task status and sprint history](screenshots/nalika-dark-dashboard-template.png)
 
 [Stable 5.3.9 demo](https://colorlib.com/polygon/nalika/) · [Stable ZIP](https://downloads.colorlib.com/theme/nalika.zip) · [Product page](https://nalika.colorlib.com/)
 
@@ -140,7 +142,7 @@ Level up your next project with a premium dashboard. The templates below from [D
 - **ApexCharts**: Modern, interactive charts for dashboards
 - **Chart.js 4.5**: Additional chart types (bar, line, area, rounded, sparkline, mixed)
 - **FullCalendar 6**: Full-featured event calendar
-- **Widgets**: Counters with IntersectionObserver scroll detection
+- **Widgets**: Responsive metric cards and chart examples
 
 ### UI Components
 
@@ -148,13 +150,11 @@ Level up your next project with a premium dashboard. The templates below from [D
 - **SweetAlert2**: Beautiful notification dialogs
 - **AOS**: Scroll-triggered animations
 - **SimpleBar**: Custom scrollbars for sidebar and dropdowns
-- **Swiper 12**: Touch-enabled carousel slider
 
 ### Forms & Input
 
 - **Tom Select**: Searchable, taggable select dropdowns
 - **Quill 2.0**: Modern WYSIWYG rich text editor (zero dependencies)
-- **Flatpickr**: Lightweight date/time picker
 - **noUiSlider**: Accessible range sliders
 - **Pickr**: Color picker
 - **Dropzone**: Drag-and-drop file uploads
@@ -184,7 +184,7 @@ These links open the live demo. See the [workspace guide](WORKSPACES.md) for con
 
 | Category | Pages |
 | --- | --- |
-| **Dashboards** | [Main Dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index.html), [Analytics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-1.html), [Projects](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html), [Statistics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/analytics.html), [Widgets](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/widgets.html) |
+| **Dashboards** | [Store overview](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index.html), [Analytics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-1.html), [Projects](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-2.html), [Project dashboard](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/index-3.html), [Statistics](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/analytics.html), [Widgets](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/widgets.html) |
 | **E-commerce** | [Product List](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-list.html), [Product Edit](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-edit.html), [Product Detail](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-detail.html), [Product Cart](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-cart.html), [Product Payment](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/product-payment.html) |
 | **Charts** | [Bar](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/bar-charts.html), [Line](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/line-charts.html), [Area](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/area-charts.html), [Rounded](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/rounded-chart.html), [Sparkline](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/sparkline.html), [Mixed (C3)](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/c3.html) |
 | **Forms** | [Basic Elements](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/basic-form-element.html), [Advanced Elements](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/advance-form-element.html), [Password Meter](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/password-meter.html), [Multi Upload](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/multi-upload.html), [Text Editor](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/tinymc.html), [Dual List Box](https://preview.colorlib.com/theme/nalika-bootstrap-6-alpha-2/nalika/dual-list-box.html) |
@@ -205,20 +205,18 @@ Bootstrap is bundled in the repository. Libraries for optional widgets load from
 | Bootstrap Icons | 1.13.1 | Icon system |
 | AOS | 2.3.4 | Scroll animations |
 | SimpleBar | 6.2.7 | Custom scrollbars |
-| Swiper | 12.0.0 | Carousel |
 | ApexCharts | 5.3.6 | Dashboard charts |
 | Chart.js | 4.5.0 | Additional charts |
 | FullCalendar | 6.1.20 | Calendar |
 | Tom Select | 2.4.6 | Searchable dropdowns |
 | Quill | 2.0.3 | WYSIWYG editor |
-| Flatpickr | latest | Date/time picker |
 | Dropzone | 5.9.3 | File uploads |
 | Simple-DataTables | 10.1.0 | Data tables |
 | CodeMirror | 5.65.18 | Code editor |
 | Cropper.js | 2.1.0 | Image cropping |
 | noUiSlider | 15.8.1 | Range sliders |
 | Pickr | 1.9.1 | Color picker |
-| SortableJS | 1.15.6 | Dual list box |
+| SortableJS | 1.15.6 | Dual list box and project tasks |
 | SweetAlert2 | 11.x | Notifications |
 
 ## Project Structure

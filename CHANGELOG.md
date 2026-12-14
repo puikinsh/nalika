@@ -2,6 +2,17 @@
 
 All notable changes to the Nalika admin dashboard template.
 
+## [4.0.0-alpha.16] - 2026-12-14
+
+### Classic dashboards and examples
+
+- Rebuilt Store overview, Analytics, Project dashboard, Statistics and Widgets with consistent spacing, chart labels, controls and responsive layouts in both themes.
+- Added matching monthly and quarterly exports for Sales and Orders, table fallbacks for unavailable charts, linked recent orders and product rankings from the session catalog.
+- Connected project progress and task moves to the existing board and calendar. Use a drag handle or the status menu. The sprint history remains sample data.
+- Refreshed the inbox, message view, composer, file manager, article index and article reader. Mail flags last for the tab session. Message previews, file selections and comments stay local.
+- Repaired example links on Buttons, Tabs and the editor page. Added Chromium and WebKit checks for the classic pages with `npm run test:classic`.
+- Updated the setup guide, linked all 84 routes and refreshed the store, project and workspace screenshots.
+
 ## [4.0.0-alpha.15] - 2026-12-14
 
 - Align inputs, dropdowns, action buttons and field groups in both themes. Respect textarea rows, draw clear field boundaries and improve focus and close controls.

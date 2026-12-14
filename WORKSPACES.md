@@ -1,10 +1,10 @@
-# Nalika 4.0.0-alpha.15 workspaces
+# Nalika 4.0.0-alpha.16 workspaces
 
-Alpha.15 brings consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
+Alpha.16 connects the refreshed dashboards to the task board, orders and sample catalog. Alpha.15 brought consistent controls and responsive layouts to the light and dark themes introduced in alpha.14. Both releases build on the alpha.13 workspace rebuild. That rebuild reconstructed the missing workspaces using surviving dashboard screenshots, navigation references and described workflows. It started at the published `v4.0.0-alpha.1.1` maintenance release. It does not contain the historical alpha.13 commit, its original sample data or any user's saved browser state. Individual records, layout details and route names may differ from that build.
 
 ## Run locally
 
-Extract the [alpha.15 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.15). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
+Extract the [alpha.16 ZIP](https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip) or clone the [tagged source](https://github.com/puikinsh/nalika/tree/v4.0.0-alpha.16). In its root run `python3 tools/preview.py`. Open [Workspace home](http://127.0.0.1:54110/nalika/workspace-home.html). The preview serves public files on loopback. Another static server can serve the project root if it maps `.mjs` to a JavaScript MIME type. Use localhost or HTTPS for the clipboard and random UUID APIs.
 
 ## Shared controls and classic commerce
 
@@ -88,4 +88,4 @@ The PDF viewer includes an accessible HTML preview and a one-page download. Run 
 
 ## Recovery
 
-The release source is tagged `v4.0.0-alpha.15` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.15 https://github.com/puikinsh/nalika.git`.
+The release source is tagged `v4.0.0-alpha.16` on `bootstrap-6-alpha-2`. The pre-publication workspace snapshot is tagged `archive/alpha-13-rebuild-2026-12-13`. The earlier Bootstrap 6 maintenance release remains at `v4.0.0-alpha.1.1`. The Bootstrap 5 release is tagged `v3.0.1` on `master`. Restore the workspace release with `git clone --branch v4.0.0-alpha.16 https://github.com/puikinsh/nalika.git`.

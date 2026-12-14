@@ -1,4 +1,4 @@
-import { money, products, readCart, saveCart, totals } from './demo-cart.mjs?v=4.0.0-alpha.15';
+import { money, products, readCart, saveCart, totals } from './demo-cart.mjs?v=4.0.0-alpha.16';
 
 const form = document.querySelector('#product-options');
 const message = document.querySelector('#added-message');

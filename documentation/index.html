@@ -677,7 +677,7 @@
             }
         }
     </style>
-<meta content="Nalika 4.0.0-alpha.15" name="generator"/></head>
+<meta content="Nalika 4.0.0-alpha.16" name="generator"/></head>
 <body>
 <!-- Mobile Menu Toggle -->
 <button aria-label="Toggle navigation" class="mobile-toggle" id="mobileToggle">
@@ -691,7 +691,7 @@
 <div class="brand-icon">N</div>
 <div>
 <span class="brand-text">Nalika</span>
-<span class="brand-version">Documentation v4.0.0-alpha.15</span>
+<span class="brand-version">Documentation v4.0.0-alpha.16</span>
 </div>
 </a>
 </div>
@@ -700,6 +700,9 @@
 <a class="nav-link active" data-section="welcome" href="#welcome">
 <i aria-hidden="true" class="bi bi-house-door"></i> Welcome
                 </a>
+</div>
+<div class="nav-item">
+<a class="nav-link" data-section="classic" href="#classic"><i aria-hidden="true" class="bi bi-speedometer2"></i> Classic dashboards</a>
 </div>
 <div class="nav-item">
 <a class="nav-link" data-section="pages" href="#pages">
@@ -754,7 +757,7 @@
 <!-- ============================================================ -->
 <section class="doc-section active" id="welcome">
 <h1>Nalika Admin Template</h1>
-<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.15 supports Light, Dark and System across all 84 pages.</p>
+<p class="lead">Nalika for Bootstrap 6 Alpha 2 includes connected workspaces and classic dashboard examples. Nalika 4.0.0-alpha.16 supports Light, Dark and System across all 84 pages.</p>
 <p>Try <a href="../nalika/analytics.html">Statistics</a>, <a href="../nalika/widgets.html">Widgets</a> and <a href="../nalika/basic-form-element.html">Basic Elements</a> in both themes. Shared control and panel sizes come from <code>shell.css</code>. Load <code>components.css</code> after <code>theme.css</code> to apply the shared styles.</p>
 <p>Search and edit the <a href="../nalika/product-list.html">sample catalog</a>. In the separate <a href="../nalika/product-detail.html">shopping demo</a>, choose a finish, add headphones and change the quantity in the cart. Changes stay in this tab. The demo never sends an order or payment.</p>
 <p><a href="../nalika/workspace-home.html">Open Workspace home</a> or try the <a href="../nalika/customer-profile.html?id=CUS-207">Slate Logistics profile</a>. Demo changes stay in this browser. Use fictional information only.</p>
@@ -810,7 +813,7 @@
 </div>
 <h2>Getting Started</h2>
 <ol>
-<li>Extract the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">alpha.15 ZIP</a> or check out <code>v4.0.0-alpha.15</code> from GitHub.</li>
+<li>Extract the <a href="https://preview.colorlib.com/downloads/free/nalika-bootstrap-6-alpha-2.zip">alpha.16 ZIP</a> or check out <code>v4.0.0-alpha.16</code> from GitHub.</li>
 <li>In the source folder run <code>python3 tools/preview.py</code>.</li>
 <li>Open <a href="../nalika/workspace-home.html">Workspace home</a> at <code>http://127.0.0.1:54110/nalika/workspace-home.html</code>.</li>
 </ol>
@@ -866,6 +869,26 @@
 <!-- ============================================================ -->
 <!-- PAGE CATALOG -->
 <!-- ============================================================ -->
+<section class="doc-section" id="classic">
+<h1>Classic dashboards</h1>
+<p class="lead">Try the refreshed dashboards with the included sample records. Start the local server with <code>python3 tools/preview.py</code> from the extracted folder.</p>
+<h2>Check the store numbers</h2>
+<ol>
+<li>Open <a href="../nalika/index.html">Store overview</a>. Switch Sales to Orders and Monthly to Quarterly. Export CSV to download the series on screen. When the chart library is unavailable, the values appear in tables.</li>
+<li>Open a recent order to inspect the connected workspace. Edit the <a href="../nalika/product-list.html">product catalog</a> and return in the same tab to check the gross sales ranking. The annual chart uses a separate sample year.</li>
+<li>Compare audience trends and traffic sources on <a href="../nalika/index-1.html">Analytics</a>. The <a href="../nalika/analytics.html">Statistics</a> and <a href="../nalika/widgets.html">Widgets</a> examples use independent sample data.</li>
+</ol>
+<h2>Move a task</h2>
+<p>On the <a href="../nalika/index-3.html">Project dashboard</a>, use the status menu or drag a task by its handle. Check the same task on the <a href="../nalika/index-2.html">project board</a> and the <a href="../nalika/calendar.html">project calendar</a>. The two sprint charts illustrate past work and stay fixed when a task moves.</p>
+<h2>Explore the browser demos</h2>
+<ul>
+<li>Search the <a href="../nalika/mailbox.html">inbox</a>, open a <a href="../nalika/mailbox-view.html">message</a> and star it. Read, starred and trash flags use session storage. The <a href="../nalika/mailbox-compose.html">composer</a> previews drafts locally. No email is sent.</li>
+<li>Download a sample in <a href="../nalika/file-manager.html">File manager</a> or choose a local file. The temporary link lasts for this page only. Nothing is uploaded or deleted from your device.</li>
+<li>Open the <a href="../nalika/blog.html">article library</a> and try a comment in the <a href="../nalika/blog-details.html">reader</a>. Comments disappear when you leave the page.</li>
+</ul>
+<h2>Check your changes</h2>
+<p>From the source folder run <code>npm ci</code> and <code>npx playwright install chromium webkit</code>. With the preview running at its default port, run <code>npm run test:classic</code> in another terminal. The suite checks exports, task changes, responsive layouts, file downloads, inbox actions, articles and chart fallbacks.</p>
+</section>
 <section class="doc-section" id="pages">
 <h1>Page Catalog</h1>
 <p class="lead">81 pages are listed in navigation. Three alternate URLs bring the total to 84 HTML routes. Authentication and error pages use a minimal layout.</p>
@@ -907,16 +930,16 @@
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-speedometer2"></i> Dashboards <span class="badge">3</span></h3>
 <div class="page-grid">
-<a href="../nalika/index.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Dashboard V.1</a>
-<a href="../nalika/index-1.html"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i> Dashboard V.2</a>
-<a href="../nalika/index-2.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> Project workspace</a>
+<a href="../nalika/index.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Store overview</a>
+<a href="../nalika/index-1.html"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i> Analytics overview</a>
+<a href="../nalika/index-3.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> Project dashboard</a>
 </div>
-<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Feature ApexCharts, Swiper carousel, counter animations, and sparkline mini-charts.</p>
+<p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">Compare sales and traffic, export chart data or update project tasks.</p>
 </div>
 <div class="page-category">
 <h3><i aria-hidden="true" class="bi bi-bar-chart"></i> Charts <span class="badge">7</span></h3>
 <div class="page-grid">
-<a href="../nalika/analytics.html"><i aria-hidden="true" class="bi bi-pie-chart"></i> Analytics</a>
+<a href="../nalika/analytics.html"><i aria-hidden="true" class="bi bi-pie-chart"></i> Statistics</a>
 <a href="../nalika/area-charts.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Area Charts</a>
 <a href="../nalika/bar-charts.html"><i aria-hidden="true" class="bi bi-bar-chart-fill"></i> Bar Charts</a>
 <a href="../nalika/line-charts.html"><i aria-hidden="true" class="bi bi-graph-up-arrow"></i> Line Charts</a>
@@ -1014,6 +1037,18 @@
 </div>
 <p style="margin-top:0.5rem;font-size:0.8125rem;color:var(--text-muted)">These pages use a minimal full-screen layout without the sidebar.</p>
 </div>
+<div class="page-category">
+<h3><i aria-hidden="true" class="bi bi-files"></i> Additional examples and alternate routes <span class="badge">7</span></h3>
+<div class="page-grid">
+<a href="../nalika/data-maps.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Regional sales</a>
+<a href="../nalika/peity.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Sparkline example</a>
+<a href="../nalika/x-editable.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Editable record</a>
+<a href="../nalika/projects.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Project workspace alternate</a>
+<a href="../nalika/tree-view.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> File tree</a>
+<a href="../nalika/preloader.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Loading state</a>
+<a href="../nalika/google-map.html"><i aria-hidden="true" class="bi bi-file-earmark"></i> Map locations</a>
+</div>
+</div>
 </section>
 <!-- ============================================================ -->
 <!-- FILE STRUCTURE -->
@@ -1041,7 +1076,7 @@
 <li class="folder collapsed">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> js/</span>
 <ul>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-js fg-success"></i> main.js <span class="count">— central vanilla JS init (~746 lines, modular)</span></li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-js fg-success"></i> main.js <span class="count">— common controls and page initialization</span></li>
 </ul>
 </li>
 <li class="folder collapsed">
@@ -1060,7 +1095,7 @@
 <li class="folder collapsed">
 <span><i aria-hidden="true" class="tree-icon bi bi-folder-fill fg-warning"></i> pdf/ <span class="count">— sample PDF for viewer page</span></span>
 <ul>
-<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-pdf fg-danger"></i> sample.pdf</li>
+<li class="file"><i aria-hidden="true" class="tree-icon bi bi-filetype-pdf fg-danger"></i> store-performance.pdf</li>
 </ul>
 </li>
 </ul>
@@ -1077,7 +1112,7 @@
 </tr>
 <tr>
 <td style="font-weight:600;color:var(--heading-color)"><code>js/main.js</code></td>
-<td>Central init script (~746 lines) — sidebar, sticky header, scroll-to-top, counters, AOS, Swiper, FullCalendar, ApexCharts, analytics dashboard, project dashboard</td>
+<td>Shared controls and page initialization. See JavaScript modules for dashboard and workspace entry points.</td>
 </tr>
 <tr>
 <td style="font-weight:600;color:var(--heading-color)"><code>css/responsive.css</code></td>
@@ -1093,13 +1128,13 @@
 </tr>
 <tr>
 <td style="font-weight:600;color:var(--heading-color)"><code>index.html</code></td>
-<td>Primary dashboard — ApexCharts area/line/bar charts, Swiper product carousel, sparkline widgets</td>
+<td>Store overview with chart filters, CSV exports, recent orders and top products</td>
 </tr>
 </tbody>
 </table>
 </div>
 <h2>CDN and local assets</h2>
-<p>The <code>vendor</code> folder includes Bootstrap 6 Alpha 2 and Bootstrap Icons. The theme menu, workspace modules and data are local. Classic examples load additional libraries such as ApexCharts, Swiper and FullCalendar from a CDN.</p>
+<p>The <code>vendor</code> folder includes Bootstrap 6 Alpha 2 and Bootstrap Icons. The theme menu, workspace modules and data are local. Classic examples load additional libraries such as ApexCharts and FullCalendar from a CDN.</p>
 </section>
 <!-- ============================================================ -->
 <!-- HTML STRUCTURE -->
@@ -1173,127 +1208,17 @@
 <!-- JAVASCRIPT ARCHITECTURE -->
 <!-- ============================================================ -->
 <section class="doc-section" id="javascript">
-<h1>JavaScript Architecture</h1>
-<p class="lead">All JavaScript is vanilla JS — no jQuery required. The central <code>js/main.js</code> file (~746 lines) uses a modular one-function-per-feature pattern.</p>
-<h2>Design Principles</h2>
-<ul>
-<li><strong>One function per feature</strong> — <code>initTooltips()</code>, <code>initCalendar()</code>, <code>initDashboardCharts()</code>, etc.</li>
-<li><strong>Guard clauses</strong> — every function starts with <code>if (!el) return</code> to gracefully skip on pages where the element doesn't exist</li>
-<li><strong>No global state</strong> — library instances are scoped within their init function</li>
-<li><strong>Modern APIs</strong> — <code>IntersectionObserver</code>, <code>requestAnimationFrame</code>, <code>classList</code>, <code>querySelectorAll</code></li>
-<li><strong>AOS initialized outside DOMContentLoaded</strong> — since scripts are at the body bottom, AOS must run immediately</li>
-</ul>
-<h2>Function Reference</h2>
-<div class="info-card" style="padding:0.75rem 1.25rem">
-<ul class="func-list">
-<li>
-<span class="func-name">initTooltips()</span>
-<span class="func-desc">Initializes Bootstrap 6 tooltips via JS API</span>
-</li>
-<li>
-<span class="func-name">initPopovers()</span>
-<span class="func-desc">Initializes Bootstrap 6 popovers via JS API</span>
-</li>
-<li>
-<span class="func-name">initScrollToTop()</span>
-<span class="func-desc">Scroll-to-top button with fade animation</span>
-</li>
-<li>
-<span class="func-name">initCounters()</span>
-<span class="func-desc">Animated number counters using IntersectionObserver + requestAnimationFrame</span>
-</li>
-<li>
-<span class="func-name">initScrollbars()</span>
-<span class="func-desc">Custom scrollbar via SimpleBar 6 for sidebar and notification panels</span>
-</li>
-<li>
-<span class="func-name">initAOS()</span>
-<span class="func-desc">Scroll-reveal animations via AOS 2.3 (fade, slide, zoom)</span>
-</li>
-<li>
-<span class="func-name">initProductCarousel()</span>
-<span class="func-desc">Product slider using Swiper 12 with responsive breakpoints</span>
-</li>
-<li>
-<span class="func-name">initPriceSlider()</span>
-<span class="func-desc">Price range slider using noUiSlider 15</span>
-</li>
-<li>
-<span class="func-name">initCalendar()</span>
-<span class="func-desc">FullCalendar 6 with month/week/day views (used on dashboard widgets)</span>
-</li>
-<li>
-<span class="func-name">initDashboardCharts()</span>
-<span class="func-desc">ApexCharts area, line, bar, and sparkline charts for Dashboard V.1</span>
-</li>
-<li>
-<span class="func-name">initAnalyticsDashboard()</span>
-<span class="func-desc">Analytics page charts: audience area, traffic donut, server health radial, response time, error rate bar, activity heatmap</span>
-</li>
-<li>
-<span class="func-name">initProjectDashboard()</span>
-<span class="func-desc">Project dashboard: radial summary cards, task status stacked bar, sprint burndown line chart</span>
-</li>
-<li>
-<span class="func-name">initProjectCalendar()</span>
-<span class="func-desc">Mini list-week calendar for project dashboard using FullCalendar 6</span>
-</li>
-<li>
-<span class="func-name">initProjectKanban()</span>
-<span class="func-desc">Mini kanban board for project dashboard using SortableJS</span>
-</li>
-</ul>
-</div>
-<h2>Initialization Order</h2>
-<pre><code class="language-javascript">// AOS must be initialized outside DOMContentLoaded
-// when scripts are loaded at body bottom
-initAOS();
-
-document.addEventListener('DOMContentLoaded', function () {
-    initTooltips();
-    initPopovers();
-    initSidebar();
-    initSidebarNav();
-    initStickyHeader();
-    initScrollToTop();
-    initCounters();
-    initScrollbars();
-    initProductCarousel();
-    initPriceSlider();
-    initCalendar();
-    initDashboardCharts();
-    initAnalyticsDashboard();
-    initProjectDashboard();
-    initProjectCalendar();
-    initProjectKanban();
-});</code></pre>
-<h2>Page-Specific Scripts</h2>
-<p>Some pages include additional inline JavaScript for page-specific functionality:</p>
-<ul>
-<li><strong>events.html</strong> — enhanced FullCalendar with event modals, category filtering, event creation/deletion (~240 lines)</li>
-
-<li><strong>advance-form-element.html</strong> — Tom Select, noUiSlider, Pickr initialization</li>
-<li><strong>data-table.html</strong> — Simple-DataTables initialization</li>
-<li><strong>code-editor.html</strong> — CodeMirror initialization</li>
-<li><strong>tinymc.html</strong> — Quill editor initialization</li>
-</ul>
-<p>These scripts appear in <code>&lt;script&gt;</code> tags after <code>js/main.js</code> at the bottom of each page.</p>
-<h2>Script Loading Order</h2>
-<p>Scripts are loaded at the bottom of every page in this order:</p>
-<pre><code class="language-html">&lt;!-- 1. Bootstrap 6 Alpha 2 Bundle (includes Floating UI) --&gt;
-&lt;script type="module" src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js?v=3.0.0"&gt;&lt;/script&gt;
-
-&lt;!-- 2. Core libraries --&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"&gt;&lt;/script&gt;
-
-&lt;!-- 3. Page-specific libraries (only when needed) --&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"&gt;&lt;/script&gt;
-
-&lt;!-- 4. Main init script (always last) --&gt;
-&lt;script type="module" src="js/main.js"&gt;&lt;/script&gt;
-
-&lt;!-- 5. Page-specific inline scripts (optional) --&gt;</code></pre>
+<h1>JavaScript modules</h1>
+<p class="lead">Use an HTTP server for ES modules. The paths below are relative to <code>nalika/</code>.</p>
+<h2>Shared shell and theme</h2>
+<p>Keep <code>js/theme.js</code> in the head so the selected color mode applies before the page paints. <code>js/shell.js</code> handles shared navigation and search. <code>js/main.js</code> initializes common controls. Use <code>python3 tools/sync-shell.py --check</code> from the repository root to check the shared shell.</p>
+<h2>Dashboards and examples</h2>
+<p>To change the store sample series, edit <code>js/dashboards.js</code>. Keep the chart, CSV and fallback table on the same input. <code>js/chart-theme.js</code> provides shared chart colors. Layout rules are in <code>dashboards.css</code>.</p>
+<p>The inbox, file manager and article pages use <code>js/examples.js</code> and <code>examples.css</code>. To connect a real service, replace the local preview actions with authenticated requests and validate data on your server.</p>
+<h2>Connected workspaces</h2>
+<p><code>js/workspace/app.mjs</code> selects a workspace from the page’s <code>data-workspace</code> attribute. Use the existing record links and task updates when extending the project dashboard. The store examples use <code>js/catalog.mjs</code> and <code>js/demo-cart.mjs</code> for catalog and cart state. Use sample information only.</p>
+<h2>Updating a deployment</h2>
+<p>Publish the matching HTML, styles, scripts and module imports together. Keep the release query strings in place. If a browser still shows an old layout, clear cached pages and assets, including light and dark preview URLs, then reload.</p>
 </section>
 <!-- ============================================================ -->
 <!-- LIBRARIES & DEPENDENCIES -->
@@ -1354,12 +1279,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr>
 <td class="plugin-name"><a href="https://fullcalendar.io/">FullCalendar</a></td>
 <td>6.1.20</td>
-<td>Calendar page (standalone with modals &amp; categories), project dashboard widget</td>
-</tr>
-<tr>
-<td class="plugin-name"><a href="https://swiperjs.com/">Swiper</a></td>
-<td>12</td>
-<td>Dashboard product carousel (3 pages)</td>
+<td>Events calendar with modals and categories</td>
 </tr>
 <tr>
 <td class="plugin-name"><a href="https://www.chartjs.org/">Chart.js</a></td>
@@ -1470,7 +1390,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <tr>
 <td class="plugin-name"><a href="https://sortablejs.github.io/Sortable/">SortableJS</a></td>
 <td>1.15.6</td>
-<td>Drag and drop for the dual list box</td>
+<td>Drag and drop for project tasks and the dual list box</td>
 </tr>
 <tr>
 <td class="plugin-name"><a href="https://sweetalert2.github.io/">SweetAlert2</a></td>
@@ -1580,7 +1500,6 @@ chart.render();
 </ul>
 <h3>UI &amp; Layout</h3>
 <ul class="credit-list">
-<li><a href="https://swiperjs.com/">Swiper</a></li>
 <li><a href="https://michalsnik.github.io/aos/">AOS (Animate On Scroll)</a></li>
 <li><a href="https://github.com/Grsmto/simplebar">SimpleBar</a></li>
 <li><a href="https://sweetalert2.github.io/">SweetAlert2</a></li>
@@ -1643,7 +1562,7 @@ chart.render();
                 // Highlight code blocks in newly shown section
                 if (target) {
                     target.querySelectorAll('pre code:not(.hljs)').forEach(function (block) {
-                        hljs.highlightElement(block);
+                        if (window.hljs) hljs.highlightElement(block);
                     });
                 }
 
@@ -1658,7 +1577,9 @@ chart.render();
             navLinks.forEach(function (link) {
                 link.addEventListener('click', function (e) {
                     e.preventDefault();
-                    showSection(this.getAttribute('data-section'));
+                    var id = this.getAttribute('data-section');
+                    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+                    showSection(id);
                 });
             });
 
@@ -1684,10 +1605,13 @@ chart.render();
                 });
             });
 
-            // Initial highlight
-            document.querySelectorAll('.doc-section.active pre code').forEach(function (block) {
-                hljs.highlightElement(block);
-            });
+            function restoreSection() {
+                var id = location.hash.slice(1);
+                var known = Array.from(navLinks).some(function (link) { return link.dataset.section === id; });
+                showSection(known ? id : 'welcome');
+            }
+            window.addEventListener('hashchange', restoreSection);
+            restoreSection();
         })();
     </script>
 </body>
