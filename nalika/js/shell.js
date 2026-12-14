@@ -135,11 +135,3 @@ if (sidebar) {
 
   renderResults();
 }
-
-const mailToggle = document.querySelector('.nk-mail-toggle');
-if (mailToggle) {
-  mailToggle.hidden = false;
-  mailToggle.addEventListener('click', () => {
-    mailToggle.setAttribute('aria-expanded', String(mailToggle.getAttribute('aria-expanded') !== 'true'));
-  });
-}

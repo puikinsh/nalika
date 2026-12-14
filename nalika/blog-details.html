@@ -4,14 +4,11 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<title>Blog Details | Nalika - Admin Dashboard</title>
+<title>Building a dashboard with Bootstrap 6 · Nalika</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -21,12 +18,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -41,6 +32,8 @@
 <meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link href="dashboards.css" rel="stylesheet">
+<link href="examples.css" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -439,145 +432,34 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<!-- nk:breadcrumb -->
-<nav class="nk-breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
-  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-  <span aria-current="page">Blog Details</span>
-</nav>
-<!-- /nk:breadcrumb -->
-<main id="main-content" tabindex="-1">
-<div class="blog-details-area mg-tb-15">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="blog-details-inner">
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="latest-blog-single blog-single-full-view">
-<div class="blog-image">
-<img alt="" src="img/blog-details/1.svg"/>
-<div class="blog-date">
-<p><span class="blog-day">20</span> May</p>
-</div>
-</div>
-<div class="blog-details blog-sig-details">
-<div class="details-blog-dt blog-sig-details-dt d-flex flex-wrap gap-3 mb-3">
-<span><i aria-hidden="true" class="bi bi-person"></i> By A Mollik</span>
-<span><i aria-hidden="true" class="bi bi-heart-fill"></i> 20 Likes</span>
-<span><i aria-hidden="true" class="bi bi-chat"></i> 3 comments</span>
-</div>
-<h1>Building a Modern Dashboard with Bootstrap 6</h1>
-<p>A store manager opens the dashboard to answer a short list of questions. How many orders need attention? Is there enough stock? Which customers are still waiting for a reply?</p>
-<p>Start with the decisions that happen most often. Give each metric a clear time period. Add a link from the number to the matching records so the person reviewing the report can act on it.</p>
-<p>On smaller screens, keep a record’s name, status and next action together. Use the same height for fields and buttons. A short label should stay visible after someone starts typing.</p>
-<p>Open <a href="reports.html">Reports</a> and choose a date range. Follow an order count through to the underlying list, then compare the same view in both themes.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="comment-head">
-<h2 class="h3">Comments</h2>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="user-comment d-flex">
-<img alt="Jonathan Doe" src="img/contact/1.svg"/>
-<div class="comment-details">
-<h3 class="h4">Jonathan Doe <small class="fg-2">15 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
-<p>Keeping the filter when opening an order saves a lot of backtracking on a busy morning.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="user-comment admin-comment d-flex">
-<img alt="Jane Smith" src="img/contact/2.svg"/>
-<div class="comment-details">
-<h3 class="h4">Jane Smith <small class="fg-2">16 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
-<p>The date comparison makes it much easier to tell whether a spike is unusual.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="user-comment user-coment2 d-flex">
-<img alt="Alex Morgan" src="img/contact/3.svg"/>
-<div class="comment-details">
-<h3 class="h4">Alex Morgan <small class="fg-2">18 July 2026</small> <a class="comment-replay" href="#comment-body">Reply</a></h3>
-<p>I tried the smaller layout on a phone. Seeing the status beside each order is particularly useful.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="lead-head">
-<h2 class="h3">Leave A Comment</h2>
-</div>
-</div>
-</div>
-<div class="row">
-<div class="lg:col-12 md:col-12 sm:col-12 col-12">
-<div class="coment-area">
-<form data-demo-form method="post" autocomplete="off">
-<div class="row g-3">
-<div class="sm:col-6">
-<label class="form-label" for="comment-name">Name</label>
-<input id="comment-name" class="form-control" placeholder="Name *" required="" type="text"/>
-</div>
-<div class="sm:col-6">
-<label class="form-label" for="comment-email">Email</label>
-<input id="comment-email" class="form-control" placeholder="Email *" required="" type="email"/>
-</div>
-<div class="col-12">
-<label class="form-label" for="comment-body">Comment</label>
-<textarea id="comment-body" class="form-control" placeholder="Your message..." required="" rows="6"></textarea>
-</div>
-<div class="col-12">
-<button class="btn btn-nk-submit" type="submit" disabled>Send comment</button>
-<p role="status" data-result="Demo complete. Your comment was not posted."></p>
-</div>
-</div>
-</form>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<main id="main-content" class="nk-board" tabindex="-1">
+<header class="nk-dashboard-heading">
+  <div><h1>Building a dashboard with Bootstrap 6</h1><p></p></div>
+  <div class="nk-dashboard-actions"><a class="nk-action" href="blog.html"><i aria-hidden="true" class="bi bi-arrow-left"></i> All articles</a></div>
+</header>
+<article class="dash-panel ex-reading" id="article">
+  <div id="article-body"></div>
+  <section id="article-comments">
+    <h2>Discussion</h2>
+    <ul class="dash-list"></ul>
+    <form id="comment-form" autocomplete="off">
+      <label for="comment-name">Display name</label>
+      <input id="comment-name" class="form-control" required maxlength="50">
+      <label for="comment-body">Comment</label>
+      <textarea id="comment-body" class="form-control" rows="4" required maxlength="1200"></textarea>
+      <div class="ex-tools">
+        <button class="nk-action nk-action-primary" type="submit" disabled>Add comment</button>
+        <span>Only visible on this page until you leave.</span>
+      </div>
+      <p class="ex-status" role="status" id="example-status"></p>
+    </form>
+  </section>
+</article>
+<footer class="dash-footer"><span>Nalika · <a href="https://colorlib.com/wp/templates/">Colorlib</a></span><a href="workspace-settings.html">Demo settings</a></footer>
 </main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- main JS
-		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
 <script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/demo-form.js" defer></script></body>
+<script type="module" src="js/examples.js"></script>
+</body>
 </html>

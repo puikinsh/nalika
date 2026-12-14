@@ -237,7 +237,11 @@ nalika/
   css/main.css        Base/utility styles
   css/responsive.css  Breakpoints (768px, 992px, 1169px)
   css/nalika-icon.css Custom icon font definitions
-  js/main.js          Central vanilla JS (~440 lines, modular)
+  js/main.js          Shared classic page controls and statistics charts
+  dashboards.css      Classic dashboard panels, metrics and responsive tables
+  js/dashboards.js    Store, analytics and project dashboards
+  examples.css        Inbox, file manager and blog layouts
+  js/examples.js      Local demo interactions for mail, files and articles
   fonts/              Original template font assets
   img/                SVG placeholders organized by feature
   pdf/                Sample PDF for viewer page
@@ -250,12 +254,12 @@ vendor/bootstrap-icons/  Local stylesheet and icon font
 
 ## Architecture
 
-- **No jQuery** — all interactivity is vanilla JS in `js/main.js`
+- **No jQuery** — native JavaScript modules handle interaction.
 - **Bundled Bootstrap** — the HTML loads CSS and JavaScript from `vendor/bootstrap/6.0.0-alpha.2/`.
-- **Dark theme** — background `#152036` (main), `#1b2a47` (sidebar/surface), with CSS custom properties (`--nk-bg-body`, `--nk-bg-surface`, `--nk-text-primary`, etc.)
+- **Dark theme** — `shell.css` sets the page, rail and panel colors with `--nk-page`, `--nk-rail` and `--nk-surface`.
 - **Shared sidebar and toolbar** — edit `tools/navigation.json` or the shell partials, then run `python3 tools/sync-shell.py`. Run it with `--check` to verify the checked-in HTML.
 - **Bootstrap 6 components** — menus use Menu, overlays use native Dialog and Drawer, and accordions use `details`.
-- **Modular JS init** — each feature has its own init function with guard clauses: `initSidebar()`, `initMobileMenu()`, `initStickyHeader()`, `initCounters()`, etc.
+- **Page modules** — see the [classic dashboard guide](WORKSPACES.md#classic-dashboards) for data sources, exports and browser tests.
 - **Common page structure** — static sidebar, toolbar, and main content with shared behavior in `nalika/js/shell.js`.
 
 ## Browser Support

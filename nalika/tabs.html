@@ -534,20 +534,19 @@
 </ul>
 </div>
 <div class="tab-pane fade" id="pillReports">
-<p>Available reports for download. Generated reports are cached for 24 hours.</p>
+<p>Open a report or review recent workspace changes.</p>
 <div class="list-group list-group-flush mt-3">
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">Monthly Summary <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">User Activity Log <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
-<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="#" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">Revenue Report <i aria-hidden="true" class="bi bi-download fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="index.html" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">Monthly summary <i aria-hidden="true" class="bi bi-arrow-up-right fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="activity-center.html" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">Activity log <i aria-hidden="true" class="bi bi-arrow-up-right fg-info"></i></a>
+<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="reports.html?report=revenue" style="background:transparent; border-color:var(--nk-light-line,#1e3154); color:inherit;">Revenue report <i aria-hidden="true" class="bi bi-arrow-up-right fg-info"></i></a>
 </div>
 </div>
 <div class="tab-pane fade" id="pillExport">
-<p>Choose your preferred export format:</p>
-<div class="d-flex gap-2 mt-3">
-<button class="btn btn-outline theme-info btn-sm"><i aria-hidden="true" class="bi bi-filetype-csv me-1"></i>CSV</button>
-<button class="btn btn-outline theme-success btn-sm"><i aria-hidden="true" class="bi bi-filetype-xlsx me-1"></i>Excel</button>
-<button class="btn btn-outline theme-danger btn-sm"><i aria-hidden="true" class="bi bi-filetype-pdf me-1"></i>PDF</button>
-<button class="btn btn-outline theme-warning btn-sm"><i aria-hidden="true" class="bi bi-filetype-json me-1"></i>JSON</button>
+<p>Download a sample sales breakdown or open Store overview to choose another period.</p>
+<div class="d-flex flex-wrap gap-2 mt-3">
+<a class="nk-action" href="sales.csv" download><i aria-hidden="true" class="bi bi-filetype-csv"></i>CSV for Excel</a>
+<a class="nk-action" href="pdf/store-performance.pdf" download><i aria-hidden="true" class="bi bi-filetype-pdf"></i>PDF</a>
+<a class="nk-action" href="sales.json" download><i aria-hidden="true" class="bi bi-filetype-json"></i>JSON</a>
 </div>
 </div>
 </div>

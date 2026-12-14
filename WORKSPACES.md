@@ -16,6 +16,14 @@ When adding a form, connect each label to the active field and check the rendere
 - [Product detail](http://127.0.0.1:54110/nalika/product-detail.html) and [Cart](http://127.0.0.1:54110/nalika/product-cart.html) use a separate fixed price list. The session key `nalika.demo-cart.v1` contains only item IDs and quantities. A new session starts with nine sample units totaling $140. Add a finish, edit an amount, remove and undo. Empty the cart to restore the seed items.
 - Use only fictional information. The classic demos do not process payments or create orders. Closing the tab ends the session. These examples are independent of the connected workspace records.
 
+## Classic dashboards
+
+- [Store overview](http://127.0.0.1:54110/nalika/index.html) uses a sample year for its totals, trend lines, sales and order charts. Choose Sales or Orders, then Monthly or Quarterly. Export CSV uses the active selection. With the chart CDN blocked the same values appear in a table. Recent orders link to the connected workspace. Top products ranks the session catalog by gross sales.
+- [Analytics](http://127.0.0.1:54110/nalika/index-1.html) shows an example of December traffic, yearly audience trends and monitoring. [Statistics](http://127.0.0.1:54110/nalika/analytics.html) and [Widgets](http://127.0.0.1:54110/nalika/widgets.html) demonstrate individual dashboard components with separate sample values.
+- [Project dashboard](http://127.0.0.1:54110/nalika/index-3.html) uses the task board and project calendar records. Drag a task by its handle or use its status menu. The two sprint charts are historical illustrations.
+- [Inbox](http://127.0.0.1:54110/nalika/mailbox.html) stores only read, starred and trash flags in session storage. Composed messages, local attachments and blog comments stay on the page. [File manager](http://127.0.0.1:54110/nalika/file-manager.html) adds temporary browser links to local files. Moving a row to Trash never removes a file from your device.
+- Run `npm run test:classic` with the local preview running. The tests cover the dashboard totals, exports, task moves, responsive layouts, file downloads, inbox, articles and blocked-CDN fallbacks in Chromium and WebKit.
+
 ## Try a workflow
 
 | Start | What to try |

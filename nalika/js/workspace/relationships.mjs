@@ -380,6 +380,7 @@ export function projects() {
       'Project workspace',
       'Track delivery across three projects, see what is due, and follow work through review.',
       tools(
+        go('index-3.html', 'Dashboard', 'speedometer2'),
         go('calendar.html', 'Project calendar', 'calendar3'),
         go('kanban-board.html', 'Open task board', 'kanban', true),
       ),

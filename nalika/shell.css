@@ -130,7 +130,7 @@ body.nalika-refresh {
 }
 .nk-brand { gap: .55rem; color: var(--nk-text); font-size: 1.04rem; font-weight: 750; letter-spacing: -.02em; }
 .nk-brand:hover { color: var(--nk-text); }
-.nk-brand img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.nk-brand img { display: block; width: 28px; height: 34px; object-fit: none; }
 .nk-navigation { flex: 1; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 3px; }
 .nk-navigation details + details { margin-block-start: .16rem; }
 .nk-navigation summary, .nk-sidebar-footer {
@@ -158,7 +158,7 @@ body.nalika-refresh {
   line-height: 1.35;
 }
 .nk-navigation-links a:hover { color: var(--nk-text); background: var(--nk-raised); }
-.nk-navigation-links a[aria-current="page"] {
+.nk-navigation-links a:is([aria-current="page"],[aria-current="location"]) {
   color: var(--nk-accent);
   background: #ffca6213;
   box-shadow: inset 2px 0 var(--nk-accent);

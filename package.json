@@ -8,7 +8,8 @@
     "preview": "python3 tools/preview.py",
     "test:browser": "node tests/layout.cjs && node tests/regression.cjs && node tests/journeys.cjs && node tests/theme.cjs",
     "test:charts": "node tests/theme-charts.cjs",
-    "test:polish": "node tests/polish.cjs"
+    "test:polish": "node tests/polish.cjs",
+    "test:classic": "node tests/dashboards.cjs && node tests/classic-examples.cjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

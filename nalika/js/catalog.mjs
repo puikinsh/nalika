@@ -13,7 +13,7 @@ const seed = [
   id: String(i + 1), name, category, picture, price, sale: null, sold, gross: price * sold * 100, stock, status, copy: '',
 }));
 const byId = id => document.getElementById(id);
-function load() {
+export function readCatalog() {
   try {
     const data = JSON.parse(sessionStorage.getItem(key));
     if (Array.isArray(data) && data.every(item => item && [5, 6, 7].includes(item.picture)
@@ -33,7 +33,7 @@ function save(items) {
 }
 
 function list() {
-  let items = load();
+  let items = readCatalog();
   const search = byId('catalog-search');
   const body = byId('catalog-items');
   const notice = byId('catalog-message');
@@ -90,7 +90,7 @@ function list() {
   search.disabled = false;
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    items = load();
+    items = readCatalog();
     undo.hidden = true;
     notice.textContent = '';
     render();
@@ -99,7 +99,7 @@ function list() {
 }
 
 function editor() {
-  const items = load();
+  const items = readCatalog();
   const id = new URLSearchParams(location.search).get('id');
   const item = items.find(row => row.id === id);
   const form = byId('catalog-form');

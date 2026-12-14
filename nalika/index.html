@@ -4,15 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<title>Dashboard V.1 | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
+<title>Store overview · Nalika</title>
+<meta content="Annual performance and the latest store activity." name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -22,15 +19,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- Swiper 12 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" rel="stylesheet"/>
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -45,6 +33,7 @@
 <meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link href="dashboards.css" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -443,375 +432,57 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<main class="nk-dashboard" id="main-content" tabindex="-1"><section aria-labelledby="nk-dashboard-heading" class="nk-dashboard-heading">
-<div><h1 id="nk-dashboard-heading">Store overview</h1><p>Review orders, revenue and catalog performance.</p></div>
-<div class="nk-dashboard-actions"><a class="nk-action" href="analytics.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Sales report</a><a class="nk-action" href="product-list.html"><i aria-hidden="true" class="bi bi-bag"></i> Browse catalog</a><button class="nk-action nk-action-primary" id="nk-export-sales" type="button"><i aria-hidden="true" class="bi bi-download"></i> Download report</button></div>
+<main id="main-content" class="nk-board" tabindex="-1">
+<header class="nk-dashboard-heading">
+  <div><h1>Store overview</h1><p>Annual performance and the latest store activity.</p></div>
+  <div class="nk-dashboard-actions"><a class="nk-action" href="reports.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> View reports</a><button type="button" class="nk-action nk-action-primary" id="nk-export-sales"><i aria-hidden="true" class="bi bi-download"></i> Export CSV</button></div>
+</header>
+<section aria-label="Annual performance" id="store-totals" class="dash-tiles"></section>
+<div class="dash-grid">
+<section class="dash-panel dash-performance">
+  <div class="dash-row"><h2 id="performance-heading">Sales performance</h2><div class="dash-controls">
+    <select aria-label="Show metric" id="sales-measure"><option value="sales">Sales</option><option value="orders">Orders</option></select>
+    <select aria-label="Group by" id="nk-chart-period"><option value="month">Monthly</option><option value="quarter">Quarterly</option></select>
+  </div></div>
+  <div class="dash-chart-key" id="sales-key"></div>
+  <div class="dash-chart" id="curved-line-chart" role="img" aria-label="Monthly sales and net revenue"></div>
+  <p class="visually-hidden" id="nk-chart-status" role="status"></p>
 </section>
-<section aria-label="Store metrics" class="nk-metrics"><article class="nk-metric" data-color="teal">
-<div class="nk-metric-title"><h2>Orders</h2><i aria-hidden="true" class="bi bi-bag-check"></i></div>
-<p class="nk-metric-value">10,000</p>
-<p class="nk-metric-change"><span><i aria-hidden="true" class="bi bi-arrow-up"></i><span class="visually-hidden">up </span>30%</span> period change</p>
-</article><article class="nk-metric" data-color="red">
-<div class="nk-metric-title"><h2>Tax deduction</h2><i aria-hidden="true" class="bi bi-receipt-cutoff"></i></div>
-<p class="nk-metric-value">5,000</p>
-<p class="nk-metric-change"><span><i aria-hidden="true" class="bi bi-arrow-down"></i><span class="visually-hidden">down </span>15%</span> period change</p>
-</article><article class="nk-metric" data-color="blue">
-<div class="nk-metric-title"><h2>Revenue</h2><i aria-hidden="true" class="bi bi-cash-stack"></i></div>
-<p class="nk-metric-value">$70,000</p>
-<p class="nk-metric-change"><span><i aria-hidden="true" class="bi bi-arrow-up"></i><span class="visually-hidden">up </span>50%</span> period change</p>
-</article><article class="nk-metric" data-color="violet">
-<div class="nk-metric-title"><h2>Yearly sales</h2><i aria-hidden="true" class="bi bi-bar-chart-line"></i></div>
-<p class="nk-metric-value">$100,000</p>
-<p class="nk-metric-change"><span><i aria-hidden="true" class="bi bi-arrow-up"></i><span class="visually-hidden">up </span>80%</span> period change</p>
-</article></section>
-<div class="product-sales-area mg-tb-30">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-9 md:col-9 sm:col-9 col-12">
-<div class="product-sales-chart nk-primary-chart">
-<div class="nk-chart-heading">
-<div><h2>Product sales</h2><p>Sales and revenue for the sample year</p></div>
-<label for="nk-chart-period">Group by <select class="form-control" id="nk-chart-period"><option value="month">Month</option><option value="quarter">Quarter</option></select></label>
-<p class="visually-hidden" id="nk-chart-status" role="status"></p>
-</div>
-<div class="flot-chart-sts flot-chart curved-chart-statistic" id="curved-line-chart"></div>
-</div>
-</div>
-<div class="lg:col-3 md:col-3 sm:col-3 col-12">
-<div class="white-box analytics-info-cs mg-b-30 res-mg-t-30">
-<h2 class="h3 box-title">Total Visit</h2>
-<ul class="list-inline two-part-sp">
-<li>
-<div id="sparklinedash"></div>
-</li>
-<li class="text-end sp-cn-r"><i aria-hidden="true" class="bi bi-arrow-up"></i> <span class="counter sales-sts-ctn">8659</span></li>
-</ul>
-</div>
-<div class="white-box analytics-info-cs mg-b-30">
-<h2 class="h3 box-title">Total Page Views</h2>
-<ul class="list-inline two-part-sp">
-<li>
-<div id="sparklinedash2"></div>
-</li>
-<li class="text-end"><i aria-hidden="true" class="bi bi-arrow-up"></i> <span class="counter sales-sts-ctn">7469</span></li>
-</ul>
-</div>
-<div class="white-box analytics-info-cs mg-b-30">
-<h2 class="h3 box-title">Unique Visitor</h2>
-<ul class="list-inline two-part-sp">
-<li>
-<div id="sparklinedash3"></div>
-</li>
-<li class="text-end"><i aria-hidden="true" class="bi bi-arrow-up"></i> <span class="counter sales-sts-ctn">6011</span></li>
-</ul>
-</div>
-<div class="white-box analytics-info-cs">
-<h2 class="h3 box-title">Bounce Rate</h2>
-<ul class="list-inline two-part-sp">
-<li>
-<div id="sparklinedash4"></div>
-</li>
-<li class="text-end"><i aria-hidden="true" class="bi bi-arrow-down"></i> <span class="sales-sts-ctn">18%</span></li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="traffic-analysis-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-4 md:col-4 sm:col-4 col-12">
-<div class="white-box tranffic-als-inner">
-<h2 class="h3 box-title"><small class="float-end m-t-10 fg-success last-month-sc cl-one"><i aria-hidden="true" class="bi bi-sort-up"></i> 18% last month</small> Site Traffic</h2>
-<div class="stats-row">
-<div class="stat-item">
-<h3 class="h6">Overall Growth</h3>
-<b>80.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Montly</h3>
-<b>15.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Day</h3>
-<b>5.50%</b></div>
-</div>
-<div id="sparkline8"></div>
-</div>
-</div>
-<div class="lg:col-4 md:col-4 sm:col-4 col-12">
-<div class="white-box tranffic-als-inner res-mg-t-30">
-<h2 class="h3 box-title"><small class="float-end m-t-10 fg-danger last-month-sc cl-two"><i aria-hidden="true" class="bi bi-sort-down"></i> 18% last month</small>Site Traffic</h2>
-<div class="stats-row">
-<div class="stat-item">
-<h3 class="h6">Overall Growth</h3>
-<b>80.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Montly</h3>
-<b>15.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Day</h3>
-<b>5.50%</b></div>
-</div>
-<div id="sparkline9"></div>
-</div>
-</div>
-<div class="lg:col-4 md:col-4 sm:col-4 col-12">
-<div class="white-box tranffic-als-inner res-mg-t-30">
-<h2 class="h3 box-title"><small class="float-end m-t-10 fg-success last-month-sc cl-three"><i aria-hidden="true" class="bi bi-sort-up"></i> 18% last month</small>Site Traffic</h2>
-<div class="stats-row">
-<div class="stat-item">
-<h3 class="h6">Overall Growth</h3>
-<b>80.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Montly</h3>
-<b>15.40%</b></div>
-<div class="stat-item">
-<h3 class="h6">Day</h3>
-<b>5.50%</b></div>
-</div>
-<div id="sparkline10"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="product-new-list-area">
-<div class="container-fluid">
-<div class="row g-3 mt-1">
-<div class="lg:col-3 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<img alt="Princes Diamond" class="card-img-top" src="img/new-product/5.svg" style="height:180px; object-fit:cover;"/>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-between align-items-center mb-2">
-<h3 class="h6 nk-fg-white mb-0">Princes Diamond</h3>
-<span class="fg-success fw-bold">$280</span>
-</div>
-<div class="d-flex justify-content-between align-items-center">
-<div class="fg-warning" style="font-size:12px;">
-<i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star" style="color:var(--nk-light-muted,#5a6a7f);"></i>
-</div>
-<div>
-<a class="fg-2 me-2" data-bs-toggle="tooltip" href="#" title="Add to cart"><i aria-hidden="true" class="bi bi-bag"></i></a>
-<a class="fg-2" data-bs-toggle="tooltip" href="#" title="Wishlist"><i aria-hidden="true" class="bi bi-heart"></i></a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-3 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<img alt="Gold Necklace" class="card-img-top" src="img/new-product/6-small.svg" style="height:180px; object-fit:cover;"/>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-between align-items-center mb-2">
-<h3 class="h6 nk-fg-white mb-0">Gold Necklace</h3>
-<span class="fg-success fw-bold">$350</span>
-</div>
-<div class="d-flex justify-content-between align-items-center">
-<div class="fg-warning" style="font-size:12px;">
-<i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i>
-</div>
-<div>
-<a class="fg-2 me-2" data-bs-toggle="tooltip" href="#" title="Add to cart"><i aria-hidden="true" class="bi bi-bag"></i></a>
-<a class="fg-2" data-bs-toggle="tooltip" href="#" title="Wishlist"><i aria-hidden="true" class="bi bi-heart"></i></a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-3 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<img alt="Silver Ring" class="card-img-top" src="img/new-product/7-small.svg" style="height:180px; object-fit:cover;"/>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-between align-items-center mb-2">
-<h3 class="h6 nk-fg-white mb-0">Silver Ring</h3>
-<span class="fg-success fw-bold">$180</span>
-</div>
-<div class="d-flex justify-content-between align-items-center">
-<div class="fg-warning" style="font-size:12px;">
-<i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star" style="color:var(--nk-light-muted,#5a6a7f);"></i><i aria-hidden="true" class="bi bi-star" style="color:var(--nk-light-muted,#5a6a7f);"></i>
-</div>
-<div>
-<a class="fg-2 me-2" data-bs-toggle="tooltip" href="#" title="Add to cart"><i aria-hidden="true" class="bi bi-bag"></i></a>
-<a class="fg-2" data-bs-toggle="tooltip" href="#" title="Wishlist"><i aria-hidden="true" class="bi bi-heart"></i></a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-3 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<img alt="Ruby Pendant" class="card-img-top" src="img/new-product/5-small.svg" style="height:180px; object-fit:cover;"/>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-between align-items-center mb-2">
-<h3 class="h6 nk-fg-white mb-0">Ruby Pendant</h3>
-<span class="fg-success fw-bold">$420</span>
-</div>
-<div class="d-flex justify-content-between align-items-center">
-<div class="fg-warning" style="font-size:12px;">
-<i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star-fill"></i><i aria-hidden="true" class="bi bi-star" style="color:var(--nk-light-muted,#5a6a7f);"></i>
-</div>
-<div>
-<a class="fg-2 me-2" data-bs-toggle="tooltip" href="#" title="Add to cart"><i aria-hidden="true" class="bi bi-bag"></i></a>
-<a class="fg-2" data-bs-toggle="tooltip" href="#" title="Wishlist"><i aria-hidden="true" class="bi bi-heart"></i></a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="product-sales-area mg-tb-30">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-9 md:col-9 sm:col-9 col-12">
-<div class="product-sales-chart">
-<div class="portlet-title">
-<div class="row">
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="caption pro-sl-hd">
-<span class="caption-subject text-uppercase"><b>Order Statistic</b></span>
-</div>
-</div>
-<div class="lg:col-6 md:col-6 sm:col-6 col-12">
-<div class="actions graph-rp">
-<a class="btn btn-dark-blue btn-circle active tip-top" data-bs-toggle="tooltip" href="#" title="Upload">
-<i aria-hidden="true" class="bi bi-cloud-download"></i>
-</a>
-<a class="btn btn-solid theme-secondary btn-circle active tip-top" data-bs-toggle="tooltip" href="#" title="Refresh">
-<i aria-hidden="true" class="bi bi-reply"></i>
-</a>
-<a class="btn btn-blue-grey btn-circle active tip-top" data-bs-toggle="tooltip" href="#" title="Delete">
-<i aria-hidden="true" class="bi bi-trash"></i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="flot-chart flot-chart-sts line-chart-statistic" id="line-chart"></div>
-</div>
-</div>
-<div class="lg:col-3 md:col-3 sm:col-3 col-12">
-<div class="analytics-rounded mg-b-30 res-mg-t-30">
-<div class="analytics-rounded-content">
-<h2 class="h5">Percentage distribution</h2>
-<h2><span class="counter">60</span>/20</h2>
-<div class="text-center">
-<div id="sparkline51"></div>
-</div>
-</div>
-</div>
-<div class="analytics-rounded">
-<div class="analytics-rounded-content">
-<h2 class="h5">Percentage division</h2>
-<h2><span class="counter">150</span>/<span class="counter">54</span></h2>
-<div class="text-center">
-<div id="sparkline52"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="author-area-pro">
-<div class="container-fluid">
-<div class="row g-3">
-<div class="lg:col-4 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<div class="text-center" style="background:var(--nk-light-inset,#162544); border-bottom:1px solid var(--nk-light-line,#253a5c); padding:24px 20px 20px; border-radius:4px 4px 0 0;">
-<img alt="Jon Royita" class="rounded-circle" src="img/notification/5.svg" style="width:64px; height:64px; border:2px solid var(--nk-light-line,#253a5c);"/>
-<h3 class="h6 nk-fg-white mt-2 mb-0">Jon Royita</h3>
-<small class="fg-2">Founder of Uttara It Park</small>
-</div>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-around text-center mb-3" style="font-size:12px;">
-<div><span class="nk-fg-white fw-bold d-block">100</span><span class="fg-2">Tweets</span></div>
-<div><span class="nk-fg-white fw-bold d-block">350</span><span class="fg-2">Following</span></div>
-<div><span class="nk-fg-white fw-bold d-block">610</span><span class="fg-2">Followers</span></div>
-</div>
-<p class="fg-2 mb-3" style="font-size:13px; line-height:1.6;">To all the atheists attacking me right now, I can't make you believe in God, you have to have faith.</p>
-<div class="d-flex gap-2 justify-content-end">
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-hand-thumbs-up me-1"></i>Like</a>
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-heart me-1"></i>Love</a>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-4 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<div class="text-center" style="background:var(--nk-light-inset,#162544); border-bottom:1px solid var(--nk-light-line,#253a5c); padding:24px 20px 20px; border-radius:4px 4px 0 0;">
-<img alt="Fire Foxy" class="rounded-circle" src="img/notification/6.svg" style="width:64px; height:64px; border:2px solid var(--nk-light-line,#253a5c);"/>
-<h3 class="h6 nk-fg-white mt-2 mb-0">Fire Foxy</h3>
-<small class="fg-2">Founder of Uttara It House</small>
-</div>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-around text-center mb-3" style="font-size:12px;">
-<div><span class="nk-fg-white fw-bold d-block">100</span><span class="fg-2">Tweets</span></div>
-<div><span class="nk-fg-white fw-bold d-block">350</span><span class="fg-2">Following</span></div>
-<div><span class="nk-fg-white fw-bold d-block">610</span><span class="fg-2">Followers</span></div>
-</div>
-<p class="fg-2 mb-3" style="font-size:13px; line-height:1.6;">To all the atheists attacking me right now, I can't make you believe in God, you have to have faith.</p>
-<div class="d-flex gap-2 justify-content-end">
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-hand-thumbs-up me-1"></i>Like</a>
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-heart me-1"></i>Love</a>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-4 md:col-6 sm:col-6 col-12">
-<div class="card border-0 h-100" style="background:var(--nk-light-surface,#1b2a47);">
-<div class="text-center" style="background:var(--nk-light-inset,#162544); border-bottom:1px solid var(--nk-light-line,#253a5c); padding:24px 20px 20px; border-radius:4px 4px 0 0;">
-<img alt="Jon Royita" class="rounded-circle" src="img/contact/2.svg" style="width:64px; height:64px; border:2px solid var(--nk-light-line,#253a5c);"/>
-<h3 class="h6 nk-fg-white mt-2 mb-0">Jon Royita</h3>
-<small class="fg-2">Founder of Uttara It Park</small>
-</div>
-<div class="card-body px-3 py-3">
-<div class="d-flex justify-content-around text-center mb-3" style="font-size:12px;">
-<div><span class="nk-fg-white fw-bold d-block">100</span><span class="fg-2">Tweets</span></div>
-<div><span class="nk-fg-white fw-bold d-block">350</span><span class="fg-2">Following</span></div>
-<div><span class="nk-fg-white fw-bold d-block">610</span><span class="fg-2">Followers</span></div>
-</div>
-<p class="fg-2 mb-3" style="font-size:13px; line-height:1.6;">To all the atheists attacking me right now, I can't make you believe in God, you have to have faith.</p>
-<div class="d-flex gap-2 justify-content-end">
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-hand-thumbs-up me-1"></i>Like</a>
-<a class="btn btn-sm" href="#" style="background:var(--nk-raised); color:var(--nk-muted); border:none;"><i aria-hidden="true" class="bi bi-heart me-1"></i>Love</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="footer-copyright-area mt-4">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<section class="dash-panel dash-traffic">
+  <div class="dash-row"><h2>Traffic sources</h2><a class="dash-link" href="index-1.html">Analytics <i aria-hidden="true" class="bi bi-arrow-up-right"></i></a></div>
+  <div class="dash-donut">
+    <div class="dash-ring"><strong>11,800</strong><span>Dec sessions</span></div>
+    <ul class="dash-list dash-sources">
+      <li data-ink="mint"><span>Organic search</span><strong>45%</strong></li>
+      <li data-ink="sky"><span>Direct</span><strong>25%</strong></li>
+      <li data-ink="iris"><span>Referral</span><strong>15%</strong></li>
+      <li data-ink="gold"><span>Social</span><strong>10%</strong></li>
+      <li data-ink="rose"><span>Paid ads</span><strong>5%</strong></li>
+    </ul>
+  </div>
+</section>
+</div>
+<div class="dash-grid">
+<section class="dash-panel">
+  <div class="dash-row"><h2>Recent orders</h2><a class="dash-link" href="orders.html">All orders <i aria-hidden="true" class="bi bi-arrow-right"></i></a></div>
+  <div class="dash-orders">
+    <table class="dash-table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Amount</th></tr></thead>
+      <tbody id="store-orders"></tbody>
+    </table>
+  </div>
+</section>
+<section class="dash-panel">
+  <div class="dash-row"><h2>Top products</h2><a class="dash-link" href="product-list.html">Catalog <i aria-hidden="true" class="bi bi-arrow-right"></i></a></div>
+  <ol class="dash-list dash-products" id="store-products"></ol>
+</section>
+</div>
+<footer class="dash-footer"><span>Nalika · <a href="https://colorlib.com/wp/templates/">Colorlib</a></span><a href="workspace-settings.html">Demo settings</a></footer>
 </main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- ApexCharts
-		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"></script>
-<!-- Swiper
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-<!-- main JS
-		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/dashboards.js" type="module"></script>
+</body>
 </html>

@@ -4,15 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<title>Analytics | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
+<title>Statistics · Nalika</title>
+<meta content="Store performance, traffic and service capacity over the last 30 days." name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -22,12 +19,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -42,6 +33,7 @@
 <meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link href="dashboards.css" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -440,18 +432,11 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<!-- nk:breadcrumb -->
-<nav class="nk-breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
-  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-  <span aria-current="page">Statistics</span>
-</nav>
-<!-- /nk:breadcrumb -->
-<main id="main-content" tabindex="-1">
-<div class="nk-dashboard-heading">
+<main id="main-content" class="nk-board" tabindex="-1">
+<header class="nk-dashboard-heading">
   <div><h1>Statistics</h1><p>Store performance, traffic and service capacity over the last 30 days.</p></div>
-  <a class="nk-action nk-action-primary" href="reports.html">View reports <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-</div>
+  <div class="nk-dashboard-actions"><a class="nk-action" href="index-1.html"><i aria-hidden="true" class="bi bi-graph-up"></i> Analytics</a><a class="nk-action nk-action-primary" href="reports.html"><i aria-hidden="true" class="bi bi-bar-chart-line"></i> View reports</a></div>
+</header>
 <section class="nk-metrics nk-statistics" aria-label="Store performance">
   <article class="nk-metric" data-color="green">
     <div class="nk-metric-title"><h2>Total income</h2><i class="bi bi-wallet2" aria-hidden="true"></i></div>
@@ -589,37 +574,11 @@
     <p class="nk-metric-change">200 of 500 GB</p>
   </article>
 </section>
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<footer class="dash-footer"><span>Nalika · <a href="https://colorlib.com/wp/templates/">Colorlib</a></span><a href="workspace-settings.html">Demo settings</a></footer>
 </main></div>
-<!-- sparkline JS
-		============================================ -->
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- ApexCharts
-		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"></script>
-<!-- FullCalendar
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js"></script>
-<!-- main JS
-		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
+</body>
 </html>

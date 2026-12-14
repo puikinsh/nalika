@@ -4,15 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<title>Mail Compose | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
+<title>Compose · Nalika</title>
+<meta content="Use sample details. Messages stay on this page and are never sent." name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -22,12 +19,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Summernote CSS
 		============================================ -->
 <!-- Sidebar Navigation CSS
@@ -45,6 +36,8 @@
 
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link href="dashboards.css" rel="stylesheet">
+<link href="examples.css" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -443,154 +436,39 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<!-- nk:breadcrumb -->
-<nav class="nk-breadcrumb" aria-label="Breadcrumb">
-  <a href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Overview</a>
-  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-  <span aria-current="page">Compose Mail</span>
-</nav>
-<!-- /nk:breadcrumb -->
-<main id="main-content" tabindex="-1">
-<h1 class="nk-page-title">Compose Mail</h1>
-<div class="mailbox-compose-area mg-tb-15">
-<div class="container-fluid">
-<div class="row">
-<div class="md:col-3 sm:col-3 col-12">
-<button type="button" class="nk-mail-toggle btn btn-solid theme-secondary" aria-controls="mail-folders" aria-expanded="false" hidden>
-  <i class="bi bi-folder2" aria-hidden="true"></i> Folders and labels <i class="bi bi-chevron-down" aria-hidden="true"></i>
-</button>
-<div id="mail-folders" class="hpanel responsive-mg-b-30">
-<div class="card-body">
-<a class="btn btn-solid theme-success compose-btn w-100 m-b-md" href="mailbox-compose.html">Compose</a>
-<ul class="mailbox-list">
-<li>
-<a href="#">
-<span class="float-end">12</span>
-<i aria-hidden="true" class="bi bi-envelope-fill"></i> Inbox
-											</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-send"></i> Sent</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-pencil"></i> Draft</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-trash"></i> Trash</a>
-</li>
-</ul>
-<hr/>
-<ul class="mailbox-list">
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-airplane fg-danger"></i> Travel</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-bar-chart fg-warning"></i> Finance</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-people fg-info"></i> Social</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-tag fg-success"></i> Promos</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-flag fg-primary"></i> Updates</a>
-</li>
-</ul>
-<hr/>
-<ul class="mailbox-list">
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-gear"></i> Settings</a>
-</li>
-<li>
-<a href="#"><i aria-hidden="true" class="bi bi-info-circle"></i> Support</a>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="md:col-9 sm:col-9 col-12">
-<div class="hpanel email-compose mg-b-15">
-<div class="card-header hbuilt">
-<div class="p-xs h4">
-                                    New message
-                                </div>
-</div>
-<div class="card-header hbuilt">
-<div class="p-xs">
-<form class="nk-message-fields" method="get">
-<div class="mb-3">
-<label class="sm:col-2 form-label text-start" for="mail-to">To:</label>
-<div class="sm:col-10">
-<input id="mail-to" class="form-control form-control-sm" placeholder="example@email.com" type="text"/>
-</div>
-</div>
-<div class="mb-3">
-<label class="sm:col-2 form-label text-start" for="mail-cc">Cc:</label>
-<div class="sm:col-10">
-<input id="mail-cc" class="form-control form-control-sm" type="text"/>
-</div>
-</div>
-<div class="mb-3">
-<label class="sm:col-2 form-label text-start" for="mail-subject">Subject:</label>
-<div class="sm:col-10">
-<input id="mail-subject" class="form-control form-control-sm" placeholder="Subject" type="text"/>
-</div>
-</div>
+<main id="main-content" class="nk-board" tabindex="-1">
+<header class="nk-dashboard-heading">
+  <div><h1>Compose</h1><p>Use sample details. Messages stay on this page and are never sent.</p></div>
+  <div class="nk-dashboard-actions"><a class="nk-action" href="mailbox.html"><i aria-hidden="true" class="bi bi-arrow-left"></i> Inbox</a></div>
+</header>
+<div class="dash-panel ex-reading">
+<form id="compose-form" autocomplete="off">
+  <label for="mail-to">To</label>
+  <input id="mail-to" class="form-control" type="email" multiple required placeholder="team@example.com">
+  <label for="mail-cc">Cc (optional)</label>
+  <input id="mail-cc" class="form-control" type="email" multiple>
+  <label for="mail-subject">Subject</label>
+  <input id="mail-subject" class="form-control" type="text" required maxlength="180">
+  <div class="ex-editor">
+    <div aria-label="Message body" aria-multiline="true" contenteditable="true" id="nk-message-editor" role="textbox"></div>
+  </div>
+  <div class="ex-tools">
+    <button class="nk-action nk-action-primary" type="submit" disabled><i aria-hidden="true" class="bi bi-eye"></i>Preview message</button>
+    <button type="button" class="nk-action" id="attach-files"><i aria-hidden="true" class="bi bi-paperclip"></i>Attach files</button><button type="button" class="nk-action" id="discard-message"><i aria-hidden="true" class="bi bi-trash"></i>Discard</button>
+  </div>
+  <input hidden type="file" id="mail-files" multiple>
+  <p id="file-names"></p><p class="ex-status" role="status" id="example-status"></p>
 </form>
+<section class="ex-preview" id="message-preview" hidden tabindex="-1">
+  <h2></h2><p></p><div></div>
+</section>
 </div>
-</div>
-<div class="card-body no-padding">
-<div aria-label="Message body" aria-multiline="true" contenteditable="true" id="nk-message-editor" role="textbox">
-<p>Hi Jonathan,</p>
-<p>The new stock report is ready. Could you double-check the delivery dates for the three items still on back order? I’ll update the team after lunch.</p>
-<p>Thanks,<br>Mark</p>
-</div>
-</div>
-<div class="card-footer">
-<div class="float-end">
-<div class="btn-group">
-<button class="btn btn-solid theme-secondary"><i aria-hidden="true" class="bi bi-pencil-square"></i> Save</button>
-<button class="btn btn-solid theme-secondary"><i aria-hidden="true" class="bi bi-trash"></i> Discard</button>
-</div>
-</div>
-<button class="btn btn-solid theme-primary ft-compse">Send email</button>
-<div class="btn-group">
-<button aria-label="Paperclip" class="btn btn-solid theme-secondary"><i aria-hidden="true" class="bi bi-paperclip"></i> </button>
-<button aria-label="Image" class="btn btn-solid theme-secondary"><i aria-hidden="true" class="bi bi-image"></i> </button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<footer class="dash-footer"><span>Nalika · <a href="https://colorlib.com/wp/templates/">Colorlib</a></span><a href="workspace-settings.html">Demo settings</a></footer>
 </main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- Summernote
-		============================================ -->
-<!-- main JS
-		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
+<script type="module" src="js/examples.js"></script>
+</body>
 </html>

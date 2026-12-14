@@ -4,15 +4,12 @@
 <head>
 <meta charset="utf-8"/>
 <script src="js/theme.js"></script>
-<title>Analytics &amp; Monitoring | Nalika - Material Admin Template</title>
-<meta content="" name="description"/>
+<title>Analytics overview · Nalika</title>
+<meta content="December traffic and engagement compared with November." name="description"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <!-- favicon
 		============================================ -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
-<!-- Google Fonts
-		============================================ -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
 <!-- Bootstrap 6.0.0-alpha.2 CSS
 		============================================ -->
 <link href="../vendor/bootstrap/6.0.0-alpha.2/css/bootstrap.min.css" rel="stylesheet"/>
@@ -22,12 +19,6 @@
 <!-- nalika Icon CSS
 		============================================ -->
 
-<!-- AOS 2.3.4 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
-<!-- SimpleBar 6.2.7 CSS
-		============================================ -->
-<link href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" rel="stylesheet"/>
 <!-- Sidebar Navigation CSS
 		============================================ -->
 <!-- main CSS
@@ -42,6 +33,7 @@
 <meta content="Nalika 4.0.0-alpha.15" name="generator"/><link href="refresh.css?v=4.0.0-alpha.15" rel="stylesheet"/><link href="shell.css?v=4.0.0-alpha.15" rel="stylesheet"/>
 <link href="theme.css" rel="stylesheet">
 <link href="components.css?v=4.0.0-alpha.15" rel="stylesheet">
+<link href="dashboards.css" rel="stylesheet">
 </head>
 <body class="nalika-refresh has-nk-shell">
 <!-- nk:sidebar -->
@@ -440,354 +432,131 @@
   </div>
 </dialog>
 <!-- /nk:toolbar -->
-<main class="nk-dashboard" id="main-content" tabindex="-1"><section aria-labelledby="nk-dashboard-heading" class="nk-dashboard-heading">
-<div><h1 id="nk-dashboard-heading">Analytics overview</h1><p>Follow traffic, conversions and revenue across channels.</p></div>
-<div class="nk-dashboard-actions"><a class="nk-action" href="data-table.html"><i aria-hidden="true" class="bi bi-table"></i> View data table</a><a class="nk-action" href="index.html"><i aria-hidden="true" class="bi bi-speedometer2"></i> Store overview</a></div>
+<main id="main-content" class="nk-board" tabindex="-1">
+<header class="nk-dashboard-heading">
+  <div><h1>Analytics overview</h1><p>December traffic and engagement compared with November.</p></div>
+  <div class="nk-dashboard-actions"><a class="nk-action" href="index.html"><i aria-hidden="true" class="bi bi-shop"></i> Store overview</a><a class="nk-action nk-action-primary" href="data-table.html"><i aria-hidden="true" class="bi bi-table"></i> View data table</a></div>
+</header>
+<section class="dash-tiles dash-six" aria-label="December metrics">
+  <article class="nk-metric-tile dash-tile" data-ink="mint">
+    <h2>Active users<i aria-hidden="true" class="bi bi-people"></i></h2>
+    <p class="nk-metric-value">2,847</p>
+    <div class="dash-trend"><span class="dash-delta gain"><i aria-hidden="true" class="bi bi-arrow-up-right"></i><span class="visually-hidden">up </span>12.5%</span></div>
+    <div class="dash-mini" data-points="12 18 14 22 19 25 28" aria-hidden="true"></div>
+  </article>
+  <article class="nk-metric-tile dash-tile" data-ink="sky">
+    <h2>Page views<i aria-hidden="true" class="bi bi-eye"></i></h2>
+    <p class="nk-metric-value">48.2K</p>
+    <div class="dash-trend"><span class="dash-delta gain"><i aria-hidden="true" class="bi bi-arrow-up-right"></i><span class="visually-hidden">up </span>8.3%</span></div>
+    <div class="dash-mini" data-points="8 15 12 20 18 24 22" aria-hidden="true"></div>
+  </article>
+  <article class="nk-metric-tile dash-tile" data-ink="rose">
+    <h2>Bounce rate<i aria-hidden="true" class="bi bi-box-arrow-up-right"></i></h2>
+    <p class="nk-metric-value">32.1%</p>
+    <div class="dash-trend"><span class="dash-delta loss"><i aria-hidden="true" class="bi bi-arrow-up-right"></i><span class="visually-hidden">up </span>2.1%</span></div>
+    <div class="dash-mini" data-points="22 18 20 15 17 14 16" aria-hidden="true"></div>
+  </article>
+  <article class="nk-metric-tile dash-tile" data-ink="iris">
+    <h2>Avg. duration<i aria-hidden="true" class="bi bi-stopwatch"></i></h2>
+    <p class="nk-metric-value">4m 32s</p>
+    <div class="dash-trend"><span class="dash-delta gain"><i aria-hidden="true" class="bi bi-arrow-up-right"></i><span class="visually-hidden">up </span>5.7%</span></div>
+    <div class="dash-mini" data-points="3 4 3 5 4 6 5" aria-hidden="true"></div>
+  </article>
+  <article class="nk-metric-tile dash-tile" data-ink="gold">
+    <h2>New sessions<i aria-hidden="true" class="bi bi-person-plus"></i></h2>
+    <p class="nk-metric-value">1,205</p>
+    <div class="dash-trend"><span class="dash-delta gain"><i aria-hidden="true" class="bi bi-arrow-up-right"></i><span class="visually-hidden">up </span>18.2%</span></div>
+    <div class="dash-mini" data-points="10 14 12 18 16 22 20" aria-hidden="true"></div>
+  </article>
+  <article class="nk-metric-tile dash-tile" data-ink="mint">
+    <h2>Conversion<i aria-hidden="true" class="bi bi-cursor"></i></h2>
+    <p class="nk-metric-value">3.42%</p>
+    <div class="dash-trend"><span class="dash-delta loss"><i aria-hidden="true" class="bi bi-arrow-down-right"></i><span class="visually-hidden">down </span>0.8%</span></div>
+    <div class="dash-mini" data-points="2 3 2 4 3 5 4" aria-hidden="true"></div>
+  </article>
 </section>
-<!-- Row 1: Metric Tiles -->
-<div class="container-fluid mt-4">
-<div class="nk-analytics-metrics">
-<div>
-<div class="nk-metric-tile" style="border-left-color: var(--nk-accent-teal);">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">2,847</div>
-<div class="nk-metric-label">Active Users</div>
-</div>
-<div id="analyticsSpark1"></div>
-</div>
-<span class="badge bg-success mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 12.5%</span>
-</div>
-</div>
-<div>
-<div class="nk-metric-tile" style="border-left-color: var(--nk-accent-blue);">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">48.2K</div>
-<div class="nk-metric-label">Page Views</div>
-</div>
-<div id="analyticsSpark2"></div>
-</div>
-<span class="badge bg-success mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 8.3%</span>
-</div>
-</div>
-<div>
-<div class="nk-metric-tile" style="border-left-color: var(--nk-accent-red);">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">32.1%</div>
-<div class="nk-metric-label">Bounce Rate</div>
-</div>
-<div id="analyticsSpark3"></div>
-</div>
-<span class="badge bg-danger mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 2.1%</span>
-</div>
-</div>
-<div>
-<div class="nk-metric-tile" style="border-left-color: var(--nk-accent-orange);">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">4m 32s</div>
-<div class="nk-metric-label">Avg Duration</div>
-</div>
-<div id="analyticsSpark4"></div>
-</div>
-<span class="badge bg-success mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 5.7%</span>
-</div>
-</div>
-<div>
-<div class="nk-metric-tile" style="border-left-color: #8b5cf6;">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">1,205</div>
-<div class="nk-metric-label">New Sessions</div>
-</div>
-<div id="analyticsSpark5"></div>
-</div>
-<span class="badge bg-success mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 18.2%</span>
-</div>
-</div>
-<div>
-<div class="nk-metric-tile" style="border-left-color: #06b6d4;">
-<div class="d-flex justify-content-between align-items-start">
-<div>
-<div class="nk-metric-value">3.42%</div>
-<div class="nk-metric-label">Conversion Rate</div>
-</div>
-<div id="analyticsSpark6"></div>
-</div>
-<span class="badge bg-success mt-2"><i aria-hidden="true" class="bi bi-arrow-up"></i> 0.8%</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Row 2: Audience Overview + Traffic Sources -->
-<div class="container-fluid mt-4">
-<div class="row g-3">
-<div class="lg:col-8">
-<div class="white-box">
-<h2 class="h3 box-title">Audience Overview</h2>
-<div id="analyticsAudienceChart" style="height:350px;"></div>
-</div>
-</div>
-<div class="lg:col-4">
-<div class="white-box">
-<h2 class="h3 box-title">Traffic Sources</h2>
-<div id="analyticsTrafficDonut" style="height:220px;"></div>
-<ul class="list-unstyled mt-3 px-2">
-<li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-teal,#00e396); font-size:8px;"></i>Organic Search</span>
-<strong class="nk-fg-white">42%</strong>
-</li>
-<li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-blue,#008ffb); font-size:8px;"></i>Direct</span>
-<strong class="nk-fg-white">28%</strong>
-</li>
-<li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-accent,#feb019); font-size:8px;"></i>Referral</span>
-<strong class="nk-fg-white">15%</strong>
-</li>
-<li class="d-flex justify-content-between align-items-center mb-2">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-danger,#ff4560); font-size:8px;"></i>Social</span>
-<strong class="nk-fg-white">10%</strong>
-</li>
-<li class="d-flex justify-content-between align-items-center">
-<span><i aria-hidden="true" class="bi bi-circle-fill me-2" style="color:var(--nk-light-violet,#775dd0); font-size:8px;"></i>Paid</span>
-<strong class="nk-fg-white">5%</strong>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<!-- Row 3: Server Monitoring -->
-<div class="container-fluid mt-4">
-<div class="row g-3">
-<div class="lg:col-4">
-<div class="white-box">
-<h2 class="h3 box-title">Server Health</h2>
-<div id="serverHealthRadial" style="height:180px;"></div>
-<div class="mt-3">
-<div class="nk-server-item">
-<span class="nk-server-dot" style="background:var(--nk-light-teal,#00e396);"></span>
-<span class="flex-grow-1">web-prod-01</span>
-<span class="nk-fg-white me-3">CPU 45%</span>
-<span class="nk-fg-white">Mem 62%</span>
-</div>
-<div class="nk-server-item">
-<span class="nk-server-dot" style="background:var(--nk-light-teal,#00e396);"></span>
-<span class="flex-grow-1">web-prod-02</span>
-<span class="nk-fg-white me-3">CPU 38%</span>
-<span class="nk-fg-white">Mem 55%</span>
-</div>
-<div class="nk-server-item">
-<span class="nk-server-dot" style="background:var(--nk-light-accent,#feb019);"></span>
-<span class="flex-grow-1">api-prod-01</span>
-<span class="nk-fg-white me-3">CPU 72%</span>
-<span class="nk-fg-white">Mem 81%</span>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-4">
-<div class="white-box">
-<h2 class="h3 box-title">Response Time</h2>
-<div id="responseTimeChart" style="height:200px;"></div>
-<div class="d-flex justify-content-around text-center mt-3 pt-2" style="border-top:1px solid var(--nk-light-line,#1e3154);">
-<div>
-<div class="nk-fg-white fw-bold">124ms</div>
-<small>Avg</small>
-</div>
-<div>
-<div class="nk-fg-white fw-bold">289ms</div>
-<small>p95</small>
-</div>
-<div>
-<div class="nk-fg-white fw-bold">452ms</div>
-<small>p99</small>
-</div>
-</div>
-</div>
-</div>
-<div class="lg:col-4">
-<div class="white-box">
-<h2 class="h3 box-title">Error Rate</h2>
-<div id="errorRateChart" style="height:280px;"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Row 4: Activity Heatmap + Top Countries -->
-<div class="container-fluid mt-4">
-<div class="row g-3">
-<div class="lg:col-8">
-<div class="white-box">
-<h2 class="h3 box-title">Weekly Activity Heatmap</h2>
-<div id="activityHeatmap" style="height:320px;"></div>
-</div>
-</div>
-<div class="lg:col-4">
-<div class="white-box">
-<h2 class="h3 box-title">Top Countries</h2>
-<div data-simplebar="" style="max-height:320px;">
-<div class="nk-country-row">
-<span class="me-2">🇺🇸</span>
-<span class="flex-grow-1">United States</span>
-<span class="nk-fg-white me-3">12,450</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:85%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇬🇧</span>
-<span class="flex-grow-1">United Kingdom</span>
-<span class="nk-fg-white me-3">8,320</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:68%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇩🇪</span>
-<span class="flex-grow-1">Germany</span>
-<span class="nk-fg-white me-3">6,185</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:52%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇫🇷</span>
-<span class="flex-grow-1">France</span>
-<span class="nk-fg-white me-3">4,920</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:42%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇨🇦</span>
-<span class="flex-grow-1">Canada</span>
-<span class="nk-fg-white me-3">3,780</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:32%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇦🇺</span>
-<span class="flex-grow-1">Australia</span>
-<span class="nk-fg-white me-3">3,150</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:27%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇮🇳</span>
-<span class="flex-grow-1">India</span>
-<span class="nk-fg-white me-3">2,840</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:24%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇧🇷</span>
-<span class="flex-grow-1">Brazil</span>
-<span class="nk-fg-white me-3">2,310</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:20%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇯🇵</span>
-<span class="flex-grow-1">Japan</span>
-<span class="nk-fg-white me-3">1,950</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:17%;"></div></div>
-</div>
-<div class="nk-country-row">
-<span class="me-2">🇳🇱</span>
-<span class="flex-grow-1">Netherlands</span>
-<span class="nk-fg-white me-3">1,620</span>
-<div class="progress" style="width:80px; height:4px;"><div class="progress-bar bg-info" style="width:14%;"></div></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Row 5: Top Pages Table -->
-<div class="container-fluid mt-4 mb-4">
-<div class="row">
-<div class="col-12">
-<div class="white-box">
-<h2 class="h3 box-title">Top Pages</h2>
-<div class="table-responsive">
-<table class="table nk-table-dark table-hover mb-0" style="background:transparent;">
-<thead>
-<tr style="border-bottom:2px solid var(--nk-light-line,#1e3154);">
-<th>Page URL</th>
-<th class="text-end">Views</th>
-<th class="text-end">Unique</th>
-<th class="text-end">Avg Time</th>
-<th class="text-end">Bounce Rate</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/home</td>
-<td class="text-end">14,230</td>
-<td class="text-end">9,845</td>
-<td class="text-end">2m 15s</td>
-<td class="text-end"><span class="fg-success">24.5%</span></td>
-</tr>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/products</td>
-<td class="text-end">8,940</td>
-<td class="text-end">6,120</td>
-<td class="text-end">3m 42s</td>
-<td class="text-end"><span class="fg-success">18.2%</span></td>
-</tr>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/blog/getting-started</td>
-<td class="text-end">6,380</td>
-<td class="text-end">5,210</td>
-<td class="text-end">5m 18s</td>
-<td class="text-end"><span class="fg-success">12.8%</span></td>
-</tr>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/pricing</td>
-<td class="text-end">4,750</td>
-<td class="text-end">3,890</td>
-<td class="text-end">1m 56s</td>
-<td class="text-end"><span class="fg-warning">38.1%</span></td>
-</tr>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/contact</td>
-<td class="text-end">3,210</td>
-<td class="text-end">2,640</td>
-<td class="text-end">1m 12s</td>
-<td class="text-end"><span class="fg-danger">52.3%</span></td>
-</tr>
-<tr>
-<td><i aria-hidden="true" class="bi bi-file-earmark me-2 fg-info"></i>/docs/api-reference</td>
-<td class="text-end">2,890</td>
-<td class="text-end">2,150</td>
-<td class="text-end">7m 45s</td>
-<td class="text-end"><span class="fg-success">8.4%</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="footer-copyright-area">
-<div class="container-fluid">
-<div class="row">
-<div class="lg:col-12">
-<div class="footer-copy-right">
-<p>Copyright © 2026 <a href="https://colorlib.com/wp/templates/">Colorlib</a> All rights reserved.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<div class="dash-grid">
+<section class="dash-panel dash-performance">
+  <div class="dash-row"><h2>Audience overview</h2><span>January – December</span></div>
+  <div class="dash-chart-key"><span data-ink="mint">Users</span><span data-ink="sky">Sessions</span></div>
+  <div class="dash-chart" id="analyticsAudienceChart" role="img" aria-label="Users rose from 4,200 to 7,900 and sessions from 6,300 to 11,800."></div>
+</section>
+<section class="dash-panel dash-traffic">
+  <div class="dash-row"><h2>Traffic sources</h2><span>December</span></div>
+  <div class="dash-donut">
+    <div class="dash-ring"><strong>11,800</strong><span>Sessions</span></div>
+    <ul class="dash-list dash-sources">
+      <li data-ink="mint"><span>Organic search</span><strong>45%</strong></li>
+      <li data-ink="sky"><span>Direct</span><strong>25%</strong></li>
+      <li data-ink="iris"><span>Referral</span><strong>15%</strong></li>
+      <li data-ink="gold"><span>Social</span><strong>10%</strong></li>
+      <li data-ink="rose"><span>Paid ads</span><strong>5%</strong></li>
+    </ul>
+  </div>
+</section>
+</div>
+<div class="dash-grid">
+<section class="dash-panel dash-performance">
+  <div class="dash-row"><h2>Weekly activity</h2><span>Local time</span></div>
+<div class="dash-chart" id="activityHeatmap" role="img" aria-label="Hourly visits by weekday, busiest on weekday afternoons."></div>
+  <div class="dash-scale" aria-hidden="true">Fewer visits <span></span> More visits</div>
+</section>
+<section class="dash-panel">
+  <div class="dash-row"><h2>Top countries</h2><span>Views</span></div>
+  <ol class="dash-list dash-countries">
+    <li>United States<strong>12,450</strong><meter aria-label="United States page views" max="12450" value="12450"></meter></li>
+    <li>United Kingdom<strong>8,320</strong><meter aria-label="United Kingdom page views" max="12450" value="8320"></meter></li>
+    <li>Germany<strong>6,185</strong><meter aria-label="Germany page views" max="12450" value="6185"></meter></li>
+    <li>France<strong>4,920</strong><meter aria-label="France page views" max="12450" value="4920"></meter></li>
+    <li>Canada<strong>3,780</strong><meter aria-label="Canada page views" max="12450" value="3780"></meter></li>
+    <li>Australia<strong>3,150</strong><meter aria-label="Australia page views" max="12450" value="3150"></meter></li>
+    <li>India<strong>2,840</strong><meter aria-label="India page views" max="12450" value="2840"></meter></li>
+    <li>Brazil<strong>2,310</strong><meter aria-label="Brazil page views" max="12450" value="2310"></meter></li>
+    <li>Japan<strong>1,950</strong><meter aria-label="Japan page views" max="12450" value="1950"></meter></li>
+  </ol>
+</section>
+</div>
+<section class="dash-panel">
+  <div class="dash-row"><h2>Top pages</h2></div>
+  <div class="dash-scroll" tabindex="0" role="region" aria-label="Page metrics">
+    <table class="dash-table"><thead><tr><th>Page</th><th>Views</th><th>Unique views</th><th>Avg. time</th><th>Bounce rate</th></tr></thead>
+    <tbody>
+      <tr><td>/home</td><td data-field="Views">14,230</td><td data-field="Unique views">9,845</td><td data-field="Avg. time">2m 15s</td><td data-field="Bounce rate">24.5%</td></tr>
+      <tr><td>/products</td><td data-field="Views">8,940</td><td data-field="Unique views">6,120</td><td data-field="Avg. time">3m 42s</td><td data-field="Bounce rate">18.2%</td></tr>
+      <tr><td>/blog/getting-started</td><td data-field="Views">6,380</td><td data-field="Unique views">5,210</td><td data-field="Avg. time">5m 18s</td><td data-field="Bounce rate">42.1%</td></tr>
+      <tr><td>/pricing</td><td data-field="Views">4,750</td><td data-field="Unique views">3,890</td><td data-field="Avg. time">1m 56s</td><td data-field="Bounce rate">38.1%</td></tr>
+      <tr><td>/contact</td><td data-field="Views">3,210</td><td data-field="Unique views">2,640</td><td data-field="Avg. time">1m 12s</td><td data-field="Bounce rate">52.3%</td></tr>
+      <tr><td>/docs/api-reference</td><td data-field="Views">2,890</td><td data-field="Unique views">2,150</td><td data-field="Avg. time">7m 45s</td><td data-field="Bounce rate">8.4%</td></tr>
+    </tbody></table>
+  </div>
+</section>
+<div class="dash-grid dash-three">
+<section class="dash-panel">
+  <div class="dash-row"><h2>Server health</h2></div>
+  <div class="dash-health"><strong>78%</strong><span>Health score</span></div>
+  <table class="dash-table"><thead><tr><th>Host</th><th>CPU</th><th>Memory</th></tr></thead><tbody>
+    <tr><td>web-prod-01</td><td>45%</td><td>62%</td></tr>
+    <tr><td>web-prod-02</td><td>38%</td><td>55%</td></tr>
+    <tr><td>api-prod-01</td><td>72%</td><td>81%</td></tr>
+  </tbody></table>
+</section>
+<section class="dash-panel">
+  <div class="dash-row"><h2>Response time</h2><span>24 hours</span></div>
+<div class="dash-chart" id="responseTimeChart" role="img" aria-label="Average hourly response times for the last day in milliseconds."></div>
+  <div class="dash-summary"><span>Mean<strong id="avg-latency"></strong></span><span>Peak<strong>192 ms</strong></span></div>
+</section>
+<section class="dash-panel">
+  <div class="dash-row"><h2>Request errors</h2><span>24 hours</span></div>
+<div class="dash-chart" id="errorRateChart" role="img" aria-label="142 missing pages, 28 server errors, 12 bad gateways, 8 unavailable and 5 timeouts."></div>
+  <div class="dash-summary"><span>Total<strong>195</strong></span><span>Most common<strong>404</strong></span></div>
+</section>
+</div>
+<footer class="dash-footer"><span>Nalika · <a href="https://colorlib.com/wp/templates/">Colorlib</a></span><a href="workspace-settings.html">Demo settings</a></footer>
 </main></div>
-<!-- Bootstrap 6.0.0-alpha.2 Bundle
-		============================================ -->
 <script src="../vendor/bootstrap/6.0.0-alpha.2/js/bootstrap.bundle.min.js" type="module"></script>
-<!-- AOS 2.3.4
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-<!-- SimpleBar 6.2.7
-		============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.js"></script>
-<!-- ApexCharts
-		============================================ -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6/dist/apexcharts.min.js"></script>
-<!-- main JS
-		============================================ -->
 <script src="js/main.js?v=4.0.0-alpha.15" type="module"></script>
-<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script></body>
+<script src="js/shell.js?v=4.0.0-alpha.15" type="module"></script>
+<script src="js/dashboards.js" type="module"></script>
+</body>
 </html>
